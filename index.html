@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RoboBOM — Competition Hardware Gallery &amp; Store Price Comparator</title>
-    <!-- Inter Font -->
+    <!-- Product typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -53,11 +53,476 @@
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        :root { color-scheme: light; }
+        body { background-color: #f5f7fb; background-image: radial-gradient(ellipse at 12% -10%, rgba(99,102,241,.10), transparent 38%), radial-gradient(ellipse at 100% 0%, rgba(14,165,233,.07), transparent 30%); }
+        button, input, select { -webkit-tap-highlight-color: transparent; }
+        button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgba(99,102,241,.28); outline-offset: 2px; }
+        .frosted-panel { box-shadow: 0 12px 34px -22px rgba(15,23,42,.22), 0 2px 8px rgba(15,23,42,.035); }
+        .frosted-header { box-shadow: 0 6px 24px -20px rgba(15,23,42,.35); }
+    
+    /* ============================================================
+       ROBOBOM // INDUSTRIAL ROBOTICS COMMAND-DECK VISUAL SYSTEM
+       Presentation-only layer. Existing application logic untouched.
+       ============================================================ */
+    :root { color-scheme: dark; --rb-bg:#080f18; --rb-panel:#101d2a; --rb-panel2:#132333; --rb-line:rgba(117,178,204,.18); --rb-text:#e8f4f8; --rb-muted:#8ca7b5; --rb-cyan:#39d7e8; --rb-lime:#b6f36b; --rb-orange:#ffad5c; }
+    html { background:var(--rb-bg); }
+    body { font-family:'Space Grotesk',Inter,sans-serif !important; color:var(--rb-text) !important; background-color:var(--rb-bg) !important; background-image:radial-gradient(ellipse at 12% 0%,rgba(25,135,164,.19),transparent 34%),radial-gradient(ellipse at 92% 12%,rgba(88,131,73,.10),transparent 27%),linear-gradient(rgba(72,122,145,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(72,122,145,.045) 1px,transparent 1px) !important; background-size:auto,auto,32px 32px,32px 32px !important; }
+    body:before { content:""; position:fixed; inset:0; pointer-events:none; z-index:0; background:linear-gradient(120deg,transparent 0 48%,rgba(57,215,232,.025) 48.1% 48.3%,transparent 48.4%); }
+    header.frosted-header { background:rgba(7,15,24,.92) !important; border-bottom:1px solid rgba(57,215,232,.28) !important; box-shadow:0 10px 36px rgba(0,0,0,.28),0 1px 0 rgba(57,215,232,.08) !important; backdrop-filter:blur(18px) !important; }
+    header .max-w-7xl { max-width:1440px !important; }
+    header h1 { font-family:'Rajdhani',sans-serif !important; font-size:29px !important; letter-spacing:.08em !important; color:#f3fbff !important; }
+    header p { color:#7895a5 !important; letter-spacing:.035em; }
+    header .w-10.h-10 { border-radius:12px !important; background:linear-gradient(145deg,#153748,#0b1a27) !important; color:var(--rb-cyan) !important; border:1px solid rgba(57,215,232,.42); box-shadow:inset 0 0 18px rgba(57,215,232,.12),0 0 22px rgba(57,215,232,.08) !important; }
+    main { max-width:1440px !important; position:relative; z-index:1; padding-top:25px !important; }
+    .rb-command-hero { min-height:198px; position:relative; overflow:hidden; isolation:isolate; display:flex; align-items:center; justify-content:space-between; padding:28px 34px 42px; border:1px solid rgba(57,215,232,.3); border-radius:20px; background:linear-gradient(112deg,rgba(16,39,54,.98),rgba(9,23,35,.96) 56%,rgba(14,43,48,.94)); box-shadow:0 18px 50px rgba(0,0,0,.24),inset 0 1px 0 rgba(220,250,255,.05); }
+    .rb-command-hero:before,.rb-command-hero:after { content:""; position:absolute; pointer-events:none; z-index:-1; }
+    .rb-command-hero:before { width:340px;height:340px;right:12%;top:-210px;border:1px solid rgba(57,215,232,.15);border-radius:50%;box-shadow:0 0 0 24px rgba(57,215,232,.025),0 0 0 52px rgba(57,215,232,.02),0 0 70px rgba(57,215,232,.08); }
+    .rb-command-hero:after { right:0;bottom:0;width:45%;height:100%;background:linear-gradient(135deg,transparent 49.7%,rgba(57,215,232,.09) 50%,transparent 50.4%);opacity:.8; }
+    .rb-hero-grid { position:absolute;inset:0;z-index:-1;opacity:.28;background-image:linear-gradient(rgba(108,177,198,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(108,177,198,.13) 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(90deg,black,transparent 85%); }
+    .rb-hero-copy { position:relative;z-index:2; }
+    .rb-eyebrow { display:flex;align-items:center;gap:9px;color:#8fb6c4;font:700 10px 'Rajdhani',sans-serif;letter-spacing:.2em; }
+    .rb-pulse { width:7px;height:7px;border-radius:50%;background:var(--rb-lime);box-shadow:0 0 12px var(--rb-lime); }
+    .rb-eyebrow-divider { color:#426574; }
+    .rb-command-hero h2 { margin:12px 0 4px;color:#f2fbff;font:700 clamp(30px,4vw,47px)/.98 'Rajdhani',sans-serif;letter-spacing:.055em; }
+    .rb-command-hero h2 span { color:var(--rb-cyan); }
+    .rb-command-hero p { margin:10px 0 0;color:#9ab3bf;font-size:13px;letter-spacing:.02em; }
+    .rb-hero-mark { width:150px;height:125px;position:relative;margin-right:6%;display:grid;place-items:center;color:var(--rb-cyan); }
+    .rb-chip { width:65px;height:65px;display:grid;place-items:center;border:1px solid rgba(57,215,232,.65);background:rgba(9,30,42,.85);box-shadow:0 0 35px rgba(57,215,232,.18),inset 0 0 22px rgba(57,215,232,.12);transform:rotate(45deg); }
+    .rb-chip svg { width:42px;height:42px;transform:rotate(-45deg); }
+    .rb-orbit { position:absolute;border:1px solid rgba(57,215,232,.25);border-radius:50%;transform:rotate(-25deg); }
+    .rb-orbit-a { width:132px;height:72px; }.rb-orbit-b { width:105px;height:112px;transform:rotate(52deg);border-color:rgba(182,243,107,.23); }
+    .rb-hero-coord { position:absolute;right:-8px;bottom:-2px;color:#638b99;font:700 9px 'Rajdhani',sans-serif;letter-spacing:.18em; }
+    .rb-hero-foot { position:absolute;left:34px;right:34px;bottom:13px;display:flex;justify-content:space-between;color:#638493;font:600 9px 'Rajdhani',sans-serif;letter-spacing:.17em; }
+    .rb-hero-foot b { color:var(--rb-lime);font-weight:700;margin-left:6px; }
+    .frosted-panel { background:linear-gradient(145deg,rgba(17,33,47,.96),rgba(12,25,37,.97)) !important; border:1px solid var(--rb-line) !important; box-shadow:0 12px 30px rgba(0,0,0,.17),inset 0 1px 0 rgba(224,248,255,.035) !important; color:var(--rb-text) !important; }
+    #summarySection .frosted-panel { position:relative;overflow:hidden;min-height:112px;padding:17px 18px !important;border-radius:15px !important; }
+    #summarySection .frosted-panel:before { content:"";position:absolute;top:0;left:17px;width:34px;height:2px;background:var(--rb-cyan);box-shadow:0 0 12px var(--rb-cyan); }
+    #summarySection .frosted-panel:nth-child(2):before { background:var(--rb-lime);box-shadow:0 0 12px var(--rb-lime); }
+    #summarySection .frosted-panel:nth-child(4):before { background:var(--rb-orange);box-shadow:0 0 12px var(--rb-orange); }
+    .text-slate-900,.text-slate-800,.text-slate-700 { color:#e4f1f6 !important; }
+    .text-slate-600,.text-slate-500,.text-slate-400 { color:#8da7b4 !important; }
+    .text-emerald-700,.text-emerald-600 { color:var(--rb-lime) !important; }
+    .bg-white,.bg-white\/80,.bg-white\/95,.bg-slate-50,.bg-slate-50\/70,.bg-slate-50\/90,.bg-slate-100,.bg-slate-100\/90 { background-color:#142637 !important; }
+    .border-slate-100,.border-slate-200,.border-slate-200\/70,.border-slate-200\/80,.border-slate-200\/90,.border-slate-300\/90 { border-color:rgba(117,178,204,.2) !important; }
+    button,select,input,textarea { font-family:'Space Grotesk',Inter,sans-serif; }
+    button { transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease; }
+    header button, main button { border-color:rgba(117,178,204,.25) !important; }
+    header button:hover, main button:hover { transform:translateY(-1px); }
+    header button.bg-indigo-600, main button.bg-indigo-600 { background:linear-gradient(135deg,#0ea5b7,#087d95) !important;color:#f2fdff !important;border:1px solid rgba(74,226,239,.55) !important;box-shadow:0 7px 20px rgba(0,190,210,.16) !important; }
+    header button.bg-indigo-50\/90, header button.bg-emerald-50\/90, header button.bg-amber-50 { background:#122b3b !important;color:#bfeef4 !important;border-color:rgba(57,215,232,.25) !important; }
+    header button.bg-white { background:#132536 !important;color:#c4d8e1 !important; }
+    #syncStatusBtn { background:#102a35 !important;color:#a7d9df !important;border-color:rgba(57,215,232,.28) !important; }
+    #currencySelect, input,select,textarea { background:#0c1b29 !important;color:#e4f3f7 !important;border-color:rgba(117,178,204,.25) !important; }
+    input::placeholder,textarea::placeholder { color:#607f8e !important; }
+    #projectPillsContainer button { background:#122638 !important;color:#a9c2ce !important;border:1px solid rgba(117,178,204,.2) !important; }
+    #projectPillsContainer button[aria-pressed="true"],#projectPillsContainer button.active { background:rgba(22,129,149,.22) !important;color:#7ce8f0 !important;border-color:rgba(57,215,232,.55) !important; }
+    #cardsContainer article { border-radius:17px !important;border-color:rgba(117,178,204,.22) !important;background:linear-gradient(155deg,#142637,#0e1b29) !important;box-shadow:0 16px 34px rgba(0,0,0,.22),inset 0 1px 0 rgba(220,248,255,.04) !important; }
+    #cardsContainer article:hover { border-color:rgba(57,215,232,.48) !important;box-shadow:0 18px 42px rgba(0,0,0,.28),0 0 0 1px rgba(57,215,232,.08) !important;transform:translateY(-3px); }
+    #cardsContainer article .h-48 { background:#0b1723 !important;border-color:rgba(117,178,204,.2) !important; }
+    #cardsContainer article .h-48 img { filter:saturate(.9) contrast(1.04); }
+    #cardsContainer article .p-4 { color:#dcecf2; }
+    #cardsContainer article .rounded-xl.border { background:#102334 !important;border-color:rgba(117,178,204,.19) !important; }
+    #cardsContainer article .bg-emerald-50\/60 { background:rgba(91,150,75,.13) !important;border-color:rgba(182,243,107,.28) !important; }
+    #cardsContainer article footer,#cardsContainer article > div:last-child { background:#0d1c29 !important;border-color:rgba(117,178,204,.18) !important; }
+    #tableContainer { background:#101e2b !important;border-color:var(--rb-line) !important; }
+    #tableContainer thead { background:#162b3b !important;color:#a9c9d4 !important; }
+    #tableContainer th { color:#9fc0cc !important;font:700 11px 'Rajdhani',sans-serif;letter-spacing:.1em;text-transform:uppercase; }
+    #tableBody tr { border-color:rgba(117,178,204,.14) !important; }
+    #tableBody tr:hover { background:rgba(57,215,232,.045) !important; }
+    .rounded-2xl.bg-white,.rounded-3xl.bg-white,.bg-white.border { background:#102131 !important;border-color:var(--rb-line) !important; }
+    #projectModal > div,#componentModal > div,#syncModal > div,#trashModal > div,#confirmModal > div { background:#101f2d !important;border:1px solid rgba(57,215,232,.24) !important;color:#e4f1f6 !important;box-shadow:0 28px 90px rgba(0,0,0,.58) !important; }
+    #projectModal h2,#componentModal h2,#syncModal h2,#trashModal h2,#confirmModal h3 { color:#f0faff !important;font-family:'Rajdhani',sans-serif !important;letter-spacing:.04em; }
+    #projectModal label,#componentModal label { color:#a9c3ce !important; }
+    #projectModal .border-b,#componentModal .border-b,#syncModal .border-b,#trashModal .border-b { border-color:var(--rb-line) !important; }
+    #photoDropzone { background:#0b1b28 !important; }
+    #emptyState { background:linear-gradient(145deg,#122638,#0d1b28) !important; }
+    #emptyState h3 { color:#eaf8fc !important; }
+    #trashCountBadge { background:rgba(255,173,92,.18) !important;color:#ffc58c !important; }
+    #backupMenu { background:#102131 !important;border-color:var(--rb-line) !important; }
+    #backupMenu button,#backupMenu label { color:#c4d8e1 !important; }
+    #toastBanner { background:#112c3a !important;border:1px solid rgba(57,215,232,.3) !important;color:#e5faff !important;box-shadow:0 12px 36px rgba(0,0,0,.4) !important; }
+    .shadow-lg,.shadow-xl { box-shadow:0 16px 42px rgba(0,0,0,.35) !important; }
+    ::-webkit-scrollbar { width:9px;height:9px; } ::-webkit-scrollbar-track { background:#0a1520; } ::-webkit-scrollbar-thumb { background:#244456;border:2px solid #0a1520;border-radius:20px; }
+    @media(max-width:700px) {
+      main { padding-top:14px !important; }
+      .rb-command-hero { min-height:165px;padding:22px 18px 40px;border-radius:15px; }
+      .rb-command-hero h2 { max-width:260px;font-size:31px;line-height:1.02; }
+      .rb-command-hero p { max-width:250px;font-size:11px;line-height:1.5; }
+      .rb-eyebrow { font-size:8px;letter-spacing:.13em;gap:6px; }
+      .rb-hero-mark { position:absolute;right:0;top:18px;width:104px;height:100px;margin:0;opacity:.72;transform:scale(.72);transform-origin:center; }
+      .rb-hero-foot { left:18px;right:18px;font-size:8px;letter-spacing:.1em; }
+      header .max-w-7xl { padding-top:10px !important;padding-bottom:10px !important; }
+      header .max-w-7xl > div:last-child { gap:6px !important; }
+      header .max-w-7xl > div:last-child button { padding:8px 9px !important;font-size:10px !important; }
+      header .max-w-7xl > div:last-child button span { white-space:nowrap; }
+      #summarySection .frosted-panel { min-height:98px;padding:13px !important; }
+      #summarySection .frosted-panel .text-2xl { font-size:20px !important; }
+      #cardsContainer { gap:13px !important; }
+    }
+
     </style>
+
+<style id="robobom-warm-industrial-palette">
+/* Warm industrial palette: graphite, muted brass and acid-lime. No dominant blue. */
+:root { --rb-bg:#111310; --rb-panel:#1b1e18; --rb-panel2:#24271f; --rb-line:rgba(190,174,126,.20); --rb-text:#eee9dc; --rb-muted:#aaa48f; --rb-cyan:#d6a85f; --rb-lime:#c5df72; --rb-orange:#e18a4b; color-scheme:dark; }
+body { background-color:#111310 !important; background-image:radial-gradient(ellipse at 12% 0%,rgba(151,111,48,.15),transparent 34%),radial-gradient(ellipse at 92% 12%,rgba(125,150,67,.10),transparent 27%),linear-gradient(rgba(181,163,119,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(181,163,119,.035) 1px,transparent 1px) !important; }
+body:before { background:linear-gradient(120deg,transparent 0 48%,rgba(214,168,95,.025) 48.1% 48.3%,transparent 48.4%); }
+header.frosted-header { background:rgba(17,19,16,.95) !important; border-bottom-color:rgba(214,168,95,.28) !important; }
+header .w-10.h-10 { color:#d6a85f !important; border-color:rgba(214,168,95,.45) !important; background:linear-gradient(145deg,#3a3020,#1d2119) !important; }
+.rb-command-hero { border-color:rgba(214,168,95,.32) !important; background:linear-gradient(112deg,rgba(43,39,28,.99),rgba(24,27,21,.98) 58%,rgba(35,40,25,.96)) !important; }
+.rb-command-hero:before { border-color:rgba(214,168,95,.16) !important; box-shadow:0 0 0 24px rgba(214,168,95,.025),0 0 0 52px rgba(214,168,95,.02),0 0 70px rgba(214,168,95,.07) !important; }
+.rb-command-hero:after { background:linear-gradient(135deg,transparent 49.7%,rgba(214,168,95,.09) 50%,transparent 50.4%) !important; }
+.rb-hero-grid { background-image:linear-gradient(rgba(181,163,119,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(181,163,119,.12) 1px,transparent 1px) !important; }
+.rb-chip { border-color:rgba(214,168,95,.65) !important; background:rgba(39,34,23,.9) !important; box-shadow:0 0 35px rgba(214,168,95,.14),inset 0 0 22px rgba(214,168,95,.10) !important; }
+.rb-orbit { border-color:rgba(214,168,95,.26) !important; }
+.frosted-panel { background:linear-gradient(145deg,rgba(34,37,29,.97),rgba(24,27,21,.98)) !important; }
+.text-cyan-100,.text-cyan-200,.text-cyan-300,.text-cyan-400,.text-sky-300 { color:#d6b978 !important; }
+.bg-cyan-950,.bg-cyan-900 { background-color:rgba(112,83,39,.24) !important; }
+.border-cyan-300,.border-cyan-400,.border-cyan-500 { border-color:rgba(214,168,95,.42) !important; }
+header button.bg-indigo-600, main button.bg-indigo-600 { background:linear-gradient(135deg,#b98742,#8c632e) !important;color:#fff8e9 !important;border-color:rgba(226,185,111,.55) !important;box-shadow:0 7px 20px rgba(177,126,55,.15) !important; }
+header button.bg-indigo-50\/90,header button.bg-emerald-50\/90,header button.bg-amber-50 { background:#302b20 !important;color:#e5d3a5 !important;border-color:rgba(214,168,95,.25) !important; }
+#syncStatusBtn { background:#29291e !important;color:#d6c58f !important;border-color:rgba(197,223,114,.27) !important; }
+#currencySelect,input,select,textarea { background:#171a14 !important;color:#eee9dc !important;border-color:rgba(190,174,126,.25) !important; }
+input::placeholder,textarea::placeholder { color:#827d6c !important; }
+#projectPillsContainer button { background:#24271f !important;color:#c5bda7 !important;border-color:rgba(190,174,126,.2) !important; }
+#projectPillsContainer button[aria-pressed="true"],#projectPillsContainer button.active { background:rgba(139,111,52,.22) !important;color:#e6c77f !important;border-color:rgba(214,168,95,.55) !important; }
+#cardsContainer article { background:linear-gradient(155deg,#25291f,#191c16) !important;border-color:rgba(190,174,126,.22) !important; }
+#cardsContainer article:hover { border-color:rgba(214,168,95,.48) !important; }
+#cardsContainer article .h-48 { background:#171a14 !important;border-color:rgba(190,174,126,.2) !important; }
+#cardsContainer article .rounded-xl.border { background:#20241b !important;border-color:rgba(190,174,126,.19) !important; }
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline-color:rgba(214,168,95,.45) !important; }
+@media (max-width:640px) { .rb-command-hero { background:linear-gradient(135deg,#302b20,#1b1e18) !important; } }
+</style>
+<style id="robobom-contrast-overhaul">
+/* ROBOBOM HIGH-CONTRAST WARM INDUSTRIAL THEME */
+:root{color-scheme:dark;--rb-bg:#171713;--rb-panel:#24241e;--rb-panel2:#2b2b23;--rb-line:#555344;--rb-text:#f5f1e7;--rb-muted:#c1bba9;--rb-accent:#e0ad59;--rb-accent2:#c98a3d;--rb-good:#b7d879;}
+html,body{background-color:#171713!important;color:#f5f1e7!important}
+body{background-image:radial-gradient(ellipse at 14% 0%,rgba(224,173,89,.10),transparent 36%),radial-gradient(ellipse at 92% 10%,rgba(183,216,121,.055),transparent 28%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px)!important;background-size:auto,auto,36px 36px,36px 36px!important}
+header.frosted-header{background:rgba(23,23,19,.97)!important;border-bottom:1px solid #62563e!important;box-shadow:0 8px 30px rgba(0,0,0,.42)!important}
+header h1{color:#fff9ed!important} header p{color:#d0c9b8!important}
+.rb-command-hero{background:linear-gradient(112deg,#29271f,#302b20 60%,#24251e)!important;border:1px solid #76613c!important;box-shadow:0 18px 48px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.07)!important}
+.rb-command-hero h2,.rb-command-hero h2 span{color:#f3c777!important}.rb-command-hero p{color:#ded6c5!important}
+.rb-eyebrow,.rb-hero-coord,.rb-hero-foot{color:#c8b993!important}.rb-chip{color:#f0bd69!important;border-color:#a9854e!important;background:#30291e!important;box-shadow:inset 0 0 18px rgba(224,173,89,.12)!important}.rb-orbit{border-color:rgba(224,173,89,.38)!important}
+.frosted-panel,#tableContainer,.rounded-2xl.bg-white,.rounded-3xl.bg-white,.bg-white.border{background:#27271f!important;border:1px solid #565344!important;color:#f5f1e7!important;box-shadow:0 12px 28px rgba(0,0,0,.28)!important}
+.text-slate-900,.text-slate-800,.text-slate-700,.text-gray-900,.text-gray-800,.text-gray-700{color:#fff9ed!important}
+.text-slate-600,.text-slate-500,.text-slate-400,.text-gray-600,.text-gray-500,.text-gray-400,.text-zinc-500,.text-neutral-500{color:#c9c2b1!important}
+main p,main label,main span,main small{ text-shadow:none }
+input,select,textarea,#currencySelect{background:#181914!important;color:#fff9ed!important;border:1px solid #716b58!important;caret-color:#f0bd69!important}
+input::placeholder,textarea::placeholder{color:#b5ad9a!important;opacity:1!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #e0ad59!important;outline-offset:1px!important;border-color:#e0ad59!important}
+#searchInput,#searchInput input,input[placeholder*="Search"],input[placeholder*="search"]{background:#181914!important;color:#fff9ed!important;border-color:#716b58!important}
+button{color:#f7f1e5!important}
+header button,main button{border-color:#625b49!important}
+header button.bg-indigo-600,main button.bg-indigo-600,button.bg-indigo-600{background:linear-gradient(135deg,#d9a34e,#b77b32)!important;color:#17140e!important;border:1px solid #f0c77f!important;box-shadow:0 5px 16px rgba(0,0,0,.25)!important;font-weight:700!important}
+header button.bg-white,main button.bg-white,button.bg-white{background:#343329!important;color:#f7f1e5!important;border-color:#6b654f!important}
+#syncStatusBtn{background:#343025!important;color:#f2d59e!important;border-color:#8a7048!important}
+#projectPillsContainer button{background:#333228!important;color:#e8e0cf!important;border:1px solid #625b49!important}
+#projectPillsContainer button[aria-pressed="true"],#projectPillsContainer button.active{background:#574326!important;color:#ffe0a3!important;border-color:#d6a85d!important}
+#cardsContainer article{background:linear-gradient(155deg,#2c2c24,#22221c)!important;border:1px solid #5c5848!important;color:#f5f1e7!important;box-shadow:0 14px 30px rgba(0,0,0,.3)!important}
+#cardsContainer article .rounded-xl.border{background:#302f26!important;border-color:#625b49!important}
+#cardsContainer article footer,#cardsContainer article>div:last-child{background:#1e1f19!important;border-color:#514d3e!important}
+#tableContainer{background:#25251f!important}#tableContainer thead{background:#39372c!important;color:#fff0cf!important}#tableContainer th{color:#f2d59e!important;font-weight:800!important}#tableBody tr{border-color:#514d40!important}#tableBody tr:nth-child(even){background:rgba(255,255,255,.025)!important}#tableBody tr:hover{background:rgba(224,173,89,.10)!important}
+#projectModal>div,#componentModal>div,#syncModal>div,#trashModal>div,#confirmModal>div{background:#292920!important;border:1px solid #756342!important;color:#fff8e9!important}
+#projectModal h2,#componentModal h2,#syncModal h2,#trashModal h2,#confirmModal h3{color:#fff6e4!important}#projectModal label,#componentModal label{color:#e0d6c2!important}
+#photoDropzone,#emptyState{background:#24241d!important;border-color:#625b49!important}#emptyState h3{color:#fff6e4!important}
+#backupMenu{background:#292920!important;border-color:#625b49!important}#backupMenu button,#backupMenu label{color:#f1eadb!important}
+#toastBanner{background:#383123!important;border:1px solid #9b7944!important;color:#fff4dd!important}
+#trashCountBadge{background:#5a4023!important;color:#ffe0a3!important}
+:focus-visible{outline:3px solid #f0bd69!important;outline-offset:2px!important}
+@media(max-width:700px){.rb-command-hero{padding:22px 18px 44px}.rb-hero-foot{left:18px;right:18px}.rb-command-hero h2{font-size:clamp(27px,8vw,38px)}main{padding-left:12px!important;padding-right:12px!important}}
+</style>
+
+
+<style id="robobom-mobile-native-app">
+/* Premium mobile app shell: frosted glass, warm titanium and floating action dock */
+:root{--app-glass:rgba(37,37,30,.76);--app-stroke:rgba(239,222,184,.18);--app-gold:#e6bd78;--app-cream:#f7f1e6;--app-muted:#bdb5a4}
+#mobileAppDock,#mobileToolsSheet{display:none}
+@media(max-width:700px){
+ html,body{min-height:100%;overscroll-behavior-y:contain}
+ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important;background-attachment:fixed!important}
+ header.frosted-header{position:sticky!important;top:0!important;z-index:45!important;background:rgba(25,25,21,.78)!important;backdrop-filter:blur(28px) saturate(165%)!important;-webkit-backdrop-filter:blur(28px) saturate(165%)!important;border-bottom:1px solid rgba(255,255,255,.09)!important}
+ header .max-w-7xl{padding:11px 16px!important;min-height:64px}
+ header .max-w-7xl>div:first-child{gap:10px!important}
+ header h1{font-size:23px!important;letter-spacing:.07em!important}
+ header p{font-size:9px!important;max-width:205px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ header .max-w-7xl>div:last-child{display:flex!important;justify-content:flex-end;margin-left:auto}
+ header .max-w-7xl>div:last-child>button,header .max-w-7xl>div:last-child>.relative{display:none!important}
+ header #currencySelect{min-height:38px;padding:7px 10px!important}
+ main{padding:12px 13px 24px!important}
+ .rb-command-hero{min-height:130px!important;padding:19px 17px 34px!important;border-radius:22px!important;background:linear-gradient(135deg,rgba(60,52,37,.86),rgba(31,32,25,.78))!important;backdrop-filter:blur(22px)!important;box-shadow:0 14px 40px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.1)!important}
+ .rb-command-hero h2{font-size:25px!important;max-width:220px!important}
+ .rb-command-hero p{font-size:10px!important;max-width:220px!important}
+ .rb-hero-mark{opacity:.45!important;transform:scale(.58)!important;right:-7px!important;top:9px!important}
+ .rb-hero-foot{font-size:7px!important;bottom:10px!important}
+ #summarySection{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin-top:12px!important}
+ #summarySection .frosted-panel{min-height:83px!important;padding:12px!important;border-radius:17px!important}
+ #summarySection .frosted-panel .text-2xl{font-size:19px!important}
+ #summarySection .frosted-panel p{font-size:10px!important}
+ #projectControls{padding:12px!important;border-radius:19px!important;gap:10px!important}
+ #projectPillsContainer{min-width:0}
+ #projectPillsContainer button{font-size:11px!important;padding:7px 11px!important}
+ #searchInput{font-size:13px!important;min-height:43px!important;border-radius:14px!important}
+ #viewCardsBtn,#viewTableBtn,#viewPurchaseBtn{min-height:38px!important}
+ #cardsContainer{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
+ #tableContainer{border-radius:17px!important}
+ #mobileAppDock{position:fixed!important;display:grid!important;grid-template-columns:1fr 1fr 1.22fr 1fr 1fr;align-items:end;gap:3px;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));height:76px;padding:8px 8px 7px;border:1px solid rgba(255,255,255,.18);border-radius:27px;background:linear-gradient(145deg,rgba(75,72,60,.72),rgba(28,29,24,.78));backdrop-filter:blur(32px) saturate(180%);-webkit-backdrop-filter:blur(32px) saturate(180%);box-shadow:0 14px 45px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.22);z-index:80}
+ .dock-item{height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0!important;background:transparent!important;color:#c7c0b1!important;font:600 9px 'Inter',sans-serif!important;letter-spacing:.01em;padding:3px!important;border-radius:16px!important;box-shadow:none!important}
+ .dock-item svg{width:20px;height:20px;stroke:currentColor}
+ .dock-item.active{color:#f1cc8b!important;background:rgba(230,189,120,.12)!important}
+ .dock-add-wrap{height:68px;display:flex;align-items:flex-start;justify-content:center;position:relative}
+ #dockAddButton{width:62px;height:62px;margin-top:-22px;border-radius:50%!important;border:1px solid rgba(255,245,219,.7)!important;background:linear-gradient(145deg,#f0d49d,#b9874b)!important;color:#282116!important;display:grid;place-items:center;box-shadow:0 8px 25px rgba(190,140,70,.38),inset 0 2px 5px rgba(255,255,255,.65),inset 0 -4px 9px rgba(104,68,28,.22)!important;transform:none!important}
+ #dockAddButton svg{width:28px;height:28px;stroke:#2b2418;stroke-width:2.5}
+ #mobileToolsSheet{display:block;position:fixed;inset:0;z-index:90;pointer-events:none;visibility:hidden;transition:visibility .25s}
+ #mobileToolsSheet.open{visibility:visible;pointer-events:auto}
+ #mobileToolsBackdrop{position:absolute;inset:0;background:rgba(0,0,0,.48);opacity:0;transition:opacity .25s;backdrop-filter:blur(5px)}
+ #mobileToolsSheet.open #mobileToolsBackdrop{opacity:1}
+ #mobileToolsPanel{position:absolute;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));padding:18px;border-radius:25px;border:1px solid rgba(255,255,255,.19);background:rgba(39,39,32,.91);backdrop-filter:blur(34px) saturate(170%);-webkit-backdrop-filter:blur(34px) saturate(170%);box-shadow:0 20px 65px rgba(0,0,0,.55);transform:translateY(18px);opacity:0;transition:transform .25s,opacity .25s}
+ #mobileToolsSheet.open #mobileToolsPanel{transform:translateY(0);opacity:1}
+ .mobile-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}
+ .mobile-tool{min-height:76px;border:1px solid rgba(255,255,255,.1)!important;border-radius:17px!important;background:rgba(255,255,255,.055)!important;color:#f4ead8!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:10px!important;font-weight:600!important}
+ .mobile-tool svg{width:20px;height:20px;color:#e6bd78}
+ #toastBanner{bottom:calc(100px + env(safe-area-inset-bottom))!important;left:16px!important;right:16px!important;justify-content:center}
+ #projectModal,#componentModal,#syncModal,#trashModal,#confirmModal{padding:12px!important}
+ #projectModal>div,#componentModal>div,#syncModal>div,#trashModal>div,#confirmModal>div{max-height:88dvh!important;overflow-y:auto!important;border-radius:24px!important}
+}
+@media(min-width:701px){#mobileAppDock,#mobileToolsSheet{display:none!important}}
+</style>
+
+<style id="robobom-light-blue-glass-theme">
+:root {
+    color-scheme: light;
+    --rb-bg: #f4f8fd;
+    --rb-panel: rgba(255,255,255,.72);
+    --rb-panel2: rgba(239,247,255,.78);
+    --rb-line: rgba(125,170,213,.28);
+    --rb-text: #26384b;
+    --rb-muted: #647a90;
+    --rb-cyan: #62a9ed;
+    --rb-lime: #70b98c;
+    --rb-orange: #e7aa62;
+    --rb-accent: #65a6e8;
+}
+html, body {
+    background-color: #f4f8fd !important;
+    color: #26384b !important;
+}
+body {
+    background-color: #eaf3fc !important;
+    background-image:
+        radial-gradient(ellipse at 12% 8%, rgba(116,183,244,.38), transparent 38%),
+        radial-gradient(ellipse at 92% 14%, rgba(171,214,250,.48), transparent 34%),
+        radial-gradient(ellipse at 55% 78%, rgba(207,229,249,.56), transparent 42%),
+        linear-gradient(rgba(111,157,198,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(111,157,198,.055) 1px, transparent 1px) !important;
+    background-size: auto, auto, auto, 40px 40px, 40px 40px !important;
+    background-attachment: fixed !important;
+}
+body:before {
+    background: linear-gradient(120deg, transparent 0 48%, rgba(91,161,224,.045) 48.1% 48.3%, transparent 48.4%) !important;
+}
+header.frosted-header {
+    background: rgba(255,255,255,.52) !important;
+    border-bottom-color: rgba(255,255,255,.82) !important;
+    box-shadow: 0 10px 32px rgba(56,102,148,.14), inset 0 1px rgba(255,255,255,.92) !important;
+    backdrop-filter: blur(32px) saturate(185%) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(185%) !important;
+}
+header h1 { color: #26384b !important; }
+header p { color: #657d94 !important; }
+header .w-10.h-10 {
+    color: #4b96dc !important;
+    border-color: rgba(111,169,221,.34) !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(222,239,255,.82)) !important;
+    box-shadow: 0 5px 16px rgba(82,139,193,.12) !important;
+}
+.rb-command-hero {
+    border-color: rgba(255,255,255,.88) !important;
+    background: linear-gradient(112deg, rgba(255,255,255,.62), rgba(205,231,255,.52) 58%, rgba(232,244,255,.58)) !important;
+    box-shadow: 0 20px 52px rgba(68,119,166,.18), inset 0 1px rgba(255,255,255,.96), inset 0 -1px rgba(113,169,218,.12) !important;
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+}
+.rb-command-hero:before {
+    border-color: rgba(93,158,216,.18) !important;
+    box-shadow: 0 0 0 24px rgba(93,158,216,.035), 0 0 0 52px rgba(93,158,216,.025), 0 0 70px rgba(93,158,216,.08) !important;
+}
+.rb-command-hero:after { background: linear-gradient(135deg, transparent 49.7%, rgba(93,158,216,.09) 50%, transparent 50.4%) !important; }
+.rb-hero-grid {
+    background-image: linear-gradient(rgba(101,157,203,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(101,157,203,.12) 1px, transparent 1px) !important;
+}
+.rb-eyebrow, .rb-hero-coord, .rb-hero-foot { color: #69839a !important; }
+.rb-pulse { background: #71bb91 !important; box-shadow: 0 0 12px rgba(113,187,145,.48) !important; }
+.rb-eyebrow-divider { color: #9ab5cc !important; }
+.rb-command-hero h2 { color: #304b65 !important; }
+.rb-command-hero h2 span { color: #4d9ce5 !important; }
+.rb-command-hero p { color: #647d94 !important; }
+.rb-hero-foot b { color: #5098d2 !important; }
+.rb-chip {
+    color: #579cdb !important;
+    border-color: rgba(91,157,213,.48) !important;
+    background: rgba(255,255,255,.72) !important;
+    box-shadow: 0 0 35px rgba(91,157,213,.12), inset 0 0 22px rgba(91,157,213,.08) !important;
+}
+.rb-orbit { border-color: rgba(91,157,213,.26) !important; }
+.rb-orbit-b { border-color: rgba(112,185,140,.30) !important; }
+.frosted-panel, #tableContainer, .rounded-2xl.bg-white, .rounded-3xl.bg-white, .bg-white.border {
+    background: linear-gradient(145deg, rgba(255,255,255,.66), rgba(239,247,255,.48)) !important;
+    border-color: rgba(255,255,255,.88) !important;
+    color: #26384b !important;
+    box-shadow: 0 14px 34px rgba(66,111,153,.14), inset 0 1px rgba(255,255,255,.98), inset 0 -1px rgba(107,162,210,.10) !important;
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+}
+.text-slate-900, .text-slate-800, .text-slate-700, .text-gray-900, .text-gray-800, .text-gray-700 {
+    color: #293e53 !important;
+}
+.text-slate-600, .text-slate-500, .text-slate-400, .text-gray-600, .text-gray-500, .text-gray-400, .text-zinc-500, .text-neutral-500 {
+    color: #4d6278 !important;
+}
+.text-slate-100, .text-slate-200, .text-slate-300 { color: #354d64 !important; }
+.text-cyan-100, .text-cyan-200, .text-cyan-300, .text-cyan-400, .text-sky-300 { color: #3478ad !important; }
+.text-emerald-700, .text-emerald-600, .text-emerald-400, .text-emerald-300 { color: #397451 !important; }
+.bg-white, .bg-white\/80, .bg-white\/95, .bg-slate-50, .bg-slate-50\/70, .bg-slate-50\/90, .bg-slate-100, .bg-slate-100\/90 {
+    background-color: rgba(255,255,255,.76) !important;
+}
+.border-slate-100, .border-slate-200, .border-slate-200\/70, .border-slate-200\/80, .border-slate-200\/90, .border-slate-300\/90 {
+    border-color: rgba(125,170,213,.30) !important;
+}
+button, input, select, textarea { font-family: 'Space Grotesk', Inter, sans-serif; }
+button { color: #38536d !important; }
+header button, main button { border-color: rgba(125,170,213,.34) !important; }
+header button.bg-indigo-600, main button.bg-indigo-600, button.bg-indigo-600 {
+    background: linear-gradient(135deg, #72b5f2, #5599dc) !important;
+    color: #fff !important;
+    border-color: rgba(86,151,210,.48) !important;
+    box-shadow: 0 6px 18px rgba(82,145,204,.20) !important;
+}
+header button.bg-indigo-50\/90, header button.bg-emerald-50\/90, header button.bg-amber-50 {
+    background: rgba(255,255,255,.72) !important;
+    color: #456b8c !important;
+    border-color: rgba(125,170,213,.30) !important;
+}
+header button.bg-white, main button.bg-white, button.bg-white {
+    background: rgba(255,255,255,.76) !important;
+    color: #405d78 !important;
+}
+button.bg-slate-900, button.bg-slate-800, main button.bg-slate-900, main button.bg-slate-800 {
+    background: linear-gradient(135deg, #76b7ee, #5b9cdb) !important;
+    color: #fff !important;
+}
+button.bg-rose-600, button.text-white, .text-white { color: #fff !important; }
+button.text-rose-600, button.hover\:text-rose-600 { color: #c45059 !important; }
+button.text-emerald-700, button.text-emerald-600 { color: #478b68 !important; }
+#syncStatusBtn.bg-emerald-50 { background: rgba(230,246,237,.82) !important; color: #397c58 !important; border-color: rgba(112,185,140,.42) !important; }
+#syncStatusBtn.bg-amber-50 { background: rgba(255,247,230,.86) !important; color: #946b2e !important; border-color: rgba(220,177,103,.42) !important; }
+#syncStatusBtn.bg-rose-50 { background: rgba(255,238,238,.86) !important; color: #a94850 !important; border-color: rgba(219,133,139,.42) !important; }
+#syncStatusBtn.bg-slate-100 { background: rgba(241,247,252,.86) !important; color: #607890 !important; border-color: rgba(125,170,213,.32) !important; }
+#currencySelect, input, select, textarea {
+    background: rgba(255,255,255,.76) !important;
+    color: #304960 !important;
+    border-color: rgba(125,170,213,.38) !important;
+    caret-color: #4e9bdd !important;
+}
+#searchInput {
+    background: rgba(255,255,255,.82) !important;
+    color: #304960 !important;
+    border-color: rgba(125,170,213,.38) !important;
+}
+input::placeholder, textarea::placeholder { color: #879bad !important; }
+#projectPillsContainer button {
+    background: rgba(255,255,255,.72) !important;
+    color: #55718b !important;
+    border-color: rgba(125,170,213,.30) !important;
+}
+#projectPillsContainer button[aria-pressed="true"], #projectPillsContainer button.active {
+    background: rgba(213,235,255,.78) !important;
+    color: #347db9 !important;
+    border-color: rgba(91,157,213,.52) !important;
+}
+#cardsContainer article {
+    background: linear-gradient(155deg, rgba(255,255,255,.62), rgba(225,240,255,.52)) !important;
+    border-color: rgba(255,255,255,.90) !important;
+    color: #2d4359 !important;
+    box-shadow: 0 16px 38px rgba(66,111,153,.16), inset 0 1px rgba(255,255,255,.98), inset 0 -1px rgba(107,162,210,.11) !important;
+    backdrop-filter: blur(28px) saturate(175%);
+    -webkit-backdrop-filter: blur(28px) saturate(175%);
+}
+#cardsContainer article:hover { border-color: rgba(91,157,213,.52) !important; }
+#cardsContainer article .h-48 { background: rgba(227,240,252,.72) !important; border-color: rgba(125,170,213,.25) !important; }
+#cardsContainer article .rounded-xl.border { background: rgba(248,252,255,.75) !important; border-color: rgba(125,170,213,.25) !important; }
+#cardsContainer article footer, #cardsContainer article > div:last-child { background: rgba(239,247,255,.62) !important; border-color: rgba(125,170,213,.24) !important; }
+#tableContainer {
+    background: linear-gradient(145deg, rgba(255,255,255,.60), rgba(231,243,255,.48)) !important;
+    border-color: rgba(255,255,255,.88) !important;
+    box-shadow: 0 14px 34px rgba(66,111,153,.14), inset 0 1px rgba(255,255,255,.98) !important;
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+}
+#tableContainer thead { background: rgba(225,240,254,.90) !important; color: #35566f !important; }
+#tableContainer th { color: #355c7c !important; font-size: 12px !important; line-height: 1.35 !important; }
+#tableContainer td { color: #30485e !important; font-size: 14px !important; line-height: 1.45 !important; }
+#tableContainer td .text-slate-100, #tableContainer td .text-slate-200, #tableContainer td .text-slate-300, #tableContainer td .text-slate-400, #tableContainer td .text-slate-500 {
+    color: #4d6278 !important;
+}
+#tableContainer td .text-cyan-200, #tableContainer td .text-cyan-300 { color: #3478ad !important; }
+#tableContainer td .text-emerald-300, #tableContainer td .text-emerald-400 { color: #397451 !important; }
+#tableBody tr { border-color: rgba(125,170,213,.22) !important; }
+#tableBody tr:nth-child(even) { background: rgba(234,245,255,.32) !important; }
+#tableBody tr:hover { background: rgba(204,231,255,.40) !important; }
+@media (max-width: 700px) {
+    #tableContainer th { font-size: 11px !important; }
+    #tableContainer td { font-size: 13px !important; }
+}
+#projectModal > div, #componentModal > div, #syncModal > div, #trashModal > div, #confirmModal > div {
+    background: rgba(255,255,255,.72) !important;
+    border-color: rgba(255,255,255,.88) !important;
+    color: #2d4359 !important;
+    box-shadow: 0 24px 70px rgba(52,91,128,.20) !important;
+    backdrop-filter: blur(28px) saturate(155%);
+    -webkit-backdrop-filter: blur(28px) saturate(155%);
+}
+#projectModal h2, #componentModal h2, #syncModal h2, #trashModal h2, #confirmModal h3 { color: #2d4359 !important; }
+#projectModal label, #componentModal label { color: #607990 !important; }
+#projectModal .border-b, #componentModal .border-b, #syncModal .border-b, #trashModal .border-b { border-color: rgba(125,170,213,.24) !important; }
+#photoDropzone, #emptyState { background: rgba(244,249,255,.74) !important; border-color: rgba(125,170,213,.30) !important; }
+#emptyState h3 { color: #2d4359 !important; }
+#trashCountBadge { background: rgba(225,239,253,.88) !important; color: #4d7398 !important; }
+#backupMenu { background: rgba(255,255,255,.68) !important; border-color: rgba(255,255,255,.88) !important; box-shadow: 0 16px 38px rgba(55,93,130,.16) !important; backdrop-filter: blur(28px) saturate(175%); -webkit-backdrop-filter: blur(28px) saturate(175%); }
+#backupMenu button, #backupMenu label { color: #405d78 !important; }
+#toastBanner { background: rgba(232,244,255,.78) !important; border-color: rgba(255,255,255,.86) !important; color: #365a78 !important; box-shadow: 0 12px 36px rgba(55,93,130,.18) !important; backdrop-filter: blur(26px) saturate(175%); -webkit-backdrop-filter: blur(26px) saturate(175%); }
+#lightboxModal { background: rgba(238,247,255,.94) !important; color: #2d4359 !important; }
+#lightboxModal button { background: rgba(255,255,255,.78) !important; color: #4a7ca8 !important; border-color: rgba(125,170,213,.35) !important; }
+#lightboxModal h3, #lightboxModal .text-slate-400 { color: #526e88 !important; }
+#mobileAppDock {
+    background: rgba(255,255,255,.62) !important;
+    border-color: rgba(255,255,255,.90) !important;
+    box-shadow: 0 16px 44px rgba(55,93,130,.22), inset 0 1px rgba(255,255,255,.98), inset 0 -1px rgba(107,162,210,.12) !important;
+    backdrop-filter: blur(32px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
+}
+#mobileAppDock .dock-item { color: #627b92 !important; }
+#mobileAppDock .dock-item.active { color: #428ed0 !important; background: rgba(208,232,253,.62) !important; }
+#dockAddButton { background: linear-gradient(145deg, #83c2f5, #5599dc) !important; border-color: rgba(255,255,255,.85) !important; box-shadow: 0 8px 25px rgba(81,145,204,.30), inset 0 2px 5px rgba(255,255,255,.58) !important; }
+#dockAddButton svg { stroke: #fff !important; }
+#mobileToolsPanel {
+    background: rgba(255,255,255,.70) !important;
+    border-color: rgba(255,255,255,.88) !important;
+    box-shadow: 0 20px 60px rgba(52,91,128,.22) !important;
+    backdrop-filter: blur(30px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(160%) !important;
+}
+#mobileToolsPanel .text-stone-50 { color: #2d4359 !important; }
+#mobileToolsPanel .text-amber-200\/70 { color: #6685a1 !important; }
+#mobileToolsPanel .mobile-tool { background: rgba(238,247,255,.78) !important; border-color: rgba(125,170,213,.28) !important; color: #435f79 !important; }
+#mobileToolsPanel .mobile-tool svg { color: #5599dc !important; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, :focus-visible {
+    outline-color: rgba(86,157,219,.52) !important;
+}
+::-webkit-scrollbar-track { background: #eff5fb !important; }
+::-webkit-scrollbar-thumb { background: #b7d2ea !important; border-color: #eff5fb !important; }
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -142,9 +607,13 @@
                     </div>
                 </div>
 
+                <button type="button" onclick="openTrashModal()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs sm:text-sm font-semibold text-amber-900 inline-flex items-center gap-1.5 transition cursor-pointer">
+                    <span aria-hidden="true">▣</span><span>Trash</span><span id="trashCountBadge" class="ml-0.5 px-1.5 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[10px]">0</span>
+                </button>
+
                 <!-- Primary Add Component Button -->
                 <button type="button" onclick="openComponentModal()"
-                    class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                    class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shadow-lg shadow-indigo-600/15 transition cursor-pointer">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="12" y1="5" x2="12" y2="19"></line>
                         <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -158,8 +627,24 @@
     <!-- Main Workspace -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
+        <!-- Robotic command-deck masthead -->
+        <section class="rb-command-hero" aria-label="RoboBOM command dashboard">
+            <div class="rb-hero-grid"></div>
+            <div class="rb-hero-copy">
+                <div class="rb-eyebrow"><span class="rb-pulse"></span> ENGINEERING WORKSPACE <span class="rb-eyebrow-divider">/</span> HARDWARE INTELLIGENCE</div>
+                <h2>ROBOTICS <span>COMMAND DECK</span></h2>
+                <p>Track components. Compare vendors. Engineer smarter builds.</p>
+            </div>
+            <div class="rb-hero-mark" aria-hidden="true">
+                <div class="rb-orbit rb-orbit-a"></div><div class="rb-orbit rb-orbit-b"></div>
+                <div class="rb-chip"><svg viewBox="0 0 64 64" fill="none"><path d="M20 17h24v30H20z" stroke="currentColor" stroke-width="2"/><path d="M26 24h12v16H26z" stroke="currentColor" stroke-width="2"/><path d="M25 9v8m14-8v8M25 47v8m14-8v8M12 25h8m-8 14h8m24-14h8m-8 14h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg></div>
+                <span class="rb-hero-coord">RBM // SYS-01</span>
+            </div>
+            <div class="rb-hero-foot"><span>BUILD STATUS <b>MONITORING</b></span><span>INVENTORY &amp; PROCUREMENT SYSTEM</span></div>
+        </section>
+
         <!-- BOM Summary KPI Cards -->
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <section id="summarySection" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <div class="frosted-panel rounded-2xl p-4">
                 <p id="kpiScopeTitle" class="text-xs font-semibold text-slate-500">All Projects Hardware</p>
                 <div class="mt-1.5 flex items-baseline gap-2">
@@ -191,7 +676,7 @@
         </section>
 
         <!-- Project Pills, Search & View Switcher -->
-        <section class="frosted-panel rounded-2xl p-4 space-y-3.5">
+        <section id="projectControls" class="frosted-panel rounded-2xl p-4 space-y-3.5">
             <!-- Project Filter Header & Pills -->
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 flex-1" id="projectPillsContainer">
@@ -258,6 +743,11 @@
                         </svg>
                         <span>BOM Table</span>
                     </button>
+                    <button id="viewPurchaseBtn" type="button" onclick="setViewMode('purchase')"
+                        class="px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer text-slate-600 hover:text-slate-900">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M8 3v18M3 9h18M3 15h18"/></svg>
+                        <span>Purchase List</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -293,16 +783,12 @@
         <section id="tableContainer" class="hidden frosted-panel rounded-2xl overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
-                    <thead>
+                    <thead id="tableHead">
                         <tr class="border-b border-slate-200/90 bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                            <th class="py-3.5 px-4">Component &amp; Specs</th>
-                            <th class="py-3.5 px-4">Project</th>
-                            <th class="py-3.5 px-4 text-center">Qty</th>
-                            <th class="py-3.5 px-4">Best Store Deal</th>
-                            <th class="py-3.5 px-4 text-right">Unit Price</th>
-                            <th class="py-3.5 px-4 text-right">Line Total</th>
-                            <th class="py-3.5 px-4 text-right">Savings</th>
-                            <th class="py-3.5 px-4 text-right">Actions</th>
+                            <th class="py-3.5 px-2.5 sm:px-4">Component Name</th>
+                            <th class="py-3.5 px-2.5 sm:px-4">Best Price</th>
+                            <th class="py-3.5 px-2.5 sm:px-4">Best Vendor</th>
+                            <th class="py-3.5 px-2.5 sm:px-4 text-center">Quantity</th>
                         </tr>
                     </thead>
                     <tbody id="tableBody" class="divide-y divide-slate-200/70 text-xs sm:text-sm">
@@ -639,6 +1125,59 @@
         </div>
     </div>
 
+    <!-- Trash / Recovery Modal -->
+    <div id="trashModal" class="hidden fixed inset-0 z-50 items-center justify-center p-3 sm:p-5 bg-slate-950/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="trashModalTitle">
+      <div class="w-full max-w-2xl max-h-[88vh] overflow-hidden rounded-[28px] bg-white shadow-2xl border border-white/70 flex flex-col">
+        <div class="px-5 sm:px-7 py-5 border-b border-slate-100 flex items-start justify-between gap-4 bg-gradient-to-r from-amber-50 to-white">
+          <div><p class="text-[10px] uppercase tracking-[.22em] font-bold text-amber-700">Recovery centre</p><h2 id="trashModalTitle" class="mt-1 text-xl font-bold tracking-tight text-slate-950">Recently deleted</h2><p class="mt-1 text-xs text-slate-500">Restore records or permanently remove them.</p></div>
+          <button type="button" onclick="closeTrashModal()" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-50" aria-label="Close trash">✕</button>
+        </div>
+        <div id="trashItemsList" class="p-4 sm:p-6 overflow-y-auto space-y-3"><div class="text-sm text-slate-500 text-center py-10">Trash is empty.</div></div>
+        <div class="px-5 sm:px-7 py-3 border-t border-slate-100 flex justify-between items-center"><span id="trashFooterCount" class="text-xs text-slate-500">0 items</span><button type="button" onclick="closeTrashModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700">Done</button></div>
+      </div>
+    </div>
+
+    <!-- Branded confirmation dialog -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-[60] items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-slate-100">
+        <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl">!</div>
+        <h3 id="confirmTitle" class="mt-4 text-lg font-bold text-slate-950">Are you sure?</h3><p id="confirmMessage" class="mt-2 text-sm leading-6 text-slate-600">This action cannot be undone.</p>
+        <div class="mt-6 flex justify-end gap-2"><button type="button" onclick="resolveConfirmation(false)" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button><button id="confirmAcceptBtn" type="button" onclick="resolveConfirmation(true)" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700">Move to Trash</button></div>
+      </div>
+    </div>
+
+
+    <!-- Native-feel mobile navigation dock -->
+    <nav id="mobileAppDock" aria-label="Main navigation">
+      <button type="button" class="dock-item active" id="dockHome" onclick="mobileNavigate('cards',this)" aria-label="Gallery">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Home</span>
+      </button>
+      <button type="button" class="dock-item" id="dockBom" onclick="mobileNavigate('table',this)" aria-label="BOM table">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 10h16M4 15h16M4 20h16M9 5v15M16 5v15"/></svg><span>BOM</span>
+      </button>
+      <div class="dock-add-wrap"><button type="button" id="dockAddButton" onclick="openComponentModal()" aria-label="Add component"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button></div>
+      <button type="button" class="dock-item" id="dockPurchase" onclick="mobileNavigate('purchase',this)" aria-label="Purchase list">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l1 16H4L5 4Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Purchase</span>
+      </button>
+      <button type="button" class="dock-item" id="dockTools" onclick="toggleMobileTools(true)" aria-label="More tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><path d="M3 5h18M3 19h18" opacity=".45"/></svg><span>More</span>
+      </button>
+    </nav>
+    <div id="mobileToolsSheet" aria-hidden="true">
+      <div id="mobileToolsBackdrop" onclick="toggleMobileTools(false)"></div>
+      <section id="mobileToolsPanel" role="dialog" aria-modal="true" aria-label="More tools">
+        <div class="flex items-center justify-between"><div><div class="text-[10px] uppercase tracking-[.2em] text-amber-200/70 font-bold">RoboBOM controls</div><div class="text-lg font-semibold text-stone-50 mt-1">Workspace tools</div></div><button type="button" onclick="toggleMobileTools(false)" class="w-9 h-9 rounded-full border border-white/15 bg-white/5 text-stone-100">×</button></div>
+        <div class="mobile-tool-grid">
+          <button class="mobile-tool" onclick="toggleMobileTools(false);openProjectModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h7l2 2h9v10H3z"/><path d="M12 11v5M9.5 13.5h5"/></svg><span>Add Project</span></button>
+          <button class="mobile-tool" onclick="toggleMobileTools(false);openTrashModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg><span>Trash</span></button>
+          <button class="mobile-tool" onclick="toggleMobileTools(false);openSyncModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg><span>Cloud Sync</span></button>
+          <button class="mobile-tool" onclick="toggleMobileTools(false);exportBackupJson()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span>Backup</span></button>
+          <button class="mobile-tool" onclick="toggleMobileTools(false);document.getElementById('currencySelect').focus()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6"/></svg><span>Currency</span></button>
+          <button class="mobile-tool" onclick="toggleMobileTools(false);document.getElementById('searchInput').focus();window.scrollTo({top:document.getElementById('searchInput').getBoundingClientRect().top+window.scrollY-100,behavior:'smooth'})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span></button>
+        </div>
+      </section>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2">
         <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -668,8 +1207,9 @@
         let db = null;
         let projects = [];
         let components = [];
+        let trashItems = [];
         let selectedProjectId = 'ALL';
-        let viewMode = 'cards'; // 'cards' | 'table'
+        let viewMode = 'cards'; // 'cards' | 'table' | 'purchase'
         let currentCurrency = 'INR';
         let gasWebAppUrl = ROBOBOM_API_URL;
         let lastSyncTimestamp = null;
@@ -721,245 +1261,320 @@
            READY-TO-PASTE GOOGLE APPS SCRIPT BACKEND CODE (PROJECTS + COMPONENTS)
            ========================================================================== */
         const APPS_SCRIPT_CODE = [
-            '/**',
-            ' * RoboBOM — Google Sheets + Google Drive Backend (Code.gs)',
-            ' * Syncs "Projects" tab, "Components" tab & "RoboBOM_Photos" Drive folder.',
-            ' */',
-            'const COMP_SHEET_NAME = "Components";',
-            'const PROJ_SHEET_NAME = "Projects";',
-            'const FOLDER_NAME = "RoboBOM_Photos";',
-            'const COMP_HEADERS = ["id", "name", "qty", "project", "notes", "storesJson", "photosJson", "updatedAt"];',
-            'const PROJ_HEADERS = ["id", "name", "notes", "color", "createdAt"];',
-            '// Exact legacy demo IDs only; unrelated user records are preserved.',
-            'const LEGACY_DEMO_PROJECT_IDS = ["proj-rover", "proj-drone"];',
-            'const LEGACY_DEMO_COMPONENT_IDS = ["comp-bts7960", "comp-esp32s3", "comp-speedybee"];',
-            '',
-            'function getOrCreateSheet_(name, headers) {',
-            '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
-            '  let sheet = ss.getSheetByName(name);',
-            '  if (!sheet) {',
-            '    sheet = ss.insertSheet(name);',
-            '  }',
-            '  if (sheet.getLastRow() === 0) {',
-            '    sheet.appendRow(headers);',
-            '    sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold");',
-            '    sheet.setFrozenRows(1);',
-            '  }',
-            '  return sheet;',
-            '}',
-            '',
-            'function removeLegacyDemoRows_() {',
-            '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
-            '  [[PROJ_SHEET_NAME, LEGACY_DEMO_PROJECT_IDS], [COMP_SHEET_NAME, LEGACY_DEMO_COMPONENT_IDS]].forEach(function(spec) {',
-            '    const sheet = ss.getSheetByName(spec[0]);',
-            '    if (!sheet || sheet.getLastRow() < 2) return;',
-            '    const ids = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues();',
-            '    for (let i = ids.length - 1; i >= 0; i--) {',
-            '      if (spec[1].indexOf(String(ids[i][0])) !== -1) sheet.deleteRow(i + 2);',
-            '    }',
-            '  });',
-            '}',
-            '',
-            'function getOrCreateFolder_() {',
-            '  const folders = DriveApp.getFoldersByName(FOLDER_NAME);',
-            '  if (folders.hasNext()) return folders.next();',
-            '  const folder = DriveApp.createFolder(FOLDER_NAME);',
-            '  return folder;',
-            '}',
-            '',
-            'function uploadPhotosToDrive_(photos, compId) {',
-            '  if (!Array.isArray(photos) || photos.length === 0) return [];',
-            '  let folder = null;',
-            '  return photos.map(function(photo, index) {',
-            '    if (typeof photo === "string" && photo.indexOf("data:image/") === 0 && photo.indexOf("base64,") !== -1) {',
-            '      if (!folder) folder = getOrCreateFolder_();',
-            '      const parts = photo.split("base64,");',
-            '      const mimeType = parts[0].replace("data:", "").replace(";", "") || "image/jpeg";',
-            '      const ext = mimeType.split("/")[1] || "jpg";',
-            '      const bytes = Utilities.base64Decode(parts[1]);',
-            '      const fileName = "robobom_" + compId + "_" + Date.now() + "_" + index + "." + ext;',
-            '      const file = folder.createFile(Utilities.newBlob(bytes, mimeType, fileName));',
-            '      return "https://drive.google.com/thumbnail?id=" + file.getId() + "&sz=w1200";',
-            '    }',
-            '    return photo;',
-            '  });',
-            '}',
-            '',
-            'function trashDrivePhotos_(photos) {',
-            '  if (!Array.isArray(photos)) return 0;',
-            '  let trashedCount = 0;',
-            '  const seen = {};',
-            '  photos.forEach(function(photoUrl) {',
-            '    if (typeof photoUrl !== "string") return;',
-            '    let fileId = "";',
-            '    const queryMatch = photoUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);',
-            '    const pathMatch = photoUrl.match(/\\/file\\/d\\/([a-zA-Z0-9_-]+)/);',
-            '    if (queryMatch) fileId = queryMatch[1];',
-            '    else if (pathMatch) fileId = pathMatch[1];',
-            '    if (!fileId || seen[fileId]) return;',
-            '    seen[fileId] = true;',
-            '    const file = DriveApp.getFileById(fileId);',
-            '    if (!file.isTrashed()) { file.setTrashed(true); trashedCount++; }',
-            '  });',
-            '  return trashedCount;',
-            '}',
-            '',
-            'function jsonOutput_(obj) {',
-            '  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);',
-            '}',
-            '',
-            'function doGet(e) {',
-            '  try {',
-            '    const compSheet = getOrCreateSheet_(COMP_SHEET_NAME, COMP_HEADERS);',
-            '    const projSheet = getOrCreateSheet_(PROJ_SHEET_NAME, PROJ_HEADERS);',
-            '    removeLegacyDemoRows_();',
-            '',
-            '    const projLastRow = projSheet.getLastRow();',
-            '    const projects = projLastRow > 1',
-            '      ? projSheet.getRange(2, 1, projLastRow - 1, PROJ_HEADERS.length).getValues()',
-            '          .filter(function(r) { return String(r[0] || "").trim() !== ""; })',
-            '          .map(function(r) {',
-            '            return {',
-            '              id: String(r[0]),',
-            '              name: String(r[1] || "Untitled Project"),',
-            '              notes: String(r[2] || ""),',
-            '              color: String(r[3] || "#4f46e5"),',
-            '              createdAt: Number(r[4]) || Date.now()',
-            '            };',
-            '          })',
-            '      : [];',
-            '',
-            '    const compLastRow = compSheet.getLastRow();',
-            '    const components = compLastRow > 1',
-            '      ? compSheet.getRange(2, 1, compLastRow - 1, COMP_HEADERS.length).getValues()',
-            '          .filter(function(r) { return String(r[0] || "").trim() !== ""; })',
-            '          .map(function(r) {',
-            '            let stores = [];',
-            '            let photos = [];',
-            '            try { stores = JSON.parse(r[5] || "[]"); } catch (err) {}',
-            '            try { photos = JSON.parse(r[6] || "[]"); } catch (err) {}',
-            '            return {',
-            '              id: String(r[0]),',
-            '              name: String(r[1] || ""),',
-            '              qty: Math.max(1, Number(r[2]) || 1),',
-            '              projectName: String(r[3] || "General Build"),',
-            '              notes: String(r[4] || ""),',
-            '              stores: Array.isArray(stores) ? stores : [],',
-            '              photos: Array.isArray(photos) ? photos : [],',
-            '              updatedAt: Number(r[7]) || Date.now()',
-            '            };',
-            '          })',
-            '      : [];',
-            '',
-            '    return jsonOutput_({ ok: true, projects: projects, components: components });',
-            '  } catch (err) {',
-            '    return jsonOutput_({ ok: false, error: err.message });',
-            '  }',
-            '}',
-            '',
-            'function doPost(e) {',
-            '  const lock = LockService.getScriptLock();',
-            '  lock.waitLock(20000);',
-            '  try {',
-            '    const payload = JSON.parse(e.postData.contents || "{}");',
-            '    const action = payload.action || "upsert_component";',
-            '    const compSheet = getOrCreateSheet_(COMP_SHEET_NAME, COMP_HEADERS);',
-            '    const projSheet = getOrCreateSheet_(PROJ_SHEET_NAME, PROJ_HEADERS);',
-            '    removeLegacyDemoRows_();',
-            '',
-            '    const compLastRow = compSheet.getLastRow();',
-            '    const compIds = compLastRow > 1 ? compSheet.getRange(2, 1, compLastRow - 1, 1).getValues().map(function(r) { return String(r[0]); }) : [];',
-            '    const projLastRow = projSheet.getLastRow();',
-            '    const projIds = projLastRow > 1 ? projSheet.getRange(2, 1, projLastRow - 1, 1).getValues().map(function(r) { return String(r[0]); }) : [];',
-            '',
-            '    if (action === "delete" || action === "delete_component") {',
-            '      const idx = compIds.indexOf(String(payload.id || ""));',
-            '      let deletedPhotos = 0;',
-            '      if (idx !== -1) {',
-            '        const rowNumber = idx + 2;',
-            '        let photos = [];',
-            '        try { photos = JSON.parse(compSheet.getRange(rowNumber, 7).getValue() || "[]"); } catch (err) {}',
-            '        deletedPhotos = trashDrivePhotos_(photos);',
-            '        compSheet.deleteRow(rowNumber);',
-            '      }',
-            '      return jsonOutput_({ ok: true, deletedPhotos: deletedPhotos });',
-            '    }',
-            '',
-            '    if (action === "delete_project") {',
-            '      const idx = projIds.indexOf(String(payload.id || ""));',
-            '      if (idx !== -1) projSheet.deleteRow(idx + 2);',
-            '      return jsonOutput_({ ok: true });',
-            '    }',
-            '',
-            '    if (action === "upsert_project" && payload.project) {',
-            '      upsertProjectRow_(projSheet, projIds, payload.project);',
-            '      return jsonOutput_({ ok: true, project: payload.project });',
-            '    }',
-            '',
-            '    if (action === "bulk_upsert") {',
-            '      if (Array.isArray(payload.projects)) {',
-            '        payload.projects.forEach(function(p) { upsertProjectRow_(projSheet, projIds, p); });',
-            '      }',
-            '      const savedList = Array.isArray(payload.components)',
-            '        ? payload.components.map(function(c) { return upsertComponentRow_(compSheet, compIds, c); })',
-            '        : [];',
-            '      return jsonOutput_({ ok: true, components: savedList });',
-            '    }',
-            '',
-            '    if ((action === "upsert" || action === "upsert_component") && payload.component) {',
-            '      const saved = upsertComponentRow_(compSheet, compIds, payload.component);',
-            '      return jsonOutput_({ ok: true, component: saved });',
-            '    }',
-            '',
-            '    return jsonOutput_({ ok: false, error: "Invalid action" });',
-            '  } catch (err) {',
-            '    return jsonOutput_({ ok: false, error: err.message });',
-            '  } finally {',
-            '    lock.releaseLock();',
-            '  }',
-            '}',
-            '',
-            'function upsertProjectRow_(sheet, ids, proj) {',
-            '  const id = String(proj.id || ("proj-" + Date.now()));',
-            '  const row = [',
-            '    id,',
-            '    String(proj.name || "Untitled Project"),',
-            '    String(proj.notes || ""),',
-            '    String(proj.color || "#4f46e5"),',
-            '    Number(proj.createdAt) || Date.now()',
-            '  ];',
-            '  const idx = ids.indexOf(id);',
-            '  if (idx !== -1) {',
-            '    sheet.getRange(idx + 2, 1, 1, PROJ_HEADERS.length).setValues([row]);',
-            '  } else {',
-            '    sheet.appendRow(row);',
-            '    ids.push(id);',
-            '  }',
-            '}',
-            '',
-            'function upsertComponentRow_(sheet, ids, comp) {',
-            '  const id = String(comp.id || ("comp-" + Date.now()));',
-            '  const driveUrls = uploadPhotosToDrive_(comp.photos || [], id);',
-            '  const row = [',
-            '    id,',
-            '    String(comp.name || ""),',
-            '    Math.max(1, Number(comp.qty) || 1),',
-            '    String(comp.projectName || comp.build || "General Build"),',
-            '    String(comp.notes || ""),',
-            '    JSON.stringify(comp.stores || []),',
-            '    JSON.stringify(driveUrls),',
-            '    Number(comp.updatedAt) || Date.now()',
-            '  ];',
-            '  const idx = ids.indexOf(id);',
-            '  if (idx !== -1) {',
-            '    sheet.getRange(idx + 2, 1, 1, COMP_HEADERS.length).setValues([row]);',
-            '  } else {',
-            '    sheet.appendRow(row);',
-            '    ids.push(id);',
-            '  }',
-            '  return Object.assign({}, comp, { id: id, photos: driveUrls });',
-            '}'
-        ].join('\n');
+            "/**",
+            " * RoboBOM — Google Sheets + Google Drive Backend (Code.gs)",
+            " * Syncs \"Projects\" tab, \"Components\" tab & \"RoboBOM_Photos\" Drive folder.",
+            " */",
+            "const COMP_SHEET_NAME = \"Components\";",
+            "const PROJ_SHEET_NAME = \"Projects\";",
+            "const FOLDER_NAME = \"RoboBOM_Photos\";",
+            "const TRASH_SHEET_NAME = \"Trash\";",
+            "const TRASH_HEADERS = [\"id\", \"type\", \"recordJson\", \"deletedAt\"];",
+            "const COMP_HEADERS = [\"id\", \"name\", \"qty\", \"project\", \"notes\", \"storesJson\", \"photosJson\", \"updatedAt\"];",
+            "const PROJ_HEADERS = [\"id\", \"name\", \"notes\", \"color\", \"createdAt\"];",
+            "// Exact legacy demo IDs only; unrelated user records are preserved.",
+            "const LEGACY_DEMO_PROJECT_IDS = [\"proj-rover\", \"proj-drone\"];",
+            "const LEGACY_DEMO_COMPONENT_IDS = [\"comp-bts7960\", \"comp-esp32s3\", \"comp-speedybee\"];",
+            "",
+            "function getOrCreateSheet_(name, headers) {",
+            "  const ss = SpreadsheetApp.getActiveSpreadsheet();",
+            "  let sheet = ss.getSheetByName(name);",
+            "  if (!sheet) {",
+            "    sheet = ss.insertSheet(name);",
+            "  }",
+            "  if (sheet.getLastRow() === 0) {",
+            "    sheet.appendRow(headers);",
+            "    sheet.getRange(1, 1, 1, headers.length).setFontWeight(\"bold\");",
+            "    sheet.setFrozenRows(1);",
+            "  }",
+            "  return sheet;",
+            "}",
+            "",
+            "function removeLegacyDemoRows_() {",
+            "  const ss = SpreadsheetApp.getActiveSpreadsheet();",
+            "  [[PROJ_SHEET_NAME, LEGACY_DEMO_PROJECT_IDS], [COMP_SHEET_NAME, LEGACY_DEMO_COMPONENT_IDS]].forEach(function(spec) {",
+            "    const sheet = ss.getSheetByName(spec[0]);",
+            "    if (!sheet || sheet.getLastRow() < 2) return;",
+            "    const ids = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues();",
+            "    for (let i = ids.length - 1; i >= 0; i--) {",
+            "      if (spec[1].indexOf(String(ids[i][0])) !== -1) sheet.deleteRow(i + 2);",
+            "    }",
+            "  });",
+            "}",
+            "",
+            "function getOrCreateFolder_() {",
+            "  const folders = DriveApp.getFoldersByName(FOLDER_NAME);",
+            "  if (folders.hasNext()) return folders.next();",
+            "  const folder = DriveApp.createFolder(FOLDER_NAME);",
+            "  return folder;",
+            "}",
+            "",
+            "function uploadPhotosToDrive_(photos, compId) {",
+            "  if (!Array.isArray(photos) || photos.length === 0) return [];",
+            "  let folder = null;",
+            "  return photos.map(function(photo, index) {",
+            "    if (typeof photo === \"string\" && photo.indexOf(\"data:image/\") === 0 && photo.indexOf(\"base64,\") !== -1) {",
+            "      if (!folder) folder = getOrCreateFolder_();",
+            "      const parts = photo.split(\"base64,\");",
+            "      const mimeType = parts[0].replace(\"data:\", \"\").replace(\";\", \"\") || \"image/jpeg\";",
+            "      const ext = mimeType.split(\"/\")[1] || \"jpg\";",
+            "      const bytes = Utilities.base64Decode(parts[1]);",
+            "      const fileName = \"robobom_\" + compId + \"_\" + Date.now() + \"_\" + index + \".\" + ext;",
+            "      const file = folder.createFile(Utilities.newBlob(bytes, mimeType, fileName));",
+            "      // Public image setting selected for this deployment: anyone with the link can view.",
+            "      // This does NOT make the spreadsheet itself public.",
+            "      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);",
+            "      return \"https://drive.google.com/thumbnail?id=\" + file.getId() + \"&sz=w1200\";",
+            "    }",
+            "    return photo;",
+            "  });",
+            "}",
+            "",
+            "function trashDrivePhotos_(photos) {",
+            "  if (!Array.isArray(photos)) return 0;",
+            "  let trashedCount = 0;",
+            "  const seen = {};",
+            "  photos.forEach(function(photoUrl) {",
+            "    if (typeof photoUrl !== \"string\") return;",
+            "    // Only delete files hosted on Google Drive; leave pasted external URLs alone.",
+            "    let fileId = \"\";",
+            "    const queryMatch = photoUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);",
+            "    const pathMatch = photoUrl.match(/\\/file\\/d\\/([a-zA-Z0-9_-]+)/);",
+            "    if (queryMatch) fileId = queryMatch[1];",
+            "    else if (pathMatch) fileId = pathMatch[1];",
+            "    if (!fileId || seen[fileId]) return;",
+            "    seen[fileId] = true;",
+            "    // If Drive refuses access, throw so the component row remains and deletion can be retried.",
+            "    const file = DriveApp.getFileById(fileId);",
+            "    if (!file.isTrashed()) {",
+            "      file.setTrashed(true);",
+            "      trashedCount++;",
+            "    }",
+            "  });",
+            "  return trashedCount;",
+            "}",
+            "",
+            "function jsonOutput_(obj) {",
+            "  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);",
+            "}",
+            "",
+            "function doGet(e) {",
+            "  try {",
+            "    const compSheet = getOrCreateSheet_(COMP_SHEET_NAME, COMP_HEADERS);",
+            "    const projSheet = getOrCreateSheet_(PROJ_SHEET_NAME, PROJ_HEADERS);",
+            "    const trashSheet = getOrCreateSheet_(TRASH_SHEET_NAME, TRASH_HEADERS);",
+            "    removeLegacyDemoRows_();",
+            "",
+            "    const projLastRow = projSheet.getLastRow();",
+            "    const projects = projLastRow > 1",
+            "      ? projSheet.getRange(2, 1, projLastRow - 1, PROJ_HEADERS.length).getValues()",
+            "          .filter(function(r) { return String(r[0] || \"\").trim() !== \"\"; })",
+            "          .map(function(r) {",
+            "            return {",
+            "              id: String(r[0]),",
+            "              name: String(r[1] || \"Untitled Project\"),",
+            "              notes: String(r[2] || \"\"),",
+            "              color: String(r[3] || \"#4f46e5\"),",
+            "              createdAt: Number(r[4]) || Date.now()",
+            "            };",
+            "          })",
+            "      : [];",
+            "",
+            "    const compLastRow = compSheet.getLastRow();",
+            "    const components = compLastRow > 1",
+            "      ? compSheet.getRange(2, 1, compLastRow - 1, COMP_HEADERS.length).getValues()",
+            "          .filter(function(r) { return String(r[0] || \"\").trim() !== \"\"; })",
+            "          .map(function(r) {",
+            "            let stores = [];",
+            "            let photos = [];",
+            "            try { stores = JSON.parse(r[5] || \"[]\"); } catch (err) {}",
+            "            try { photos = JSON.parse(r[6] || \"[]\"); } catch (err) {}",
+            "            return {",
+            "              id: String(r[0]),",
+            "              name: String(r[1] || \"\"),",
+            "              qty: Math.max(1, Number(r[2]) || 1),",
+            "              projectName: String(r[3] || \"General Build\"),",
+            "              notes: String(r[4] || \"\"),",
+            "              stores: Array.isArray(stores) ? stores : [],",
+            "              photos: Array.isArray(photos) ? photos : [],",
+            "              updatedAt: Number(r[7]) || Date.now()",
+            "            };",
+            "          })",
+            "      : [];",
+            "",
+            "    const trashLastRow = trashSheet.getLastRow();",
+            "    const trash = trashLastRow > 1",
+            "      ? trashSheet.getRange(2, 1, trashLastRow - 1, TRASH_HEADERS.length).getValues()",
+            "          .filter(function(r) { return String(r[0] || \"\").trim() !== \"\"; })",
+            "          .map(function(r) {",
+            "            let record = {};",
+            "            try { record = JSON.parse(r[2] || \"{}\"); } catch (err) {}",
+            "            return { id: String(r[0]), type: String(r[1]), record: record, deletedAt: Number(r[3]) || Date.now() };",
+            "          })",
+            "      : [];",
+            "    return jsonOutput_({ ok: true, projects: projects, components: components, trash: trash });",
+            "  } catch (err) {",
+            "    return jsonOutput_({ ok: false, error: err.message });",
+            "  }",
+            "}",
+            "",
+            "function doPost(e) {",
+            "  const lock = LockService.getScriptLock();",
+            "  lock.waitLock(20000);",
+            "  try {",
+            "    const payload = JSON.parse(e.postData.contents || \"{}\");",
+            "    const action = payload.action || \"upsert_component\";",
+            "    const compSheet = getOrCreateSheet_(COMP_SHEET_NAME, COMP_HEADERS);",
+            "    const projSheet = getOrCreateSheet_(PROJ_SHEET_NAME, PROJ_HEADERS);",
+            "    const trashSheet = getOrCreateSheet_(TRASH_SHEET_NAME, TRASH_HEADERS);",
+            "    removeLegacyDemoRows_();",
+            "",
+            "    const compLastRow = compSheet.getLastRow();",
+            "    const compIds = compLastRow > 1 ? compSheet.getRange(2, 1, compLastRow - 1, 1).getValues().map(function(r) { return String(r[0]); }) : [];",
+            "    const projLastRow = projSheet.getLastRow();",
+            "    const projIds = projLastRow > 1 ? projSheet.getRange(2, 1, projLastRow - 1, 1).getValues().map(function(r) { return String(r[0]); }) : [];",
+            "",
+            "    if (action === \"soft_delete_component\" || action === \"soft_delete_project\") {",
+            "      const isProject = action === \"soft_delete_project\";",
+            "      const sheet = isProject ? projSheet : compSheet;",
+            "      const ids = isProject ? projIds : compIds;",
+            "      const id = String(payload.id || \"\");",
+            "      const idx = ids.indexOf(id);",
+            "      if (idx !== -1) {",
+            "        const rowNumber = idx + 2;",
+            "        const values = sheet.getRange(rowNumber, 1, 1, isProject ? PROJ_HEADERS.length : COMP_HEADERS.length).getValues()[0];",
+            "        let record;",
+            "        if (isProject) {",
+            "          record = { id: String(values[0]), name: String(values[1] || \"Untitled Project\"), notes: String(values[2] || \"\"), color: String(values[3] || \"#4f46e5\"), createdAt: Number(values[4]) || Date.now() };",
+            "        } else {",
+            "          let stores = [], photos = [];",
+            "          try { stores = JSON.parse(values[5] || \"[]\"); } catch (err) {}",
+            "          try { photos = JSON.parse(values[6] || \"[]\"); } catch (err) {}",
+            "          record = { id: String(values[0]), name: String(values[1] || \"\"), qty: Math.max(1, Number(values[2]) || 1), projectName: String(values[3] || \"General Build\"), notes: String(values[4] || \"\"), stores: stores, photos: photos, updatedAt: Number(values[7]) || Date.now() };",
+            "        }",
+            "        trashSheet.appendRow([id, isProject ? \"project\" : \"component\", JSON.stringify(record), Date.now()]);",
+            "        sheet.deleteRow(rowNumber);",
+            "      }",
+            "      return jsonOutput_({ ok: true });",
+            "    }",
+            "",
+            "    if (action === \"restore_trash\") {",
+            "      const trashLast = trashSheet.getLastRow();",
+            "      const trashRows = trashLast > 1 ? trashSheet.getRange(2, 1, trashLast - 1, TRASH_HEADERS.length).getValues() : [];",
+            "      const tIdx = trashRows.findIndex(function(r) { return String(r[0]) === String(payload.id || \"\"); });",
+            "      if (tIdx !== -1) {",
+            "        const row = trashRows[tIdx];",
+            "        const record = JSON.parse(row[2] || \"{}\");",
+            "        if (String(row[1]) === \"project\") upsertProjectRow_(projSheet, projIds, record);",
+            "        else upsertComponentRow_(compSheet, compIds, record);",
+            "        trashSheet.deleteRow(tIdx + 2);",
+            "      }",
+            "      return jsonOutput_({ ok: true });",
+            "    }",
+            "",
+            "    if (action === \"permanent_delete_trash\") {",
+            "      const trashLast = trashSheet.getLastRow();",
+            "      const trashRows = trashLast > 1 ? trashSheet.getRange(2, 1, trashLast - 1, TRASH_HEADERS.length).getValues() : [];",
+            "      const tIdx = trashRows.findIndex(function(r) { return String(r[0]) === String(payload.id || \"\"); });",
+            "      let deletedPhotos = 0;",
+            "      if (tIdx !== -1) {",
+            "        const row = trashRows[tIdx];",
+            "        const record = JSON.parse(row[2] || \"{}\");",
+            "        if (String(row[1]) === \"component\") deletedPhotos = trashDrivePhotos_(record.photos || []);",
+            "        trashSheet.deleteRow(tIdx + 2);",
+            "      }",
+            "      return jsonOutput_({ ok: true, deletedPhotos: deletedPhotos });",
+            "    }",
+            "",
+            "    // Backward compatibility for older clients still sending hard-delete actions.",
+            "    if (action === \"delete\" || action === \"delete_component\") {",
+            "      const idx = compIds.indexOf(String(payload.id || \"\"));",
+            "      if (idx !== -1) {",
+            "        const rowNumber = idx + 2;",
+            "        let photos = [];",
+            "        try { photos = JSON.parse(compSheet.getRange(rowNumber, 7).getValue() || \"[]\"); } catch (err) {}",
+            "        const deletedPhotos = trashDrivePhotos_(photos);",
+            "        compSheet.deleteRow(rowNumber);",
+            "        return jsonOutput_({ ok: true, deletedPhotos: deletedPhotos });",
+            "      }",
+            "      return jsonOutput_({ ok: true, deletedPhotos: 0 });",
+            "    }",
+            "",
+            "    if (action === \"delete_project\") {",
+            "      const idx = projIds.indexOf(String(payload.id || \"\"));",
+            "      if (idx !== -1) projSheet.deleteRow(idx + 2);",
+            "      return jsonOutput_({ ok: true });",
+            "    }",
+            "",
+            "    if (action === \"upsert_project\" && payload.project) {",
+            "      upsertProjectRow_(projSheet, projIds, payload.project);",
+            "      return jsonOutput_({ ok: true, project: payload.project });",
+            "    }",
+            "",
+            "    if (action === \"bulk_upsert\") {",
+            "      if (Array.isArray(payload.projects)) {",
+            "        payload.projects.forEach(function(p) { upsertProjectRow_(projSheet, projIds, p); });",
+            "      }",
+            "      const savedList = Array.isArray(payload.components)",
+            "        ? payload.components.map(function(c) { return upsertComponentRow_(compSheet, compIds, c); })",
+            "        : [];",
+            "      return jsonOutput_({ ok: true, components: savedList });",
+            "    }",
+            "",
+            "    if ((action === \"upsert\" || action === \"upsert_component\") && payload.component) {",
+            "      const saved = upsertComponentRow_(compSheet, compIds, payload.component);",
+            "      return jsonOutput_({ ok: true, component: saved });",
+            "    }",
+            "",
+            "    return jsonOutput_({ ok: false, error: \"Invalid action\" });",
+            "  } catch (err) {",
+            "    return jsonOutput_({ ok: false, error: err.message });",
+            "  } finally {",
+            "    lock.releaseLock();",
+            "  }",
+            "}",
+            "",
+            "function upsertProjectRow_(sheet, ids, proj) {",
+            "  const id = String(proj.id || (\"proj-\" + Date.now()));",
+            "  const row = [",
+            "    id,",
+            "    String(proj.name || \"Untitled Project\"),",
+            "    String(proj.notes || \"\"),",
+            "    String(proj.color || \"#4f46e5\"),",
+            "    Number(proj.createdAt) || Date.now()",
+            "  ];",
+            "  const idx = ids.indexOf(id);",
+            "  if (idx !== -1) {",
+            "    sheet.getRange(idx + 2, 1, 1, PROJ_HEADERS.length).setValues([row]);",
+            "  } else {",
+            "    sheet.appendRow(row);",
+            "    ids.push(id);",
+            "  }",
+            "}",
+            "",
+            "function upsertComponentRow_(sheet, ids, comp) {",
+            "  const id = String(comp.id || (\"comp-\" + Date.now()));",
+            "  const driveUrls = uploadPhotosToDrive_(comp.photos || [], id);",
+            "  const row = [",
+            "    id,",
+            "    String(comp.name || \"\"),",
+            "    Math.max(1, Number(comp.qty) || 1),",
+            "    String(comp.projectName || comp.build || \"General Build\"),",
+            "    String(comp.notes || \"\"),",
+            "    JSON.stringify(comp.stores || []),",
+            "    JSON.stringify(driveUrls),",
+            "    Number(comp.updatedAt) || Date.now()",
+            "  ];",
+            "  const idx = ids.indexOf(id);",
+            "  if (idx !== -1) {",
+            "    sheet.getRange(idx + 2, 1, 1, COMP_HEADERS.length).setValues([row]);",
+            "  } else {",
+            "    sheet.appendRow(row);",
+            "    ids.push(id);",
+            "  }",
+            "  return Object.assign({}, comp, { id: id, photos: driveUrls });",
+            "}"
+        ];
 
         /* ==========================================================================
            INDEXEDDB PERSISTENCE LAYER ('RoboBOM_DB' v2 — projects & components)
@@ -1284,19 +1899,18 @@
             if (selectedProjectId === 'ALL') return;
             const proj = getProjectById(selectedProjectId);
             if (!proj) return;
-
             const attachedCount = components.filter(c => c.projectId === proj.id).length;
-            if (attachedCount > 0) {
-                showToast('Move or delete the ' + attachedCount + ' component(s) in "' + proj.name + '" first.', true);
-                return;
-            }
-
-            projects = projects.filter(p => p.id !== proj.id);
-            await idbDeleteFrom(STORE_PROJECTS, proj.id);
-            selectedProjectId = 'ALL';
-            renderDashboard();
-            showToast('Deleted project "' + proj.name + '"');
-            deleteProjectFromGoogleSheet(proj.id);
+            if (attachedCount > 0) { showToast('Move or delete the ' + attachedCount + ' component(s) in "' + proj.name + '" first.', true); return; }
+            const ok = await askForConfirmation('Move project to Trash?', '“' + proj.name + '” will be removed from the active dashboard. You can restore it from Trash.', 'Move to Trash');
+            if (!ok) return;
+            try {
+                await postSharedAction({ action: 'soft_delete_project', id: proj.id });
+                projects = projects.filter(p => p.id !== proj.id);
+                trashItems.unshift({ id: proj.id, type: 'project', record: proj, deletedAt: Date.now() });
+                await idbDeleteFrom(STORE_PROJECTS, proj.id);
+                selectedProjectId = 'ALL'; renderDashboard(); renderTrashCount();
+                showToast('Project moved to Trash');
+            } catch (err) { showToast('Could not move project to Trash. Try again.', true); }
         }
 
         function selectProjectFilter(projectId) {
@@ -1417,7 +2031,8 @@
             } else {
                 cardsEl.classList.add('hidden');
                 tableEl.classList.remove('hidden');
-                renderBomTable(filtered);
+                if (viewMode === 'purchase') renderPurchaseList(filtered);
+                else renderBomTable(filtered);
             }
         }
 
@@ -1529,49 +2144,29 @@
         }
 
         function renderBomTable(filtered) {
+            const head = document.getElementById('tableHead');
             const tbody = document.getElementById('tableBody');
+            head.innerHTML = '<tr class="border-b border-slate-200/90 bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-slate-500">' +
+                '<th class="py-3.5 px-2.5 sm:px-4">Component Name</th>' +
+                '<th class="py-3.5 px-2.5 sm:px-4">Best Price</th>' +
+                '<th class="py-3.5 px-2.5 sm:px-4">Best Vendor</th>' +
+                '<th class="py-3.5 px-2.5 sm:px-4 text-center">Quantity</th>' +
+                '</tr>';
             let html = '';
 
             filtered.forEach(comp => {
-                const proj = getProjectById(comp.projectId);
-                const projColor = proj ? proj.color : '#4f46e5';
-                const projLabel = proj ? proj.name : (comp.projectName || 'General Build');
-
-                const sorted = (comp.stores || []).slice().sort((a, b) => a.price - b.price);
-                const best = sorted[0] || { name: '—', price: 0, url: '' };
-                const worst = sorted[sorted.length - 1] || best;
-                const lineTotal = best.price * comp.qty;
-                const savingsTotal = Math.max(0, (worst.price - best.price) * comp.qty);
-                const thumb = (comp.photos && comp.photos[0]) || createHardwareDiagramDataUri(comp.name.slice(0, 14), '', '#64748b', '', '');
+                const sorted = (comp.stores || [])
+                    .filter(store => store && store.name && store.price !== '' && store.price !== null && Number.isFinite(Number(store.price)) && Number(store.price) >= 0)
+                    .slice()
+                    .sort((a, b) => Number(a.price) - Number(b.price));
+                const best = sorted[0];
+                const quantity = Math.max(1, Number(comp.qty) || 1);
 
                 html += '<tr class="hover:bg-slate-50/80 transition">' +
-                    '<td class="py-3.5 px-4">' +
-                    '<div class="flex items-center gap-3">' +
-                    '<img src="' + escapeHtml(thumb) + '" alt="" onclick="openLightbox(\'' + comp.id + '\', 0)" class="w-11 h-11 rounded-xl object-cover border border-slate-200 cursor-pointer shrink-0">' +
-                    '<div>' +
-                    '<p class="font-bold text-slate-900">' + escapeHtml(comp.name) + '</p>' +
-                    (comp.notes ? '<p class="text-[11px] text-slate-500 line-clamp-1">' + escapeHtml(comp.notes) + '</p>' : '') +
-                    '</div>' +
-                    '</div>' +
-                    '</td>' +
-                    '<td class="py-3.5 px-4">' +
-                    '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-800">' +
-                    '<span class="w-2 h-2 rounded-full" style="background-color:' + escapeHtml(projColor) + '"></span>' +
-                    '<span>' + escapeHtml(projLabel) + '</span>' +
-                    '</span>' +
-                    '</td>' +
-                    '<td class="py-3.5 px-4 text-center font-bold text-slate-900">×' + comp.qty + '</td>' +
-                    '<td class="py-3.5 px-4">' +
-                    '<span class="font-semibold text-emerald-700">' + escapeHtml(best.name) + '</span>' +
-                    '<p class="text-[11px] text-slate-400">' + sorted.length + ' store' + (sorted.length === 1 ? '' : 's') + '</p>' +
-                    '</td>' +
-                    '<td class="py-3.5 px-4 text-right font-semibold text-slate-800">' + formatMoney(best.price) + '</td>' +
-                    '<td class="py-3.5 px-4 text-right font-bold text-slate-900">' + formatMoney(lineTotal) + '</td>' +
-                    '<td class="py-3.5 px-4 text-right font-semibold text-emerald-600">' + (savingsTotal > 0 ? formatMoney(savingsTotal) : '—') + '</td>' +
-                    '<td class="py-3.5 px-4 text-right whitespace-nowrap">' +
-                    '<button type="button" onclick="openComponentModal(\'' + comp.id + '\')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 mr-1 cursor-pointer">Edit</button>' +
-                    '<button type="button" onclick="deleteComponent(\'' + comp.id + '\')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-600 cursor-pointer">Delete</button>' +
-                    '</td>' +
+                    '<td class="py-3.5 px-2.5 sm:px-4 font-semibold text-slate-900 whitespace-normal break-words">' + escapeHtml(comp.name) + '</td>' +
+                    '<td class="py-3.5 px-2.5 sm:px-4 font-semibold text-slate-800 whitespace-nowrap">' + (best ? formatMoney(Number(best.price)) : '—') + '</td>' +
+                    '<td class="py-3.5 px-2.5 sm:px-4 text-slate-700 whitespace-normal break-words">' + (best ? escapeHtml(best.name) : '—') + '</td>' +
+                    '<td class="py-3.5 px-2.5 sm:px-4 text-center font-bold text-slate-900">' + quantity + '</td>' +
                     '</tr>';
             });
 
@@ -1581,6 +2176,22 @@
         /* ==========================================================================
            UI INTERACTIONS (CURRENCY, VIEW MODE, QTY, CARD CAROUSEL)
            ========================================================================== */
+
+        function mobileNavigate(mode, button) {
+            setViewMode(mode);
+            document.querySelectorAll('#mobileAppDock .dock-item').forEach(el => el.classList.remove('active'));
+            if (button) button.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function toggleMobileTools(open) {
+            const sheet = document.getElementById('mobileToolsSheet');
+            if (!sheet) return;
+            sheet.classList.toggle('open', !!open);
+            sheet.setAttribute('aria-hidden', open ? 'false' : 'true');
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') toggleMobileTools(false); });
+
         function handleCurrencyChange(curr) {
             currentCurrency = curr;
             persistPreferences();
@@ -1595,15 +2206,58 @@
         }
 
         function updateViewButtons() {
-            const cardsBtn = document.getElementById('viewCardsBtn');
-            const tableBtn = document.getElementById('viewTableBtn');
-            if (viewMode === 'cards') {
-                cardsBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer bg-white text-slate-900 shadow-2xs';
-                tableBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer text-slate-600 hover:text-slate-900';
-            } else {
-                tableBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer bg-white text-slate-900 shadow-2xs';
-                cardsBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer text-slate-600 hover:text-slate-900';
-            }
+            const buttons = {
+                cards: document.getElementById('viewCardsBtn'),
+                table: document.getElementById('viewTableBtn'),
+                purchase: document.getElementById('viewPurchaseBtn')
+            };
+            Object.keys(buttons).forEach(mode => {
+                const active = viewMode === mode;
+                buttons[mode].className = 'px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer ' +
+                    (active ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900');
+            });
+            const dockMap = { cards: 'dockHome', table: 'dockBom', purchase: 'dockPurchase' };
+            document.querySelectorAll('#mobileAppDock .dock-item').forEach(el => el.classList.remove('active'));
+            const activeDock = document.getElementById(dockMap[viewMode] || 'dockHome');
+            if (activeDock) activeDock.classList.add('active');
+        }
+
+        function renderPurchaseList(filtered) {
+            const head = document.getElementById('tableHead');
+            const tbody = document.getElementById('tableBody');
+            const vendorNames = [...new Set(filtered.flatMap(c => (c.stores || []).map(st => (st.name || '').trim()).filter(Boolean)))].sort((a,b) => a.localeCompare(b));
+            const headers = ['Component / Specs', 'Project', 'Required Qty', ...vendorNames.map(v => v + ' (price / stock)'), 'Best Vendor', 'Best Unit Price', 'Required Total', 'Availability', 'Actions'];
+            head.innerHTML = '<tr class="border-b border-slate-700 bg-slate-900 text-[10px] font-bold uppercase tracking-wider text-cyan-100">' +
+                headers.map((h,i) => '<th class="py-3 px-3 whitespace-nowrap ' + ([2].includes(i) ? 'text-center' : '') + '">' + escapeHtml(h) + '</th>').join('') + '</tr>';
+            let html = '';
+            filtered.forEach(comp => {
+                const project = getProjectById(comp.projectId);
+                const projectName = project ? project.name : (comp.projectName || 'General Build');
+                const quotes = (comp.stores || []).filter(st => st && st.name && st.price !== '' && st.price !== null && Number.isFinite(Number(st.price)) && Number(st.price) >= 0);
+                const ranked = quotes.slice().sort((a,b) => Number(a.price) - Number(b.price));
+                const best = ranked[0] || null;
+                const lineTotal = best ? Number(best.price) * (Number(comp.qty) || 1) : null;
+                const stockText = best ? (best.stock || 'Stock not specified') : 'No vendor price';
+                const stockClass = !best ? 'text-slate-400' : (stockText === 'In Stock' ? 'text-emerald-400' : stockText === 'Out of Stock' ? 'text-rose-400' : 'text-amber-300');
+                html += '<tr class="border-b border-slate-700/60 hover:bg-cyan-950/30 align-top">' +
+                    '<td class="py-3 px-3 min-w-[190px]"><div class="font-bold text-slate-100">' + escapeHtml(comp.name) + '</div><div class="mt-1 max-w-[260px] whitespace-normal text-[11px] leading-relaxed text-slate-400">' + (comp.notes ? escapeHtml(comp.notes) : '—') + '</div></td>' +
+                    '<td class="py-3 px-3 whitespace-nowrap text-slate-300">' + escapeHtml(projectName) + '</td>' +
+                    '<td class="py-3 px-3 text-center font-bold text-cyan-200">' + (Number(comp.qty) || 1) + '</td>' +
+                    vendorNames.map(v => {
+                        const quote = (comp.stores || []).find(st => (st.name || '').trim() === v && st.price !== '' && st.price !== null && Number.isFinite(Number(st.price)));
+                        return '<td class="py-3 px-3 whitespace-nowrap text-slate-300">' + (quote ? '<div class="font-semibold">' + formatMoney(Number(quote.price)) + '</div><div class="text-[10px] text-slate-500">' + escapeHtml(quote.stock || 'Stock not specified') + '</div>' : '<span class="text-slate-500">—</span>') + '</td>';
+                    }).join('') +
+                    '<td class="py-3 px-3 whitespace-nowrap">' + (best ? '<span class="font-semibold text-emerald-300">' + escapeHtml(best.name) + '</span>' + (best.url ? '<div><a href="' + escapeHtml(best.url) + '" target="_blank" rel="noopener noreferrer" class="text-[10px] text-cyan-300 underline">Open vendor</a></div>' : '') : '<span class="text-slate-500">—</span>') + '</td>' +
+                    '<td class="py-3 px-3 whitespace-nowrap font-bold text-emerald-300">' + (best ? formatMoney(Number(best.price)) : '—') + '</td>' +
+                    '<td class="py-3 px-3 whitespace-nowrap font-bold text-slate-100">' + (lineTotal !== null ? formatMoney(lineTotal) : '—') + '</td>' +
+                    '<td class="py-3 px-3 whitespace-nowrap font-semibold ' + stockClass + '">' + escapeHtml(stockText) + '</td>' +
+                    '<td class="py-3 px-3 whitespace-nowrap"><button type="button" onclick="openComponentModal(\'' + comp.id + '\')" class="rounded-lg border border-slate-600 px-2.5 py-1 text-[11px] font-semibold text-cyan-200 hover:bg-cyan-950">Edit</button></td>' +
+                    '</tr>';
+            });
+            tbody.innerHTML = html || '<tr><td colspan="' + headers.length + '" class="p-6 text-center text-slate-400">No components in this project.</td></tr>';
+            const table = document.getElementById('tableContainer');
+            table.style.background = '#0d1b27';
+            table.style.borderColor = 'rgba(57,215,232,.22)';
         }
 
         function switchCardPhoto(compId, idx) {
@@ -1928,11 +2582,71 @@
         }
 
         async function deleteComponent(compId) {
-            components = components.filter(c => c.id !== compId);
-            await idbDeleteFrom(STORE_COMPONENTS, compId);
-            renderDashboard();
-            showToast('Component deleted');
-            deleteFromGoogleSheet(compId);
+            const comp = components.find(c => c.id === compId);
+            if (!comp) return;
+            const ok = await askForConfirmation('Move component to Trash?', '“' + comp.name + '” and its photos will be kept safely in Trash until permanently deleted.', 'Move to Trash');
+            if (!ok) return;
+            try {
+                await postSharedAction({ action: 'soft_delete_component', id: compId });
+                components = components.filter(c => c.id !== compId);
+                trashItems.unshift({ id: comp.id, type: 'component', record: comp, deletedAt: Date.now() });
+                await idbDeleteFrom(STORE_COMPONENTS, compId);
+                renderDashboard(); renderTrashCount();
+                showToast('Component moved to Trash');
+            } catch (err) { showToast('Could not move component to Trash. Try again.', true); }
+        }
+
+        let pendingConfirmation = null;
+        function askForConfirmation(title, message, acceptLabel) {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmMessage').textContent = message;
+            document.getElementById('confirmAcceptBtn').textContent = acceptLabel || 'Confirm';
+            const modal = document.getElementById('confirmModal'); modal.classList.remove('hidden'); modal.classList.add('flex');
+            return new Promise(resolve => { pendingConfirmation = resolve; });
+        }
+        function resolveConfirmation(value) {
+            const modal = document.getElementById('confirmModal'); modal.classList.add('hidden'); modal.classList.remove('flex');
+            if (pendingConfirmation) { const resolve = pendingConfirmation; pendingConfirmation = null; resolve(value); }
+        }
+        async function postSharedAction(payload) {
+            if (!isSharedBackendConfigured()) throw new Error('Shared backend is not configured');
+            const res = await fetch(ROBOBOM_API_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json(); if (!data || !data.ok) throw new Error((data && data.error) || 'Request failed');
+            return data;
+        }
+        function openTrashModal() { renderTrashItems(); const el = document.getElementById('trashModal'); el.classList.remove('hidden'); el.classList.add('flex'); }
+        function closeTrashModal() { const el = document.getElementById('trashModal'); el.classList.add('hidden'); el.classList.remove('flex'); }
+        function renderTrashCount() {
+            const count = trashItems.length; const badge = document.getElementById('trashCountBadge'); if (badge) badge.textContent = count;
+            const footer = document.getElementById('trashFooterCount'); if (footer) footer.textContent = count + (count === 1 ? ' item' : ' items');
+        }
+        function renderTrashItems() {
+            renderTrashCount(); const host = document.getElementById('trashItemsList'); if (!host) return;
+            if (!trashItems.length) { host.innerHTML = '<div class="text-center py-12"><div class="mx-auto w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 text-xl">▣</div><p class="mt-3 text-sm font-semibold text-slate-800">Trash is empty</p><p class="mt-1 text-xs text-slate-500">Deleted projects and components will appear here.</p></div>'; return; }
+            host.innerHTML = trashItems.slice().sort((a,b) => (b.deletedAt||0)-(a.deletedAt||0)).map(item => {
+                const record = item.record || {}; const label = item.type === 'project' ? 'Project' : 'Component';
+                const safeName = escapeHtml(record.name || 'Untitled ' + label);
+                const date = item.deletedAt ? new Date(item.deletedAt).toLocaleString() : 'Recently';
+                return '<article class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col sm:flex-row sm:items-center gap-3"><div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center text-lg shrink-0">' + (item.type === 'project' ? '▱' : '⌘') + '</div><div class="min-w-0 flex-1"><div class="flex items-center gap-2"><p class="font-semibold text-sm text-slate-900 truncate">' + safeName + '</p><span class="text-[10px] font-bold uppercase tracking-wider rounded-full bg-slate-100 text-slate-500 px-2 py-1">' + label + '</span></div><p class="mt-1 text-[11px] text-slate-500">Deleted ' + escapeHtml(date) + (item.type === 'component' && record.photos && record.photos.length ? ' · ' + record.photos.length + ' photo(s) retained' : '') + '</p></div><div class="flex items-center gap-2"><button type="button" onclick="restoreTrashItem(\'' + item.id + '\')" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-semibold hover:bg-indigo-100">Restore</button><button type="button" onclick="permanentlyDeleteTrashItem(\'' + item.id + '\')" class="px-3 py-2 rounded-xl bg-white text-rose-600 border border-rose-200 text-xs font-semibold hover:bg-rose-50">Delete forever</button></div></article>';
+            }).join('');
+        }
+        async function restoreTrashItem(id) {
+            const item = trashItems.find(t => t.id === id); if (!item) return;
+            const ok = await askForConfirmation('Restore this ' + item.type + '?', 'The record will return to the active dashboard.', 'Restore'); if (!ok) return;
+            try {
+                await postSharedAction({ action: 'restore_trash', id: id });
+                trashItems = trashItems.filter(t => t.id !== id);
+                if (item.type === 'project') { projects.push(item.record); await idbPutIn(STORE_PROJECTS, item.record); }
+                else { components.unshift(normalizeComponent(item.record)); await idbPutIn(STORE_COMPONENTS, normalizeComponent(item.record)); }
+                renderDashboard(); renderTrashItems(); showToast('Restored successfully');
+            } catch (err) { showToast('Restore failed. Please retry.', true); }
+        }
+        async function permanentlyDeleteTrashItem(id) {
+            const item = trashItems.find(t => t.id === id); if (!item) return;
+            const ok = await askForConfirmation('Permanently delete?', 'This cannot be undone. ' + (item.type === 'component' ? 'Its Google Drive photos will also be moved to Drive Trash.' : 'The project record will be erased.') , 'Delete forever'); if (!ok) return;
+            try { await postSharedAction({ action: 'permanent_delete_trash', id: id }); trashItems = trashItems.filter(t => t.id !== id); renderTrashItems(); showToast('Permanently deleted'); }
+            catch (err) { showToast('Permanent deletion failed. Please retry.', true); }
         }
 
         /* ==========================================================================
@@ -2159,7 +2873,8 @@
                 const remoteProjects = Array.isArray(data.projects) ? data.projects.map(normalizeProject).filter(p => !['proj-rover', 'proj-drone'].includes(p.id)) : [];
                 const remoteComponents = Array.isArray(data.components) ? data.components.map(normalizeComponent).filter(c => !['comp-bts7960', 'comp-esp32s3', 'comp-speedybee'].includes(c.id)) : [];
 
-                const snapshot = JSON.stringify({ projects: remoteProjects, components: remoteComponents });
+                const remoteTrash = Array.isArray(data.trash) ? data.trash : [];
+                const snapshot = JSON.stringify({ projects: remoteProjects, components: remoteComponents, trash: remoteTrash });
                 if (snapshot === lastRemoteSnapshot) {
                     lastSyncTimestamp = Date.now();
                     updateSyncBadge('connected', 'Live · up to date');
@@ -2169,6 +2884,7 @@
 
                 projects = remoteProjects;
                 components = remoteComponents.map(normalizeComponent);
+                trashItems = remoteTrash;
                 ensureProjectsForExistingComponents();
 
                 await idbReplaceAllIn(STORE_PROJECTS, projects);
@@ -2178,6 +2894,7 @@
                 document.getElementById('syncTimestampText').textContent = 'Last synced at ' + new Date(lastSyncTimestamp).toLocaleTimeString();
                 updateSyncBadge('connected', 'Live · shared');
                 renderDashboard();
+                renderTrashCount();
                 if (!silent) showToast('Loaded ' + projects.length + ' projects & ' + components.length + ' components');
             } catch (err) {
                 console.error('Pull failed:', err);
