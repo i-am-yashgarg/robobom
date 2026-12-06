@@ -610,64 +610,29 @@
             <div class="p-6 overflow-y-auto space-y-5">
                 <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-4 space-y-3">
                     <div class="flex items-center justify-between">
-                        <label for="gasUrlInput" class="text-xs font-bold text-slate-800">Google Apps Script Web App URL</label>
-                        <span id="modalSyncStatusText" class="text-[11px] font-semibold text-slate-500">Offline Cache (IndexedDB)</span>
+                        <span class="text-xs font-bold text-slate-800">Shared RoboBOM database</span>
+                        <span id="modalSyncStatusText" class="text-[11px] font-semibold text-slate-500">Connecting…</span>
                     </div>
-                    <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-slate-500">
-
+                    <p class="text-xs text-slate-600 leading-relaxed">All visitors use the same Google Sheets database. New projects, component edits, quantities, deletions and photos are saved to the shared backend automatically.</p>
                     <div class="flex flex-wrap items-center gap-2 pt-1">
-                        <button type="button" onclick="saveAndPullFromSheet()"
-                            class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
-                            Save &amp; Sync Now
-                        </button>
-                        <button type="button" onclick="pullFromGoogleSheet(false)"
-                            class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">
-                            Pull from Sheet
-                        </button>
-                        <button type="button" onclick="pushAllToGoogleSheet(false)"
-                            class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer">
-                            Push to Sheet
-                        </button>
-                        <button type="button" onclick="disconnectGoogleSheet()"
-                            class="px-3 py-2 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 text-xs font-semibold text-slate-600 hover:text-rose-600 transition ml-auto cursor-pointer">
-                            Disconnect
-                        </button>
+                        <button type="button" onclick="pullFromGoogleSheet(false)" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">Refresh now</button>
                     </div>
-                    <p id="syncTimestampText" class="text-[11px] text-slate-400">Local IndexedDB works offline automatically; changes sync whenever connected.</p>
+                    <p id="syncTimestampText" class="text-[11px] text-slate-400">Shared data refreshes automatically every 5 seconds.</p>
                 </div>
 
-                <!-- Setup Instructions & Copy Backend Code -->
+                <!-- Administrator deployment instructions -->
                 <div class="space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">4-Step Google Sheet Setup</h3>
-                        <button type="button" onclick="copyAppsScriptBackend()"
-                            class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                            </svg>
-                            <span>Copy Apps Script Backend Code</span>
-                        </button>
-                    </div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">One-time administrator setup</h3>
 
                     <div class="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-xs text-amber-900 leading-relaxed">
                         <strong>Deployment security:</strong> The simple Apps Script setup below requires an endpoint accessible to the app. Anyone who obtains that endpoint URL may be able to read or change the connected sheet. Do not use it for confidential data or expose the URL in a public repository. For a multi-user or sensitive deployment, put an authenticated backend in front of Google Sheets.
                     </div>
                     <ol class="text-xs text-slate-600 space-y-1.5 list-decimal list-inside bg-white border border-slate-200/90 rounded-2xl p-4 leading-relaxed">
-                        <li>Open a new <strong class="text-slate-900">Google Sheet</strong> and click <strong class="text-slate-900">Extensions → Apps Script</strong>.</li>
-                        <li>Replace any existing code with the script copied via <strong class="text-slate-900">Copy Apps Script Backend Code</strong> above.</li>
+                        <li>Open the Google Sheet already connected to RoboBOM and choose <strong class="text-slate-900">Extensions → Apps Script</strong>.</li>
+                        <li>Use the supplied <strong class="text-slate-900">Code.gs</strong> backend file in that Apps Script project.</li>
                         <li>Click <strong class="text-slate-900">Deploy → New deployment</strong>, choose <strong class="text-slate-900">Web app</strong>, set <em>Execute as:</em> <strong class="text-slate-900">Me</strong> and <em>Who has access:</em> <strong class="text-slate-900">Anyone</strong>.</li>
-                        <li>Authorize Sheets &amp; Drive access, paste the <strong class="text-slate-900">Web App URL</strong> above, and click <strong class="text-slate-900">Save &amp; Sync Now</strong> (syncs both <code class="text-slate-900 font-semibold">Projects</code> &amp; <code class="text-slate-900 font-semibold">Components</code> tabs).</li>
+                        <li>Authorize Sheets &amp; Drive access. Set your Web App URL once in <code>ROBOBOM_API_URL</code> in the HTML source, then publish. Visitors do not configure a URL.</li>
                     </ol>
-
-                    <details class="group border border-slate-200/90 rounded-2xl overflow-hidden bg-slate-900 text-slate-100">
-                        <summary class="px-4 py-2.5 text-xs font-semibold cursor-pointer select-none flex items-center justify-between bg-slate-800/90">
-                            <span>Preview Google Apps Script (Code.gs)</span>
-                            <span class="text-[11px] text-slate-400">Toggle</span>
-                        </summary>
-                        <pre id="appsScriptCodePreview" class="p-4 text-[11px] font-mono overflow-x-auto max-h-52 text-emerald-300 leading-relaxed"></pre>
-                    </details>
                 </div>
             </div>
         </div>
@@ -689,6 +654,10 @@
         const STORE_PROJECTS = 'projects';
         const SETTINGS_STORAGE_KEY = 'robobom_preferences_v3';
 
+        // Configure this ONCE before publishing. Every visitor uses this same backend.
+        const ROBOBOM_API_URL = 'https://script.google.com/macros/s/AKfycbxQO9EhxIiByTnI73O1Y4AfTWnmcoEyPoIL2OPdtcPR7k1SvTZ4N47KCfZHJD6zJSwg/exec';
+        const LIVE_REFRESH_INTERVAL_MS = 5000; // refresh shared data every 5 seconds
+
         const CURRENCY_CONFIG = {
             INR: { symbol: '₹', rateFromInr: 1 },
             USD: { symbol: '$', rateFromInr: 0.012 },
@@ -701,8 +670,11 @@
         let selectedProjectId = 'ALL';
         let viewMode = 'cards'; // 'cards' | 'table'
         let currentCurrency = 'INR';
-        let gasWebAppUrl = '';
+        let gasWebAppUrl = ROBOBOM_API_URL;
         let lastSyncTimestamp = null;
+        let liveRefreshTimer = null;
+        let livePullInProgress = false;
+        let lastRemoteSnapshot = '';
 
         // Track active thumbnail index per component card
         const cardSlideIndex = {};
@@ -1037,12 +1009,11 @@
                     const prefs = JSON.parse(rawPrefs);
                     currentCurrency = prefs.currency || 'INR';
                     viewMode = prefs.viewMode || 'cards';
-                    gasWebAppUrl = prefs.gasWebAppUrl || '';
                 }
             } catch (e) {}
 
+            gasWebAppUrl = ROBOBOM_API_URL;
             document.getElementById('currencySelect').value = currentCurrency;
-            document.getElementById('appsScriptCodePreview').textContent = APPS_SCRIPT_CODE;
             setupDropzoneListeners();
             updateViewButtons();
 
@@ -1064,10 +1035,12 @@
 
             renderDashboard();
 
-            if (gasWebAppUrl) {
-                pullFromGoogleSheet(true);
+            if (isSharedBackendConfigured()) {
+                await pullFromGoogleSheet(true);
+                startLiveRefresh();
             } else {
-                updateSyncBadge('offline');
+                updateSyncBadge('offline', 'Backend URL not configured');
+                showToast('Deployment setup required: add the Apps Script /exec URL to ROBOBOM_API_URL.', true);
             }
         }
 
@@ -2075,7 +2048,6 @@
         }
 
         function openSyncModal() {
-            document.getElementById('gasUrlInput').value = gasWebAppUrl || '';
             if (lastSyncTimestamp) {
                 document.getElementById('syncTimestampText').textContent = 'Last synced at ' + new Date(lastSyncTimestamp).toLocaleTimeString();
             }
@@ -2102,35 +2074,33 @@
             document.body.removeChild(ta);
         }
 
+        function isSharedBackendConfigured() {
+            return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(ROBOBOM_API_URL);
+        }
+
         async function saveAndPullFromSheet() {
-            const url = document.getElementById('gasUrlInput').value.trim();
-            if (!url) {
-                showToast('Paste your Google Apps Script Web App URL first.', true);
-                return;
-            }
-            if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(url)) {
-                showToast('Enter a valid Google Apps Script Web App URL ending in /exec.', true);
-                return;
-            }
-            gasWebAppUrl = url;
-            persistPreferences();
             await pullFromGoogleSheet(false);
         }
 
         function disconnectGoogleSheet() {
-            gasWebAppUrl = '';
-            lastSyncTimestamp = null;
-            persistPreferences();
-            document.getElementById('gasUrlInput').value = '';
-            updateSyncBadge('offline');
-            showToast('Disconnected Google Sheets (local IndexedDB kept)');
+            showToast('The shared database is configured by the RoboBOM administrator.', true);
         }
 
+        function startLiveRefresh() {
+            if (liveRefreshTimer) clearInterval(liveRefreshTimer);
+            liveRefreshTimer = setInterval(function() {
+                if (!document.hidden && isSharedBackendConfigured()) pullFromGoogleSheet(true);
+            }, LIVE_REFRESH_INTERVAL_MS);
+        }
+
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden && isSharedBackendConfigured()) pullFromGoogleSheet(true);
+        });
+
         async function pullFromGoogleSheet(silent) {
-            if (!gasWebAppUrl) {
-                if (!silent) showToast('Configure a Google Apps Script Web App URL first.', true);
-                return;
-            }
+            if (!isSharedBackendConfigured() || livePullInProgress) return;
+            livePullInProgress = true;
+            gasWebAppUrl = ROBOBOM_API_URL;
             updateSyncBadge('syncing');
             try {
                 const res = await fetch(gasWebAppUrl, { method: 'GET', redirect: 'follow' });
@@ -2141,10 +2111,13 @@
                 const remoteProjects = Array.isArray(data.projects) ? data.projects.map(normalizeProject).filter(p => !['proj-rover', 'proj-drone'].includes(p.id)) : [];
                 const remoteComponents = Array.isArray(data.components) ? data.components.map(normalizeComponent).filter(c => !['comp-bts7960', 'comp-esp32s3', 'comp-speedybee'].includes(c.id)) : [];
 
-                if (remoteProjects.length === 0 && remoteComponents.length === 0 && (projects.length > 0 || components.length > 0)) {
-                    await pushAllToGoogleSheet(silent);
+                const snapshot = JSON.stringify({ projects: remoteProjects, components: remoteComponents });
+                if (snapshot === lastRemoteSnapshot) {
+                    lastSyncTimestamp = Date.now();
+                    updateSyncBadge('connected', 'Live · up to date');
                     return;
                 }
+                lastRemoteSnapshot = snapshot;
 
                 projects = remoteProjects;
                 components = remoteComponents.map(normalizeComponent);
@@ -2155,13 +2128,15 @@
                 localStorage.setItem('robobom_seeded_v3', 'true');
                 lastSyncTimestamp = Date.now();
                 document.getElementById('syncTimestampText').textContent = 'Last synced at ' + new Date(lastSyncTimestamp).toLocaleTimeString();
-                updateSyncBadge('connected');
+                updateSyncBadge('connected', 'Live · shared');
                 renderDashboard();
-                if (!silent) showToast('Synced ' + projects.length + ' projects & ' + components.length + ' components');
+                if (!silent) showToast('Loaded ' + projects.length + ' projects & ' + components.length + ' components');
             } catch (err) {
                 console.error('Pull failed:', err);
                 updateSyncBadge('error');
-                if (!silent) showToast('Google Sheets pull failed. Check the Web App URL, deployment access, and Apps Script permissions.', true);
+                if (!silent) showToast('Google Sheets pull failed. Check the shared Apps Script deployment.', true);
+            } finally {
+                livePullInProgress = false;
             }
         }
 
@@ -2188,7 +2163,8 @@
                 }
                 lastSyncTimestamp = Date.now();
                 document.getElementById('syncTimestampText').textContent = 'Last synced at ' + new Date(lastSyncTimestamp).toLocaleTimeString();
-                updateSyncBadge('connected');
+                lastRemoteSnapshot = '';
+                updateSyncBadge('connected', 'Live · shared');
                 if (!silent) showToast('Pushed ' + projects.length + ' projects & ' + components.length + ' components');
             } catch (err) {
                 console.error('Push all failed:', err);
@@ -2198,7 +2174,8 @@
         }
 
         async function pushProjectToGoogleSheet(proj) {
-            if (!gasWebAppUrl) return;
+            gasWebAppUrl = ROBOBOM_API_URL;
+            if (!isSharedBackendConfigured()) return;
             updateSyncBadge('syncing', 'Syncing...');
             try {
                 const res = await fetch(gasWebAppUrl, {
@@ -2218,7 +2195,8 @@
         }
 
         async function deleteProjectFromGoogleSheet(projectId) {
-            if (!gasWebAppUrl) return;
+            gasWebAppUrl = ROBOBOM_API_URL;
+            if (!isSharedBackendConfigured()) return;
             updateSyncBadge('syncing');
             try {
                 const res = await fetch(gasWebAppUrl, {
@@ -2237,7 +2215,8 @@
         }
 
         async function pushSingleToGoogleSheet(comp) {
-            if (!gasWebAppUrl) return;
+            gasWebAppUrl = ROBOBOM_API_URL;
+            if (!isSharedBackendConfigured()) return;
             updateSyncBadge('syncing', 'Syncing...');
             try {
                 const res = await fetch(gasWebAppUrl, {
@@ -2265,7 +2244,8 @@
         }
 
         async function deleteFromGoogleSheet(compId) {
-            if (!gasWebAppUrl) return;
+            gasWebAppUrl = ROBOBOM_API_URL;
+            if (!isSharedBackendConfigured()) return;
             updateSyncBadge('syncing');
             try {
                 const res = await fetch(gasWebAppUrl, {
@@ -2285,7 +2265,7 @@
         }
 
         window.addEventListener('online', () => {
-            if (gasWebAppUrl) pushAllToGoogleSheet(true);
+            if (isSharedBackendConfigured()) pullFromGoogleSheet(true);
         });
         window.addEventListener('DOMContentLoaded', initApp);
     </script>
