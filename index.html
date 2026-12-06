@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoboBOM — Competition Hardware Gallery &amp; Store Price Comparator</title>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f3f4f6;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(226, 232, 240, 0.7) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(241, 245, 249, 0.9) 0px, transparent 50%);
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Matte iOS-inspired frosted surface */
+        .frosted-panel {
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+        }
+        .frosted-header {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+        }
+        /* Guardrail: prevent SVGs from ever blowing up before Tailwind parses */
+        svg {
+            max-width: 100%;
+            flex-shrink: 0;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation & Status Header -->
+    <header class="frosted-header sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand & Sync Pill -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-xs">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+                        <rect x="9" y="9" width="6" height="6" rx="1"></rect>
+                        <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-lg font-bold tracking-tight text-slate-900 leading-none">RoboBOM</h1>
+                        <button id="syncStatusBtn" type="button" onclick="openSyncModal()"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-600 border border-slate-200/90 transition cursor-pointer">
+                            <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                            <span id="syncLabel">Offline Cache</span>
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-500 font-medium mt-0.5">Competition Hardware Gallery &amp; Project BOM Comparator</p>
+                </div>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Currency Selector -->
+                <select id="currencySelect" aria-label="Currency" onchange="handleCurrencyChange(this.value)"
+                    class="px-2.5 py-2 rounded-xl bg-slate-100/90 hover:bg-slate-100 border border-slate-200/90 text-xs sm:text-sm font-semibold text-slate-700 outline-none cursor-pointer transition">
+                    <option value="INR">₹ INR</option>
+                    <option value="USD">$ USD</option>
+                    <option value="EUR">€ EUR</option>
+                </select>
+
+                <!-- Add Project Button -->
+                <button type="button" onclick="openProjectModal()"
+                    class="px-3 py-2 rounded-xl bg-indigo-50/90 hover:bg-indigo-100/80 border border-indigo-200/90 text-xs sm:text-sm font-semibold text-indigo-800 inline-flex items-center gap-1.5 transition cursor-pointer">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-600">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        <line x1="12" y1="11" x2="12" y2="17"></line>
+                        <line x1="9" y1="14" x2="15" y2="14"></line>
+                    </svg>
+                    <span>+ Add Project</span>
+                </button>
+
+                <!-- Google Sheets Sync Button -->
+                <button type="button" onclick="openSyncModal()"
+                    class="px-3 py-2 rounded-xl bg-emerald-50/90 hover:bg-emerald-100/80 border border-emerald-200/90 text-xs sm:text-sm font-semibold text-emerald-800 inline-flex items-center gap-1.5 transition cursor-pointer">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-600">
+                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                    </svg>
+                    <span>Google Sheets Sync</span>
+                </button>
+
+                <!-- Backup JSON Dropdown -->
+                <div class="relative">
+                    <button type="button" onclick="toggleBackupMenu()"
+                        class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-xs sm:text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 transition cursor-pointer">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Backup JSON</span>
+                    </button>
+                    <div id="backupMenu" class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-white border border-slate-200 shadow-lg py-1.5 z-40">
+                        <button type="button" onclick="exportBackupJson()" class="w-full text-left px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+                            <span>Export Projects &amp; BOM</span>
+                        </button>
+                        <label class="w-full text-left px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
+                            <span>Import Projects &amp; BOM</span>
+                            <input type="file" accept=".json,application/json" class="hidden" onchange="importBackupJson(event)">
+                        </label>
+                        <div class="border-t border-slate-100 my-1"></div>
+                        <button type="button" onclick="clearLocalData()" class="w-full text-left px-4 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50">
+                            Clear All Local Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Primary Add Component Button -->
+                <button type="button" onclick="openComponentModal()"
+                    class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>Add Component</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- BOM Summary KPI Cards -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="frosted-panel rounded-2xl p-4">
+                <p id="kpiScopeTitle" class="text-xs font-semibold text-slate-500">All Projects Hardware</p>
+                <div class="mt-1.5 flex items-baseline gap-2">
+                    <span id="kpiPartsCount" class="text-2xl font-bold text-slate-900">0</span>
+                    <span id="kpiUnitsCount" class="text-xs font-medium text-slate-500">0 total units</span>
+                </div>
+            </div>
+
+            <div class="frosted-panel rounded-2xl p-4">
+                <p class="text-xs font-semibold text-emerald-700">Optimal BOM Total</p>
+                <p id="kpiOptimalTotal" class="mt-1.5 text-2xl font-bold text-slate-900">₹0</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Lowest store quote × qty</p>
+            </div>
+
+            <div class="frosted-panel rounded-2xl p-4">
+                <p class="text-xs font-semibold text-slate-500">Highest Quote Total</p>
+                <p id="kpiHighestTotal" class="mt-1.5 text-2xl font-bold text-slate-700">₹0</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Worst-case vendor total</p>
+            </div>
+
+            <div class="frosted-panel rounded-2xl p-4">
+                <p class="text-xs font-semibold text-slate-500">Max Potential Savings</p>
+                <div class="mt-1.5 flex items-baseline gap-2">
+                    <span id="kpiSavingsAmount" class="text-2xl font-bold text-emerald-600">₹0</span>
+                    <span id="kpiSavingsPercent" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">0%</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-0.5">By cherry-picking best stores</p>
+            </div>
+        </section>
+
+        <!-- Project Pills, Search & View Switcher -->
+        <section class="frosted-panel rounded-2xl p-4 space-y-3.5">
+            <!-- Project Filter Header & Pills -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 flex-1" id="projectPillsContainer">
+                    <!-- Populated dynamically -->
+                </div>
+                <button type="button" onclick="openProjectModal()"
+                    class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold inline-flex items-center gap-1 shrink-0 transition cursor-pointer">
+                    <span>+ Add Project</span>
+                </button>
+            </div>
+
+            <!-- Active Project Notes Banner (shown when a specific project is selected) -->
+            <div id="activeProjectBanner" class="hidden px-3.5 py-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200/80 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span id="activeProjectDot" class="w-2.5 h-2.5 rounded-full bg-indigo-600 shrink-0"></span>
+                    <div class="min-w-0">
+                        <span id="activeProjectName" class="text-xs font-bold text-slate-900">Project</span>
+                        <span id="activeProjectDesc" class="text-xs text-slate-600 ml-2"></span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="editSelectedProject()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 transition cursor-pointer">
+                        Rename / Edit
+                    </button>
+                    <button type="button" onclick="deleteSelectedProject()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 border border-slate-200 text-[11px] font-semibold text-rose-600 transition cursor-pointer">
+                        Delete Project
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search & View Toggle -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1 border-t border-slate-200/70">
+                <div class="relative flex-1 max-w-lg">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input id="searchInput" type="text" oninput="renderDashboard()" placeholder="Search component name, engineering notes, project, or store..."
+                        class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-slate-500 transition">
+                </div>
+
+                <!-- View Toggle -->
+                <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80 self-start sm:self-auto">
+                    <button id="viewCardsBtn" type="button" onclick="setViewMode('cards')"
+                        class="px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer bg-white text-slate-900 shadow-2xs">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                        </svg>
+                        <span>Gallery Cards</span>
+                    </button>
+                    <button id="viewTableBtn" type="button" onclick="setViewMode('table')"
+                        class="px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer text-slate-600 hover:text-slate-900">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="8" y1="6" x2="21" y2="6"></line>
+                            <line x1="8" y1="12" x2="21" y2="12"></line>
+                            <line x1="8" y1="18" x2="21" y2="18"></line>
+                            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                        </svg>
+                        <span>BOM Table</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Empty State -->
+        <section id="emptyState" class="hidden frosted-panel rounded-3xl p-10 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">No components in this view yet</h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Add a component to this project with multi-angle hardware photos, engineering specs, and store price quotes.</p>
+            <div class="pt-1 flex items-center justify-center gap-2">
+                <button type="button" onclick="openComponentModal()"
+                    class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
+                    + Add Component
+                </button>
+                <button type="button" onclick="openProjectModal()"
+                    class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                    + Add Project
+                </button>
+            </div>
+        </section>
+
+        <!-- Gallery Cards Grid -->
+        <section id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Populated dynamically -->
+        </section>
+
+        <!-- BOM Table View -->
+        <section id="tableContainer" class="hidden frosted-panel rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200/90 bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                            <th class="py-3.5 px-4">Component &amp; Specs</th>
+                            <th class="py-3.5 px-4">Project</th>
+                            <th class="py-3.5 px-4 text-center">Qty</th>
+                            <th class="py-3.5 px-4">Best Store Deal</th>
+                            <th class="py-3.5 px-4 text-right">Unit Price</th>
+                            <th class="py-3.5 px-4 text-right">Line Total</th>
+                            <th class="py-3.5 px-4 text-right">Savings</th>
+                            <th class="py-3.5 px-4 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody" class="divide-y divide-slate-200/70 text-xs sm:text-sm">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================
+         ADD / EDIT PROJECT MODAL
+         ====================================================================== -->
+    <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 backdrop-blur-xs">
+        <div class="bg-white/95 backdrop-blur-2xl border border-slate-200 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between">
+                <div>
+                    <h2 id="projectModalTitle" class="text-base font-bold text-slate-900">Create New Project</h2>
+                    <p class="text-xs text-slate-500">Name your robot, drone, or custom hardware build</p>
+                </div>
+                <button type="button" onclick="closeProjectModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="projectForm" onsubmit="handleProjectSubmit(event)" class="p-6 space-y-4">
+                <input type="hidden" id="editProjectId">
+
+                <div>
+                    <label for="projectNameInput" class="block text-xs font-semibold text-slate-700 mb-1">Project Name *</label>
+                    <input id="projectNameInput" type="text" required placeholder="e.g., 4-Motor RC Rover, Autonomous Drone, Teach Pendant"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-slate-500">
+                </div>
+
+                <div>
+                    <label for="projectNotesInput" class="block text-xs font-semibold text-slate-700 mb-1">Build Description / Notes (Optional)</label>
+                    <input id="projectNotesInput" type="text" placeholder="e.g., 24V tracked chassis with dual BTS7960 & ESP32-S3"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-slate-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Project Tag Color</label>
+                    <div id="projectColorPicker" class="flex items-center gap-2.5">
+                        <button type="button" data-color="#4f46e5" onclick="selectProjectColor('#4f46e5')" class="color-swatch w-7 h-7 rounded-full bg-indigo-600 ring-2 ring-offset-2 ring-slate-900 cursor-pointer"></button>
+                        <button type="button" data-color="#059669" onclick="selectProjectColor('#059669')" class="color-swatch w-7 h-7 rounded-full bg-emerald-600 cursor-pointer"></button>
+                        <button type="button" data-color="#0284c7" onclick="selectProjectColor('#0284c7')" class="color-swatch w-7 h-7 rounded-full bg-sky-600 cursor-pointer"></button>
+                        <button type="button" data-color="#d97706" onclick="selectProjectColor('#d97706')" class="color-swatch w-7 h-7 rounded-full bg-amber-600 cursor-pointer"></button>
+                        <button type="button" data-color="#e11d48" onclick="selectProjectColor('#e11d48')" class="color-swatch w-7 h-7 rounded-full bg-rose-600 cursor-pointer"></button>
+                        <button type="button" data-color="#334155" onclick="selectProjectColor('#334155')" class="color-swatch w-7 h-7 rounded-full bg-slate-700 cursor-pointer"></button>
+                    </div>
+                    <input type="hidden" id="projectColorInput" value="#4f46e5">
+                </div>
+
+                <div class="pt-2 border-t border-slate-200/80 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeProjectModal()"
+                        class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-xs font-semibold text-slate-700 transition cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
+                        Save Project
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         ADD / EDIT COMPONENT MODAL (EXACT 6 REQUESTED SECTIONS)
+         ====================================================================== -->
+    <div id="componentModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-4 bg-slate-900/40 backdrop-blur-xs">
+        <div class="bg-white/95 backdrop-blur-2xl border border-slate-200 rounded-3xl shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between">
+                <div>
+                    <h2 id="componentModalTitle" class="text-base sm:text-lg font-bold text-slate-900">Add Component</h2>
+                    <p class="text-xs text-slate-500">Assign to a project, attach multi-angle photos &amp; compare store quotes</p>
+                </div>
+                <button type="button" onclick="closeComponentModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Form Body -->
+            <form id="componentForm" onsubmit="handleComponentSubmit(event)" class="p-6 overflow-y-auto space-y-5">
+                <input type="hidden" id="editComponentId">
+
+                <!-- 1. Component Name & 2. Quantity -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+                    <div class="sm:col-span-8">
+                        <label for="compNameInput" class="block text-xs font-semibold text-slate-700 mb-1">1. Component Name *</label>
+                        <input id="compNameInput" type="text" required placeholder="e.g., BTS7960 43A H-Bridge Motor Driver"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-slate-500">
+                    </div>
+
+                    <div class="sm:col-span-4">
+                        <label for="compQtyInput" class="block text-xs font-semibold text-slate-700 mb-1">2. Quantity *</label>
+                        <div class="flex items-center">
+                            <button type="button" onclick="stepModalQty(-1)"
+                                class="w-10 h-10 rounded-l-xl bg-slate-100 hover:bg-slate-200 border border-r-0 border-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center transition cursor-pointer">−</button>
+                            <input id="compQtyInput" type="number" min="1" max="999" value="1" required
+                                class="w-full h-10 px-2 border-y border-slate-200 bg-white text-center text-sm font-bold text-slate-900 outline-none focus:border-slate-500">
+                            <button type="button" onclick="stepModalQty(1)"
+                                class="w-10 h-10 rounded-r-xl bg-slate-100 hover:bg-slate-200 border border-l-0 border-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center transition cursor-pointer">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Project in which it's going to be used (with inline + New Project creator) -->
+                <div class="bg-indigo-50/50 border border-indigo-200/80 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="compProjectSelect" class="block text-xs font-bold text-slate-800">3. Project in which it's going to be used *</label>
+                        <button type="button" onclick="toggleInlineNewProject()"
+                            class="text-xs font-semibold text-indigo-700 hover:text-indigo-900 inline-flex items-center gap-1 cursor-pointer">
+                            <span>+ New Project</span>
+                        </button>
+                    </div>
+
+                    <select id="compProjectSelect" required
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-900 outline-none focus:border-slate-500">
+                        <!-- Populated dynamically from projects list -->
+                    </select>
+
+                    <!-- Inline Quick Project Creator -->
+                    <div id="inlineNewProjectBox" class="hidden flex items-center gap-2 pt-1">
+                        <input id="inlineNewProjectInput" type="text" placeholder="Type new project name (e.g., Combat Bot)"
+                            class="flex-1 px-3 py-2 rounded-xl bg-white border border-indigo-200 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-indigo-500">
+                        <button type="button" onclick="createInlineProjectAndSelect()"
+                            class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer">
+                            Create &amp; Select
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. Engineering Notes / Specs -->
+                <div>
+                    <label for="compNotesInput" class="block text-xs font-semibold text-slate-700 mb-1">4. Engineering Notes / Specs</label>
+                    <textarea id="compNotesInput" rows="2" placeholder="e.g., 5.5V–27V DC · 43A Peak · Dual Half-Bridge · RPWM/LPWM 3.3V/5V compatible"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-slate-500"></textarea>
+                </div>
+
+                <!-- 5. Multi-Photo Hardware Gallery -->
+                <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-800">5. Component Photos <span class="font-normal text-slate-500">(Optional)</span></h3>
+                            <p class="text-[11px] text-slate-500">You can upload photos now or add them later by editing this component</p>
+                        </div>
+                        <label class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                            <span>Select Photos</span>
+                            <input type="file" accept="image/*" multiple class="hidden" onchange="handleModalPhotoFiles(event)">
+                        </label>
+                    </div>
+
+                    <!-- Dropzone -->
+                    <div id="photoDropzone"
+                        class="border-2 border-dashed border-slate-300/90 hover:border-slate-400 rounded-xl p-4 text-center text-xs text-slate-500 transition cursor-pointer"
+                        onclick="this.querySelector('input').click()">
+                        <input type="file" accept="image/*" multiple class="hidden" onchange="handleModalPhotoFiles(event)">
+                        <p id="photoDropText">Drag &amp; drop multiple component photos here, or click to browse</p>
+                    </div>
+
+                    <!-- Optional External Image URL Adder -->
+                    <div class="flex items-center gap-2">
+                        <input id="photoUrlInput" type="url" placeholder="Or paste an image URL (https://...)"
+                            class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-slate-500">
+                        <button type="button" onclick="addPhotoFromUrl()"
+                            class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">
+                            Add URL
+                        </button>
+                    </div>
+
+                    <!-- Thumbnail Preview Strip -->
+                    <div id="modalPhotoPreviewList" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- 6. Store Price Quotes (Unlimited Dynamic Rows) -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-800">6. Store Price Quotes <span class="font-normal text-slate-500">(Optional)</span></h3>
+                            <p class="text-[11px] text-slate-500">No prices yet? Skip this section. Add or update vendor quotes anytime by editing the component.</p>
+                        </div>
+                        <button type="button" onclick="addStoreQuoteRow()"
+                            class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer">
+                            <span>+ Add Another Store</span>
+                        </button>
+                    </div>
+
+                    <datalist id="storeNameSuggestions">
+                        <option value="Robu.in"></option>
+                        <option value="ElectronicsComp"></option>
+                        <option value="Robocraze"></option>
+                        <option value="Evelta"></option>
+                        <option value="FlyRobo"></option>
+                        <option value="Amazon.in"></option>
+                        <option value="Mouser"></option>
+                        <option value="DigiKey"></option>
+                    </datalist>
+
+                    <div id="storeRowsContainer" class="space-y-2.5">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Form Footer -->
+                <div class="pt-3 border-t border-slate-200/80 flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="closeComponentModal()"
+                        class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer">
+                        Save Component
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         FULL-SCREEN LIGHTBOX VIEWER MODAL
+         ====================================================================== -->
+    <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6">
+        <!-- Top Bar -->
+        <div class="flex items-center justify-between text-white max-w-5xl w-full mx-auto">
+            <div>
+                <h3 id="lightboxTitle" class="text-sm sm:text-base font-bold">Component Gallery</h3>
+                <p id="lightboxCounter" class="text-xs text-slate-400">Photo 1 of 1</p>
+            </div>
+            <button type="button" onclick="closeLightbox()"
+                class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Center Image & Navigation -->
+        <div class="relative flex-1 flex items-center justify-center max-w-5xl w-full mx-auto my-4 overflow-hidden">
+            <button type="button" onclick="stepLightbox(-1)"
+                class="absolute left-2 sm:left-4 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition cursor-pointer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+
+            <img id="lightboxImg" src="" alt="Component Photo" class="max-h-[72vh] max-w-full object-contain rounded-2xl bg-slate-900 border border-white/10 shadow-2xl">
+
+            <button type="button" onclick="stepLightbox(1)"
+                class="absolute right-2 sm:right-4 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition cursor-pointer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Bottom Thumbnail Strip -->
+        <div id="lightboxThumbs" class="flex items-center justify-center gap-2 overflow-x-auto max-w-3xl w-full mx-auto pb-1">
+            <!-- Populated dynamically -->
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         GOOGLE SHEETS & GOOGLE DRIVE SYNC MODAL
+         ====================================================================== -->
+    <div id="syncModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 backdrop-blur-xs">
+        <div class="bg-white/95 backdrop-blur-2xl border border-slate-200 rounded-3xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Google Sheets &amp; Drive Sync</h2>
+                        <p class="text-xs text-slate-500">Sync BOM rows to Google Sheets &amp; upload component photos to Google Drive</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSyncModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 overflow-y-auto space-y-5">
+                <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label for="gasUrlInput" class="text-xs font-bold text-slate-800">Google Apps Script Web App URL</label>
+                        <span id="modalSyncStatusText" class="text-[11px] font-semibold text-slate-500">Offline Cache (IndexedDB)</span>
+                    </div>
+                    <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-slate-500">
+
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <button type="button" onclick="saveAndPullFromSheet()"
+                            class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
+                            Save &amp; Sync Now
+                        </button>
+                        <button type="button" onclick="pullFromGoogleSheet(false)"
+                            class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">
+                            Pull from Sheet
+                        </button>
+                        <button type="button" onclick="pushAllToGoogleSheet(false)"
+                            class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer">
+                            Push to Sheet
+                        </button>
+                        <button type="button" onclick="disconnectGoogleSheet()"
+                            class="px-3 py-2 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 text-xs font-semibold text-slate-600 hover:text-rose-600 transition ml-auto cursor-pointer">
+                            Disconnect
+                        </button>
+                    </div>
+                    <p id="syncTimestampText" class="text-[11px] text-slate-400">Local IndexedDB works offline automatically; changes sync whenever connected.</p>
+                </div>
+
+                <!-- Setup Instructions & Copy Backend Code -->
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">4-Step Google Sheet Setup</h3>
+                        <button type="button" onclick="copyAppsScriptBackend()"
+                            class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>Copy Apps Script Backend Code</span>
+                        </button>
+                    </div>
+
+                    <div class="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-xs text-amber-900 leading-relaxed">
+                        <strong>Deployment security:</strong> The simple Apps Script setup below requires an endpoint accessible to the app. Anyone who obtains that endpoint URL may be able to read or change the connected sheet. Do not use it for confidential data or expose the URL in a public repository. For a multi-user or sensitive deployment, put an authenticated backend in front of Google Sheets.
+                    </div>
+                    <ol class="text-xs text-slate-600 space-y-1.5 list-decimal list-inside bg-white border border-slate-200/90 rounded-2xl p-4 leading-relaxed">
+                        <li>Open a new <strong class="text-slate-900">Google Sheet</strong> and click <strong class="text-slate-900">Extensions → Apps Script</strong>.</li>
+                        <li>Replace any existing code with the script copied via <strong class="text-slate-900">Copy Apps Script Backend Code</strong> above.</li>
+                        <li>Click <strong class="text-slate-900">Deploy → New deployment</strong>, choose <strong class="text-slate-900">Web app</strong>, set <em>Execute as:</em> <strong class="text-slate-900">Me</strong> and <em>Who has access:</em> <strong class="text-slate-900">Anyone</strong>.</li>
+                        <li>Authorize Sheets &amp; Drive access, paste the <strong class="text-slate-900">Web App URL</strong> above, and click <strong class="text-slate-900">Save &amp; Sync Now</strong> (syncs both <code class="text-slate-900 font-semibold">Projects</code> &amp; <code class="text-slate-900 font-semibold">Components</code> tabs).</li>
+                    </ol>
+
+                    <details class="group border border-slate-200/90 rounded-2xl overflow-hidden bg-slate-900 text-slate-100">
+                        <summary class="px-4 py-2.5 text-xs font-semibold cursor-pointer select-none flex items-center justify-between bg-slate-800/90">
+                            <span>Preview Google Apps Script (Code.gs)</span>
+                            <span class="text-[11px] text-slate-400">Toggle</span>
+                        </summary>
+                        <pre id="appsScriptCodePreview" class="p-4 text-[11px] font-mono overflow-x-auto max-h-52 text-emerald-300 leading-relaxed"></pre>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2">
+        <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toastMessage">Saved</span>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           CONSTANTS & GLOBAL STATE (NO RAW BACKTICKS IN SCRIPT)
+           ========================================================================== */
+        const DB_NAME = 'RoboBOM_DB';
+        const DB_VERSION = 2;
+        const STORE_COMPONENTS = 'components';
+        const STORE_PROJECTS = 'projects';
+        const SETTINGS_STORAGE_KEY = 'robobom_preferences_v3';
+
+        const CURRENCY_CONFIG = {
+            INR: { symbol: '₹', rateFromInr: 1 },
+            USD: { symbol: '$', rateFromInr: 0.012 },
+            EUR: { symbol: '€', rateFromInr: 0.011 }
+        };
+
+        let db = null;
+        let projects = [];
+        let components = [];
+        let selectedProjectId = 'ALL';
+        let viewMode = 'cards'; // 'cards' | 'table'
+        let currentCurrency = 'INR';
+        let gasWebAppUrl = '';
+        let lastSyncTimestamp = null;
+
+        // Track active thumbnail index per component card
+        const cardSlideIndex = {};
+        // Draft photo array inside Add/Edit modal
+        let modalDraftPhotos = [];
+        // Lightbox state
+        let lightboxState = { componentId: null, photoIndex: 0 };
+
+        /* ==========================================================================
+           CLEAN SVG DATA-URI PLACEHOLDER FOR COMPONENTS WITHOUT PHOTOS
+           ========================================================================== */
+        function createHardwareDiagramDataUri(title, subtitle, accentColor, pinLabelA, pinLabelB) {
+            const svg = [
+                '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">',
+                '<defs>',
+                '<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">',
+                '<path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e2e8f0" stroke-width="1"/>',
+                '</pattern>',
+                '</defs>',
+                '<rect width="800" height="500" fill="#f8fafc"/>',
+                '<rect width="800" height="500" fill="url(#grid)"/>',
+                '<rect x="170" y="95" width="460" height="270" rx="22" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>',
+                '<rect x="195" y="120" width="410" height="220" rx="14" fill="#0f172a"/>',
+                '<circle cx="195" cy="120" r="9" fill="#cbd5e1"/>',
+                '<circle cx="605" cy="120" r="9" fill="#cbd5e1"/>',
+                '<circle cx="195" cy="340" r="9" fill="#cbd5e1"/>',
+                '<circle cx="605" cy="340" r="9" fill="#cbd5e1"/>',
+                '<rect x="295" y="165" width="210" height="120" rx="12" fill="' + accentColor + '" opacity="0.22" stroke="' + accentColor + '" stroke-width="2.5"/>',
+                '<text x="400" y="220" fill="#f8fafc" font-family="sans-serif" font-size="22" font-weight="700" text-anchor="middle">' + title + '</text>',
+                '<text x="400" y="250" fill="#94a3b8" font-family="sans-serif" font-size="14" font-weight="600" text-anchor="middle">' + subtitle + '</text>',
+                '<rect x="215" y="378" width="165" height="36" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>',
+                '<text x="297" y="401" fill="#334155" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">' + pinLabelA + '</text>',
+                '<rect x="420" y="378" width="165" height="36" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>',
+                '<text x="502" y="401" fill="#334155" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">' + pinLabelB + '</text>',
+                '</svg>'
+            ].join('');
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        // No demo records are bundled. New installations start with an empty workspace.
+
+        /* ==========================================================================
+           READY-TO-PASTE GOOGLE APPS SCRIPT BACKEND CODE (PROJECTS + COMPONENTS)
+           ========================================================================== */
+        const APPS_SCRIPT_CODE = [
+            '/**',
+            ' * RoboBOM — Google Sheets + Google Drive Backend (Code.gs)',
+            ' * Syncs "Projects" tab, "Components" tab & "RoboBOM_Photos" Drive folder.',
+            ' */',
+            'const COMP_SHEET_NAME = "Components";',
+            'const PROJ_SHEET_NAME = "Projects";',
+            'const FOLDER_NAME = "RoboBOM_Photos";',
+            'const COMP_HEADERS = ["id", "name", "qty", "project", "notes", "storesJson", "photosJson", "updatedAt"];',
+            'const PROJ_HEADERS = ["id", "name", "notes", "color", "createdAt"];',
+            '// Exact legacy demo IDs only; unrelated user records are preserved.',
+            'const LEGACY_DEMO_PROJECT_IDS = ["proj-rover", "proj-drone"];',
+            'const LEGACY_DEMO_COMPONENT_IDS = ["comp-bts7960", "comp-esp32s3", "comp-speedybee"];',
+            '',
+            'function getOrCreateSheet_(name, headers) {',
+            '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
+            '  let sheet = ss.getSheetByName(name);',
+            '  if (!sheet) {',
+            '    sheet = ss.insertSheet(name);',
+            '  }',
+            '  if (sheet.getLastRow() === 0) {',
+            '    sheet.appendRow(headers);',
+            '    sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold");',
+            '    sheet.setFrozenRows(1);',
+            '  }',
+            '  return sheet;',
+            '}',
+            '',
+            'function removeLegacyDemoRows_() {',
+            '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
+            '  [[PROJ_SHEET_NAME, LEGACY_DEMO_PROJECT_IDS], [COMP_SHEET_NAME, LEGACY_DEMO_COMPONENT_IDS]].forEach(function(spec) {',
+            '    const sheet = ss.getSheetByName(spec[0]);',
+            '    if (!sheet || sheet.getLastRow() < 2) return;',
+            '    const ids = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues();',
+            '    for (let i = ids.length - 1; i >= 0; i--) {',
+            '      if (spec[1].indexOf(String(ids[i][0])) !== -1) sheet.deleteRow(i + 2);',
+            '    }',
+            '  });',
+            '}',
+            '',
+            'function getOrCreateFolder_() {',
+            '  const folders = DriveApp.getFoldersByName(FOLDER_NAME);',
+            '  if (folders.hasNext()) return folders.next();',
+            '  const folder = DriveApp.createFolder(FOLDER_NAME);',
+            '  return folder;',
+            '}',
+            '',
+            'function uploadPhotosToDrive_(photos, compId) {',
+            '  if (!Array.isArray(photos) || photos.length === 0) return [];',
+            '  let folder = null;',
+            '  return photos.map(function(photo, index) {',
+            '    if (typeof photo === "string" && photo.indexOf("data:image/") === 0 && photo.indexOf("base64,") !== -1) {',
+            '      if (!folder) folder = getOrCreateFolder_();',
+            '      const parts = photo.split("base64,");',
+            '      const mimeType = parts[0].replace("data:", "").replace(";", "") || "image/jpeg";',
+            '      const ext = mimeType.split("/")[1] || "jpg";',
+            '      const bytes = Utilities.base64Decode(parts[1]);',
+            '      const fileName = "robobom_" + compId + "_" + Date.now() + "_" + index + "." + ext;',
+            '      const file = folder.createFile(Utilities.newBlob(bytes, mimeType, fileName));',
+            '      return "https://drive.google.com/thumbnail?id=" + file.getId() + "&sz=w1200";',
+            '    }',
+            '    return photo;',
+            '  });',
+            '}',
+            '',
+            'function jsonOutput_(obj) {',
+            '  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);',
+            '}',
+            '',
+            'function doGet(e) {',
+            '  try {',
+            '    const compSheet = getOrCreateSheet_(COMP_SHEET_NAME, COMP_HEADERS);',
+            '    const projSheet = getOrCreateSheet_(PROJ_SHEET_NAME, PROJ_HEADERS);',
+            '    removeLegacyDemoRows_();',
+            '',
+            '    const projLastRow = projSheet.getLastRow();',
+            '    const projects = projLastRow > 1',
+            '      ? projSheet.getRange(2, 1, projLastRow - 1, PROJ_HEADERS.length).getValues()',
+            '          .filter(function(r) { return String(r[0] || "").trim() !== ""; })',
+            '          .map(function(r) {',
+            '            return {',
+            '              id: String(r[0]),',
+            '              name: String(r[1] || "Untitled Project"),',
+            '              notes: String(r[2] || ""),',
+            '              color: String(r[3] || "#4f46e5"),',
+            '              createdAt: Number(r[4]) || Date.now()',
+            '            };',
+            '          })',
+            '      : [];',
+            '',
+            '    const compLastRow = compSheet.getLastRow();',
+            '    const components = compLastRow > 1',
+            '      ? compSheet.getRange(2, 1, compLastRow - 1, COMP_HEADERS.length).getValues()',
+            '          .filter(function(r) { return String(r[0] || "").trim() !== ""; })',
+            '          .map(function(r) {',
+            '            let stores = [];',
+            '            let photos = [];',
+            '            try { stores = JSON.parse(r[5] || "[]"); } catch (err) {}',
+            '            try { photos = JSON.parse(r[6] || "[]"); } catch (err) {}',
+            '            return {',
+            '              id: String(r[0]),',
+            '              name: String(r[1] || ""),',
+            '              qty: Math.max(1, Number(r[2]) || 1),',
+            '              projectName: String(r[3] || "General Build"),',
+            '              notes: String(r[4] || ""),',
+            '              stores: Array.isArray(stores) ? stores : [],',
+            '              photos: Array.isArray(photos) ? photos : [],',
+            '              updatedAt: Number(r[7]) || Date.now()',
+            '            };',
+            '          })',
+            '      : [];',
+            '',
+            '    return jsonOutput_({ ok: true, projects: projects, components: components });',
+            '  } catch (err) {',
+            '    return jsonOutput_({ ok: false, error: err.message });',
+            '  }',
+            '}',
+            '',
+            'function doPost(e) {',
+            '  const lock = LockService.getScriptLock();',
+            '  lock.waitLock(20000);',
+            '  try {',
+            '    const payload = JSON.parse(e.postData.contents || "{}");',
+            '    const action = payload.action || "upsert_component";',
+            '    const compSheet = getOrCreateSheet_(COMP_SHEET_NAME, COMP_HEADERS);',
+            '    const projSheet = getOrCreateSheet_(PROJ_SHEET_NAME, PROJ_HEADERS);',
+            '    removeLegacyDemoRows_();',
+            '',
+            '    const compLastRow = compSheet.getLastRow();',
+            '    const compIds = compLastRow > 1 ? compSheet.getRange(2, 1, compLastRow - 1, 1).getValues().map(function(r) { return String(r[0]); }) : [];',
+            '    const projLastRow = projSheet.getLastRow();',
+            '    const projIds = projLastRow > 1 ? projSheet.getRange(2, 1, projLastRow - 1, 1).getValues().map(function(r) { return String(r[0]); }) : [];',
+            '',
+            '    if (action === "delete" || action === "delete_component") {',
+            '      const idx = compIds.indexOf(String(payload.id || ""));',
+            '      if (idx !== -1) compSheet.deleteRow(idx + 2);',
+            '      return jsonOutput_({ ok: true });',
+            '    }',
+            '',
+            '    if (action === "delete_project") {',
+            '      const idx = projIds.indexOf(String(payload.id || ""));',
+            '      if (idx !== -1) projSheet.deleteRow(idx + 2);',
+            '      return jsonOutput_({ ok: true });',
+            '    }',
+            '',
+            '    if (action === "upsert_project" && payload.project) {',
+            '      upsertProjectRow_(projSheet, projIds, payload.project);',
+            '      return jsonOutput_({ ok: true, project: payload.project });',
+            '    }',
+            '',
+            '    if (action === "bulk_upsert") {',
+            '      if (Array.isArray(payload.projects)) {',
+            '        payload.projects.forEach(function(p) { upsertProjectRow_(projSheet, projIds, p); });',
+            '      }',
+            '      const savedList = Array.isArray(payload.components)',
+            '        ? payload.components.map(function(c) { return upsertComponentRow_(compSheet, compIds, c); })',
+            '        : [];',
+            '      return jsonOutput_({ ok: true, components: savedList });',
+            '    }',
+            '',
+            '    if ((action === "upsert" || action === "upsert_component") && payload.component) {',
+            '      const saved = upsertComponentRow_(compSheet, compIds, payload.component);',
+            '      return jsonOutput_({ ok: true, component: saved });',
+            '    }',
+            '',
+            '    return jsonOutput_({ ok: false, error: "Invalid action" });',
+            '  } catch (err) {',
+            '    return jsonOutput_({ ok: false, error: err.message });',
+            '  } finally {',
+            '    lock.releaseLock();',
+            '  }',
+            '}',
+            '',
+            'function upsertProjectRow_(sheet, ids, proj) {',
+            '  const id = String(proj.id || ("proj-" + Date.now()));',
+            '  const row = [',
+            '    id,',
+            '    String(proj.name || "Untitled Project"),',
+            '    String(proj.notes || ""),',
+            '    String(proj.color || "#4f46e5"),',
+            '    Number(proj.createdAt) || Date.now()',
+            '  ];',
+            '  const idx = ids.indexOf(id);',
+            '  if (idx !== -1) {',
+            '    sheet.getRange(idx + 2, 1, 1, PROJ_HEADERS.length).setValues([row]);',
+            '  } else {',
+            '    sheet.appendRow(row);',
+            '    ids.push(id);',
+            '  }',
+            '}',
+            '',
+            'function upsertComponentRow_(sheet, ids, comp) {',
+            '  const id = String(comp.id || ("comp-" + Date.now()));',
+            '  const driveUrls = uploadPhotosToDrive_(comp.photos || [], id);',
+            '  const row = [',
+            '    id,',
+            '    String(comp.name || ""),',
+            '    Math.max(1, Number(comp.qty) || 1),',
+            '    String(comp.projectName || comp.build || "General Build"),',
+            '    String(comp.notes || ""),',
+            '    JSON.stringify(comp.stores || []),',
+            '    JSON.stringify(driveUrls),',
+            '    Number(comp.updatedAt) || Date.now()',
+            '  ];',
+            '  const idx = ids.indexOf(id);',
+            '  if (idx !== -1) {',
+            '    sheet.getRange(idx + 2, 1, 1, COMP_HEADERS.length).setValues([row]);',
+            '  } else {',
+            '    sheet.appendRow(row);',
+            '    ids.push(id);',
+            '  }',
+            '  return Object.assign({}, comp, { id: id, photos: driveUrls });',
+            '}'
+        ].join('\n');
+
+        /* ==========================================================================
+           INDEXEDDB PERSISTENCE LAYER ('RoboBOM_DB' v2 — projects & components)
+           ========================================================================== */
+        function openIndexedDb() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onupgradeneeded = (event) => {
+                    const database = event.target.result;
+                    if (!database.objectStoreNames.contains(STORE_COMPONENTS)) {
+                        database.createObjectStore(STORE_COMPONENTS, { keyPath: 'id' });
+                    }
+                    if (!database.objectStoreNames.contains(STORE_PROJECTS)) {
+                        database.createObjectStore(STORE_PROJECTS, { keyPath: 'id' });
+                    }
+                };
+                request.onsuccess = (event) => {
+                    db = event.target.result;
+                    resolve(db);
+                };
+                request.onerror = (event) => reject(event.target.error);
+            });
+        }
+
+        function idbGetAllFrom(storeName) {
+            return new Promise((resolve, reject) => {
+                if (!db || !db.objectStoreNames.contains(storeName)) return resolve([]);
+                const tx = db.transaction(storeName, 'readonly');
+                const req = tx.objectStore(storeName).getAll();
+                req.onsuccess = () => resolve(req.result || []);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function idbPutIn(storeName, item) {
+            return new Promise((resolve, reject) => {
+                if (!db || !db.objectStoreNames.contains(storeName)) return resolve();
+                const tx = db.transaction(storeName, 'readwrite');
+                tx.objectStore(storeName).put(item);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        function idbDeleteFrom(storeName, id) {
+            return new Promise((resolve, reject) => {
+                if (!db || !db.objectStoreNames.contains(storeName)) return resolve();
+                const tx = db.transaction(storeName, 'readwrite');
+                tx.objectStore(storeName).delete(id);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        function idbReplaceAllIn(storeName, items) {
+            return new Promise((resolve, reject) => {
+                if (!db || !db.objectStoreNames.contains(storeName)) return resolve();
+                const tx = db.transaction(storeName, 'readwrite');
+                const store = tx.objectStore(storeName);
+                store.clear();
+                items.forEach(item => store.put(item));
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        /* ==========================================================================
+           INITIALIZATION & SETTINGS
+           ========================================================================== */
+        async function initApp() {
+            try {
+                const rawPrefs = localStorage.getItem(SETTINGS_STORAGE_KEY);
+                if (rawPrefs) {
+                    const prefs = JSON.parse(rawPrefs);
+                    currentCurrency = prefs.currency || 'INR';
+                    viewMode = prefs.viewMode || 'cards';
+                    gasWebAppUrl = prefs.gasWebAppUrl || '';
+                }
+            } catch (e) {}
+
+            document.getElementById('currencySelect').value = currentCurrency;
+            document.getElementById('appsScriptCodePreview').textContent = APPS_SCRIPT_CODE;
+            setupDropzoneListeners();
+            updateViewButtons();
+
+            try {
+                await openIndexedDb();
+                const storedProjects = await idbGetAllFrom(STORE_PROJECTS);
+                const storedComponents = await idbGetAllFrom(STORE_COMPONENTS);
+                projects = storedProjects.map(normalizeProject).filter(p => !['proj-rover', 'proj-drone'].includes(p.id));
+                components = storedComponents.map(normalizeComponent).filter(c => !['comp-bts7960', 'comp-esp32s3', 'comp-speedybee'].includes(c.id));
+                if (projects.length !== storedProjects.length) await idbReplaceAllIn(STORE_PROJECTS, projects);
+                if (components.length !== storedComponents.length) await idbReplaceAllIn(STORE_COMPONENTS, components);
+                ensureProjectsForExistingComponents();
+            } catch (err) {
+                console.error('IndexedDB error:', err);
+                projects = [];
+                components = [];
+                showToast('Local storage could not be opened. Try a modern browser or HTTPS hosting.', true);
+            }
+
+            renderDashboard();
+
+            if (gasWebAppUrl) {
+                pullFromGoogleSheet(true);
+            } else {
+                updateSyncBadge('offline');
+            }
+        }
+
+        function normalizeProject(raw) {
+            return {
+                id: String(raw.id || ('proj-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6))),
+                name: String(raw.name || 'General Build'),
+                notes: String(raw.notes || ''),
+                color: String(raw.color || '#4f46e5'),
+                createdAt: Number(raw.createdAt) || Date.now()
+            };
+        }
+
+        function normalizeComponent(raw) {
+            const pName = String(raw.projectName || raw.build || 'General Build');
+            let matchedProj = projects.find(p => p.id === raw.projectId || p.name.toLowerCase() === pName.toLowerCase());
+            return {
+                id: String(raw.id || ('comp-' + Date.now())),
+                name: String(raw.name || 'Unnamed Component'),
+                projectId: matchedProj ? matchedProj.id : String(raw.projectId || ''),
+                projectName: matchedProj ? matchedProj.name : pName,
+                qty: Math.max(1, Number(raw.qty) || 1),
+                notes: String(raw.notes || ''),
+                photos: Array.isArray(raw.photos) ? raw.photos : (Array.isArray(raw.images) ? raw.images : []),
+                stores: Array.isArray(raw.stores) ? raw.stores.map(s => ({
+                    id: s.id || ('s-' + Math.random().toString(36).slice(2, 7)),
+                    name: String(s.name || 'Store'),
+                    price: Math.max(0, Number(s.price) || 0),
+                    stock: String(s.stock || 'In Stock'),
+                    url: String(s.url || '')
+                })) : [],
+                updatedAt: Number(raw.updatedAt) || Date.now()
+            };
+        }
+
+        function ensureProjectsForExistingComponents() {
+            const palette = ['#4f46e5', '#059669', '#0284c7', '#d97706', '#e11d48'];
+            components.forEach((comp, idx) => {
+                const name = (comp.projectName || 'General Build').trim();
+                let proj = projects.find(p => p.id === comp.projectId || p.name.toLowerCase() === name.toLowerCase());
+                if (!proj) {
+                    proj = {
+                        id: 'proj-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + idx,
+                        name: name,
+                        notes: '',
+                        color: palette[projects.length % palette.length],
+                        createdAt: Date.now()
+                    };
+                    projects.push(proj);
+                    idbPutIn(STORE_PROJECTS, proj);
+                }
+                comp.projectId = proj.id;
+                comp.projectName = proj.name;
+            });
+        }
+
+        function persistPreferences() {
+            try {
+                localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({
+                    currency: currentCurrency,
+                    viewMode: viewMode,
+                    gasWebAppUrl: gasWebAppUrl
+                }));
+            } catch (e) {}
+        }
+
+        /* ==========================================================================
+           FORMATTING & HELPERS
+           ========================================================================== */
+        function formatMoney(amountInInr) {
+            const cfg = CURRENCY_CONFIG[currentCurrency] || CURRENCY_CONFIG.INR;
+            const converted = (Number(amountInInr) || 0) * cfg.rateFromInr;
+            if (currentCurrency === 'INR') {
+                return cfg.symbol + Math.round(converted).toLocaleString('en-IN');
+            }
+            return cfg.symbol + converted.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text == null ? '' : String(text);
+            return div.innerHTML;
+        }
+
+        function showToast(message, isError) {
+            const banner = document.getElementById('toastBanner');
+            const dot = document.getElementById('toastDot');
+            const msg = document.getElementById('toastMessage');
+            msg.textContent = message;
+            dot.className = isError ? 'w-2 h-2 rounded-full bg-rose-400' : 'w-2 h-2 rounded-full bg-emerald-400';
+            banner.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 3200);
+        }
+
+        function computeProjectOptimalTotal(projectId) {
+            let total = 0;
+            components.forEach(comp => {
+                if (projectId !== 'ALL' && comp.projectId !== projectId) return;
+                const qty = Math.max(1, Number(comp.qty) || 1);
+                if (comp.stores && comp.stores.length > 0) {
+                    const lowest = Math.min.apply(null, comp.stores.map(s => Number(s.price) || 0));
+                    total += lowest * qty;
+                }
+            });
+            return total;
+        }
+
+        function getProjectById(projectId) {
+            return projects.find(p => p.id === projectId) || null;
+        }
+
+        /* ==========================================================================
+           PROJECT MANAGEMENT (MODAL, PILLS, INLINE CREATOR, RENAME & DELETE)
+           ========================================================================== */
+        function openProjectModal(projectId) {
+            const modal = document.getElementById('projectModal');
+            if (projectId) {
+                const proj = getProjectById(projectId);
+                if (!proj) return;
+                document.getElementById('projectModalTitle').textContent = 'Rename / Edit Project';
+                document.getElementById('editProjectId').value = proj.id;
+                document.getElementById('projectNameInput').value = proj.name;
+                document.getElementById('projectNotesInput').value = proj.notes || '';
+                selectProjectColor(proj.color || '#4f46e5');
+            } else {
+                document.getElementById('projectModalTitle').textContent = 'Create New Project';
+                document.getElementById('editProjectId').value = '';
+                document.getElementById('projectForm').reset();
+                selectProjectColor('#4f46e5');
+            }
+            modal.classList.remove('hidden');
+            setTimeout(() => document.getElementById('projectNameInput').focus(), 40);
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.add('hidden');
+        }
+
+        function selectProjectColor(hexColor) {
+            document.getElementById('projectColorInput').value = hexColor;
+            const buttons = document.querySelectorAll('#projectColorPicker .color-swatch');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-color') === hexColor) {
+                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-slate-900');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-offset-2', 'ring-slate-900');
+                }
+            });
+        }
+
+        async function handleProjectSubmit(event) {
+            event.preventDefault();
+            const editId = document.getElementById('editProjectId').value;
+            const name = document.getElementById('projectNameInput').value.trim();
+            const notes = document.getElementById('projectNotesInput').value.trim();
+            const color = document.getElementById('projectColorInput').value || '#4f46e5';
+
+            if (!name) return;
+
+            if (editId) {
+                const proj = getProjectById(editId);
+                if (proj) {
+                    proj.name = name;
+                    proj.notes = notes;
+                    proj.color = color;
+                    await idbPutIn(STORE_PROJECTS, proj);
+
+                    // Update denormalized projectName on components in this project
+                    for (const comp of components) {
+                        if (comp.projectId === proj.id) {
+                            comp.projectName = proj.name;
+                            await idbPutIn(STORE_COMPONENTS, comp);
+                        }
+                    }
+                    pushProjectToGoogleSheet(proj);
+                    showToast('Updated project "' + proj.name + '"');
+                }
+            } else {
+                const duplicate = projects.find(p => p.name.toLowerCase() === name.toLowerCase());
+                if (duplicate) {
+                    selectedProjectId = duplicate.id;
+                    closeProjectModal();
+                    renderDashboard();
+                    showToast('Switched to existing project "' + duplicate.name + '"');
+                    return;
+                }
+                const newProj = {
+                    id: 'proj-' + Date.now(),
+                    name: name,
+                    notes: notes,
+                    color: color,
+                    createdAt: Date.now()
+                };
+                projects.push(newProj);
+                await idbPutIn(STORE_PROJECTS, newProj);
+                selectedProjectId = newProj.id;
+                pushProjectToGoogleSheet(newProj);
+                showToast('Created project "' + newProj.name + '"');
+            }
+
+            closeProjectModal();
+            renderDashboard();
+        }
+
+        function editSelectedProject() {
+            if (selectedProjectId === 'ALL') return;
+            openProjectModal(selectedProjectId);
+        }
+
+        async function deleteSelectedProject() {
+            if (selectedProjectId === 'ALL') return;
+            const proj = getProjectById(selectedProjectId);
+            if (!proj) return;
+
+            const attachedCount = components.filter(c => c.projectId === proj.id).length;
+            if (attachedCount > 0) {
+                showToast('Move or delete the ' + attachedCount + ' component(s) in "' + proj.name + '" first.', true);
+                return;
+            }
+
+            projects = projects.filter(p => p.id !== proj.id);
+            await idbDeleteFrom(STORE_PROJECTS, proj.id);
+            selectedProjectId = 'ALL';
+            renderDashboard();
+            showToast('Deleted project "' + proj.name + '"');
+            deleteProjectFromGoogleSheet(proj.id);
+        }
+
+        function selectProjectFilter(projectId) {
+            selectedProjectId = projectId;
+            renderDashboard();
+        }
+
+        /* ==========================================================================
+           FILTERS, KPI CALCULATIONS & MAIN RENDERING
+           ========================================================================== */
+        function getFilteredComponents() {
+            const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+            return components.filter(comp => {
+                if (selectedProjectId !== 'ALL' && comp.projectId !== selectedProjectId) return false;
+                if (query) {
+                    const haystack = [
+                        comp.name,
+                        comp.projectName,
+                        comp.notes,
+                        comp.stores.map(s => s.name).join(' ')
+                    ].join(' ').toLowerCase();
+                    if (!haystack.includes(query)) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderProjectPills() {
+            const container = document.getElementById('projectPillsContainer');
+            const allActive = selectedProjectId === 'ALL';
+            const allBomTotal = computeProjectOptimalTotal('ALL');
+
+            let html = '<button type="button" onclick="selectProjectFilter(\'ALL\')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer inline-flex items-center gap-1.5 ' +
+                (allActive ? 'bg-slate-900 text-white shadow-2xs' : 'bg-slate-100 hover:bg-slate-200/80 text-slate-700') +
+                '"><span>All Projects</span><span class="opacity-75">(' + components.length + ' · ' + formatMoney(allBomTotal) + ')</span></button>';
+
+            projects.forEach(proj => {
+                const count = components.filter(c => c.projectId === proj.id).length;
+                const projTotal = computeProjectOptimalTotal(proj.id);
+                const active = selectedProjectId === proj.id;
+                html += '<button type="button" onclick="selectProjectFilter(\'' + escapeHtml(proj.id) + '\')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer inline-flex items-center gap-1.5 ' +
+                    (active ? 'bg-slate-900 text-white shadow-2xs' : 'bg-slate-100 hover:bg-slate-200/80 text-slate-700') +
+                    '">' +
+                    '<span class="w-2 h-2 rounded-full shrink-0" style="background-color:' + escapeHtml(proj.color || '#4f46e5') + '"></span>' +
+                    '<span>' + escapeHtml(proj.name) + '</span>' +
+                    '<span class="opacity-75">(' + count + ' · ' + formatMoney(projTotal) + ')</span>' +
+                    '</button>';
+            });
+
+            container.innerHTML = html;
+
+            // Update active project banner
+            const banner = document.getElementById('activeProjectBanner');
+            if (selectedProjectId === 'ALL') {
+                banner.classList.add('hidden');
+            } else {
+                const activeProj = getProjectById(selectedProjectId);
+                if (activeProj) {
+                    banner.classList.remove('hidden');
+                    document.getElementById('activeProjectDot').style.backgroundColor = activeProj.color || '#4f46e5';
+                    document.getElementById('activeProjectName').textContent = activeProj.name;
+                    document.getElementById('activeProjectDesc').textContent = activeProj.notes ? ('— ' + activeProj.notes) : '';
+                } else {
+                    banner.classList.add('hidden');
+                }
+            }
+        }
+
+        function updateBomKpis(filtered) {
+            let totalUnits = 0;
+            let optimalSum = 0;
+            let highestSum = 0;
+
+            filtered.forEach(comp => {
+                const qty = Math.max(1, Number(comp.qty) || 1);
+                totalUnits += qty;
+                if (comp.stores && comp.stores.length > 0) {
+                    const sorted = comp.stores.slice().sort((a, b) => a.price - b.price);
+                    optimalSum += sorted[0].price * qty;
+                    highestSum += sorted[sorted.length - 1].price * qty;
+                }
+            });
+
+            const savings = Math.max(0, highestSum - optimalSum);
+            const savingsPct = highestSum > 0 ? Math.round((savings / highestSum) * 100) : 0;
+
+            const activeProj = selectedProjectId !== 'ALL' ? getProjectById(selectedProjectId) : null;
+            document.getElementById('kpiScopeTitle').textContent = activeProj ? (activeProj.name + ' Parts') : 'All Projects Hardware';
+            document.getElementById('kpiPartsCount').textContent = filtered.length;
+            document.getElementById('kpiUnitsCount').textContent = totalUnits + (totalUnits === 1 ? ' total unit' : ' total units');
+            document.getElementById('kpiOptimalTotal').textContent = formatMoney(optimalSum);
+            document.getElementById('kpiHighestTotal').textContent = formatMoney(highestSum);
+            document.getElementById('kpiSavingsAmount').textContent = formatMoney(savings);
+            document.getElementById('kpiSavingsPercent').textContent = savingsPct + '% saved';
+        }
+
+        function renderDashboard() {
+            renderProjectPills();
+            const filtered = getFilteredComponents();
+            updateBomKpis(filtered);
+
+            const emptyEl = document.getElementById('emptyState');
+            const cardsEl = document.getElementById('cardsContainer');
+            const tableEl = document.getElementById('tableContainer');
+
+            if (filtered.length === 0) {
+                emptyEl.classList.remove('hidden');
+                cardsEl.classList.add('hidden');
+                tableEl.classList.add('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            if (viewMode === 'cards') {
+                cardsEl.classList.remove('hidden');
+                tableEl.classList.add('hidden');
+                renderCardsGrid(filtered);
+            } else {
+                cardsEl.classList.add('hidden');
+                tableEl.classList.remove('hidden');
+                renderBomTable(filtered);
+            }
+        }
+
+        function renderCardsGrid(filtered) {
+            const container = document.getElementById('cardsContainer');
+            let html = '';
+
+            filtered.forEach(comp => {
+                const proj = getProjectById(comp.projectId);
+                const projColor = proj ? proj.color : '#4f46e5';
+                const projLabel = proj ? proj.name : (comp.projectName || 'General Build');
+
+                const photos = comp.photos && comp.photos.length > 0
+                    ? comp.photos
+                    : [createHardwareDiagramDataUri(comp.name.slice(0, 18), projLabel.toUpperCase(), '#64748b', 'NO PHOTO UPLOADED', 'CLICK EDIT TO ADD')];
+                const activeIdx = Math.min(cardSlideIndex[comp.id] || 0, photos.length - 1);
+                const activePhoto = photos[activeIdx];
+
+                const sortedStores = (comp.stores || []).slice().sort((a, b) => a.price - b.price);
+                const lowestPrice = sortedStores.length > 0 ? sortedStores[0].price : 0;
+                const highestPrice = sortedStores.length > 0 ? sortedStores[sortedStores.length - 1].price : 0;
+                const unitSavings = Math.max(0, highestPrice - lowestPrice);
+
+                // Thumbnail switcher strip
+                let thumbsHtml = '';
+                if (photos.length > 1) {
+                    thumbsHtml = '<div class="flex items-center gap-1.5 px-3 py-2 bg-slate-50/90 border-b border-slate-200/70 overflow-x-auto no-scrollbar">';
+                    photos.forEach((src, idx) => {
+                        const ringClass = idx === activeIdx ? 'ring-2 ring-slate-900 opacity-100' : 'opacity-65 hover:opacity-100';
+                        thumbsHtml += '<button type="button" onclick="switchCardPhoto(\'' + comp.id + '\', ' + idx + ')" class="w-10 h-7 rounded-lg overflow-hidden border border-slate-200 bg-white shrink-0 transition cursor-pointer ' + ringClass + '">' +
+                            '<img src="' + escapeHtml(src) + '" alt="Thumb" class="w-full h-full object-cover">' +
+                            '</button>';
+                    });
+                    thumbsHtml += '</div>';
+                }
+
+                // Store rows HTML
+                let storesHtml = '';
+                sortedStores.forEach((store, idx) => {
+                    const isBest = idx === 0 && sortedStores.length > 1;
+                    const lineTotal = store.price * comp.qty;
+                    const stockBadgeColor = store.stock === 'Out of Stock'
+                        ? 'text-rose-600 bg-rose-50 border-rose-200/80'
+                        : (store.stock === 'Low Stock' ? 'text-amber-700 bg-amber-50 border-amber-200/80' : 'text-slate-600 bg-slate-100 border-slate-200/80');
+
+                    storesHtml += '<div class="p-2.5 rounded-xl border transition ' +
+                        (isBest ? 'bg-emerald-50/60 border-emerald-200/90' : 'bg-white/80 border-slate-200/80') + '">' +
+                        '<div class="flex items-center justify-between gap-2">' +
+                        '<div class="min-w-0">' +
+                        '<div class="flex items-center gap-1.5 flex-wrap">' +
+                        '<span class="text-xs font-bold text-slate-900 truncate">' + escapeHtml(store.name) + '</span>' +
+                        (isBest ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">Best Deal</span>' : '') +
+                        '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-medium border ' + stockBadgeColor + '">' + escapeHtml(store.stock || 'In Stock') + '</span>' +
+                        '</div>' +
+                        '<p class="text-[11px] text-slate-500 mt-0.5">Line total (×' + comp.qty + '): <strong class="text-slate-700">' + formatMoney(lineTotal) + '</strong></p>' +
+                        '</div>' +
+                        '<div class="flex items-center gap-2 shrink-0">' +
+                        '<span class="text-sm font-bold text-slate-900">' + formatMoney(store.price) + '</span>' +
+                        (store.url ? '<a href="' + escapeHtml(store.url) + '" target="_blank" rel="noopener noreferrer" title="Open Store Page" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">' +
+                            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>' +
+                            '</a>' : '') +
+                        '</div>' +
+                        '</div>' +
+                        '</div>';
+                });
+
+                html += '<article class="frosted-panel rounded-3xl overflow-hidden flex flex-col justify-between">' +
+                    '<div>' +
+                    // Image Stage
+                    '<div class="relative h-48 bg-slate-100 border-b border-slate-200/80 overflow-hidden group cursor-pointer" onclick="openLightbox(\'' + comp.id + '\', ' + activeIdx + ')">' +
+                    '<img src="' + escapeHtml(activePhoto) + '" alt="' + escapeHtml(comp.name) + '" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300">' +
+                    '<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 backdrop-blur-md text-slate-800 border border-slate-200/80 shadow-2xs inline-flex items-center gap-1.5">' +
+                    '<span class="w-2 h-2 rounded-full" style="background-color:' + escapeHtml(projColor) + '"></span>' +
+                    '<span>' + escapeHtml(projLabel) + '</span>' +
+                    '</span>' +
+                    '<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-900/80 text-white backdrop-blur-md">' + photos.length + (photos.length === 1 ? ' photo' : ' photos') + '</span>' +
+                    '</div>' +
+                    thumbsHtml +
+                    // Body
+                    '<div class="p-4 space-y-3">' +
+                    '<div class="flex items-start justify-between gap-2">' +
+                    '<h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">' + escapeHtml(comp.name) + '</h3>' +
+                    // Qty Stepper
+                    '<div class="inline-flex items-center bg-slate-100 border border-slate-200/90 rounded-xl p-0.5 shrink-0">' +
+                    '<button type="button" onclick="adjustComponentQty(\'' + comp.id + '\', -1)" class="w-6 h-6 rounded-lg hover:bg-white text-slate-700 font-bold text-xs flex items-center justify-center transition cursor-pointer">-</button>' +
+                    '<span class="px-2 text-xs font-bold text-slate-900">×' + comp.qty + '</span>' +
+                    '<button type="button" onclick="adjustComponentQty(\'' + comp.id + '\', 1)" class="w-6 h-6 rounded-lg hover:bg-white text-slate-700 font-bold text-xs flex items-center justify-center transition cursor-pointer">+</button>' +
+                    '</div>' +
+                    '</div>' +
+                    (comp.notes ? '<p class="text-[11px] text-slate-600 bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2 leading-relaxed">' + escapeHtml(comp.notes) + '</p>' : '') +
+                    // Ranked Store Quotes
+                    '<div class="space-y-2">' + storesHtml + '</div>' +
+                    '</div>' +
+                    '</div>' +
+                    // Footer
+                    '<div class="px-4 py-3 bg-slate-50/70 border-t border-slate-200/80 flex items-center justify-between gap-2">' +
+                    '<div class="text-[11px] font-medium text-slate-500">' +
+                    (unitSavings > 0 ? 'Save <strong class="text-emerald-700">' + formatMoney(unitSavings * comp.qty) + '</strong> vs highest' : 'Single store quote') +
+                    '</div>' +
+                    '<div class="flex items-center gap-1.5">' +
+                    '<button type="button" onclick="openComponentModal(\'' + comp.id + '\')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">Edit</button>' +
+                    '<button type="button" onclick="deleteComponent(\'' + comp.id + '\')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 text-xs font-semibold text-rose-600 transition cursor-pointer">Delete</button>' +
+                    '</div>' +
+                    '</div>' +
+                    '</article>';
+            });
+
+            container.innerHTML = html;
+        }
+
+        function renderBomTable(filtered) {
+            const tbody = document.getElementById('tableBody');
+            let html = '';
+
+            filtered.forEach(comp => {
+                const proj = getProjectById(comp.projectId);
+                const projColor = proj ? proj.color : '#4f46e5';
+                const projLabel = proj ? proj.name : (comp.projectName || 'General Build');
+
+                const sorted = (comp.stores || []).slice().sort((a, b) => a.price - b.price);
+                const best = sorted[0] || { name: '—', price: 0, url: '' };
+                const worst = sorted[sorted.length - 1] || best;
+                const lineTotal = best.price * comp.qty;
+                const savingsTotal = Math.max(0, (worst.price - best.price) * comp.qty);
+                const thumb = (comp.photos && comp.photos[0]) || createHardwareDiagramDataUri(comp.name.slice(0, 14), '', '#64748b', '', '');
+
+                html += '<tr class="hover:bg-slate-50/80 transition">' +
+                    '<td class="py-3.5 px-4">' +
+                    '<div class="flex items-center gap-3">' +
+                    '<img src="' + escapeHtml(thumb) + '" alt="" onclick="openLightbox(\'' + comp.id + '\', 0)" class="w-11 h-11 rounded-xl object-cover border border-slate-200 cursor-pointer shrink-0">' +
+                    '<div>' +
+                    '<p class="font-bold text-slate-900">' + escapeHtml(comp.name) + '</p>' +
+                    (comp.notes ? '<p class="text-[11px] text-slate-500 line-clamp-1">' + escapeHtml(comp.notes) + '</p>' : '') +
+                    '</div>' +
+                    '</div>' +
+                    '</td>' +
+                    '<td class="py-3.5 px-4">' +
+                    '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-800">' +
+                    '<span class="w-2 h-2 rounded-full" style="background-color:' + escapeHtml(projColor) + '"></span>' +
+                    '<span>' + escapeHtml(projLabel) + '</span>' +
+                    '</span>' +
+                    '</td>' +
+                    '<td class="py-3.5 px-4 text-center font-bold text-slate-900">×' + comp.qty + '</td>' +
+                    '<td class="py-3.5 px-4">' +
+                    '<span class="font-semibold text-emerald-700">' + escapeHtml(best.name) + '</span>' +
+                    '<p class="text-[11px] text-slate-400">' + sorted.length + ' store' + (sorted.length === 1 ? '' : 's') + '</p>' +
+                    '</td>' +
+                    '<td class="py-3.5 px-4 text-right font-semibold text-slate-800">' + formatMoney(best.price) + '</td>' +
+                    '<td class="py-3.5 px-4 text-right font-bold text-slate-900">' + formatMoney(lineTotal) + '</td>' +
+                    '<td class="py-3.5 px-4 text-right font-semibold text-emerald-600">' + (savingsTotal > 0 ? formatMoney(savingsTotal) : '—') + '</td>' +
+                    '<td class="py-3.5 px-4 text-right whitespace-nowrap">' +
+                    '<button type="button" onclick="openComponentModal(\'' + comp.id + '\')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 mr-1 cursor-pointer">Edit</button>' +
+                    '<button type="button" onclick="deleteComponent(\'' + comp.id + '\')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-600 cursor-pointer">Delete</button>' +
+                    '</td>' +
+                    '</tr>';
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        /* ==========================================================================
+           UI INTERACTIONS (CURRENCY, VIEW MODE, QTY, CARD CAROUSEL)
+           ========================================================================== */
+        function handleCurrencyChange(curr) {
+            currentCurrency = curr;
+            persistPreferences();
+            renderDashboard();
+        }
+
+        function setViewMode(mode) {
+            viewMode = mode;
+            persistPreferences();
+            updateViewButtons();
+            renderDashboard();
+        }
+
+        function updateViewButtons() {
+            const cardsBtn = document.getElementById('viewCardsBtn');
+            const tableBtn = document.getElementById('viewTableBtn');
+            if (viewMode === 'cards') {
+                cardsBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer bg-white text-slate-900 shadow-2xs';
+                tableBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer text-slate-600 hover:text-slate-900';
+            } else {
+                tableBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer bg-white text-slate-900 shadow-2xs';
+                cardsBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer text-slate-600 hover:text-slate-900';
+            }
+        }
+
+        function switchCardPhoto(compId, idx) {
+            cardSlideIndex[compId] = idx;
+            renderDashboard();
+        }
+
+        async function adjustComponentQty(compId, delta) {
+            const comp = components.find(c => c.id === compId);
+            if (!comp) return;
+            comp.qty = Math.max(1, (Number(comp.qty) || 1) + delta);
+            comp.updatedAt = Date.now();
+            await idbPutIn(STORE_COMPONENTS, comp);
+            renderDashboard();
+            pushSingleToGoogleSheet(comp);
+        }
+
+        function toggleBackupMenu() {
+            document.getElementById('backupMenu').classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('backupMenu');
+            if (menu && !menu.classList.contains('hidden') && !e.target.closest('.relative')) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        /* ==========================================================================
+           ADD / EDIT COMPONENT MODAL (EXACT 6 SECTIONS) & MULTI-PHOTO COMPRESSION
+           ========================================================================== */
+        function populateModalProjectDropdown(targetProjectId) {
+            const select = document.getElementById('compProjectSelect');
+            let html = '';
+            projects.forEach(proj => {
+                html += '<option value="' + escapeHtml(proj.id) + '">' + escapeHtml(proj.name) + '</option>';
+            });
+            select.innerHTML = html;
+            if (targetProjectId && projects.some(p => p.id === targetProjectId)) {
+                select.value = targetProjectId;
+            } else if (selectedProjectId !== 'ALL' && projects.some(p => p.id === selectedProjectId)) {
+                select.value = selectedProjectId;
+            } else if (projects.length > 0) {
+                select.value = projects[0].id;
+            }
+        }
+
+        function toggleInlineNewProject() {
+            const box = document.getElementById('inlineNewProjectBox');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById('inlineNewProjectInput').focus();
+            }
+        }
+
+        async function createInlineProjectAndSelect() {
+            const input = document.getElementById('inlineNewProjectInput');
+            const name = input.value.trim();
+            if (!name) {
+                showToast('Enter a project name first.', true);
+                return;
+            }
+            let existing = projects.find(p => p.name.toLowerCase() === name.toLowerCase());
+            if (!existing) {
+                const palette = ['#4f46e5', '#059669', '#0284c7', '#d97706', '#e11d48'];
+                existing = {
+                    id: 'proj-' + Date.now(),
+                    name: name,
+                    notes: '',
+                    color: palette[projects.length % palette.length],
+                    createdAt: Date.now()
+                };
+                projects.push(existing);
+                await idbPutIn(STORE_PROJECTS, existing);
+                pushProjectToGoogleSheet(existing);
+                renderProjectPills();
+            }
+            populateModalProjectDropdown(existing.id);
+            input.value = '';
+            document.getElementById('inlineNewProjectBox').classList.add('hidden');
+            showToast('Selected project "' + existing.name + '"');
+        }
+
+        function stepModalQty(delta) {
+            const input = document.getElementById('compQtyInput');
+            const next = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
+            input.value = next;
+        }
+
+        function openComponentModal(compId) {
+            if (projects.length === 0) {
+                const fallbackProj = { id: 'proj-general', name: 'My First Project', notes: '', color: '#4f46e5', createdAt: Date.now() };
+                projects.push(fallbackProj);
+                idbPutIn(STORE_PROJECTS, fallbackProj);
+            }
+
+            const modal = document.getElementById('componentModal');
+            const storeRowsContainer = document.getElementById('storeRowsContainer');
+            storeRowsContainer.innerHTML = '';
+            document.getElementById('photoUrlInput').value = '';
+            document.getElementById('inlineNewProjectBox').classList.add('hidden');
+            document.getElementById('inlineNewProjectInput').value = '';
+
+            if (compId) {
+                const comp = components.find(c => c.id === compId);
+                if (!comp) return;
+                document.getElementById('componentModalTitle').textContent = 'Edit Component';
+                document.getElementById('editComponentId').value = comp.id;
+                document.getElementById('compNameInput').value = comp.name;
+                document.getElementById('compQtyInput').value = comp.qty;
+                populateModalProjectDropdown(comp.projectId);
+                document.getElementById('compNotesInput').value = comp.notes || '';
+                modalDraftPhotos = comp.photos ? comp.photos.slice() : [];
+                (comp.stores || []).forEach(s => addStoreQuoteRow(s));
+            } else {
+                document.getElementById('componentModalTitle').textContent = 'Add Component';
+                document.getElementById('editComponentId').value = '';
+                document.getElementById('componentForm').reset();
+                document.getElementById('compQtyInput').value = 1;
+                populateModalProjectDropdown(selectedProjectId !== 'ALL' ? selectedProjectId : null);
+                modalDraftPhotos = [];
+                // Vendor quotes are optional. Start with no blank quote rows.
+            }
+
+            renderModalDraftPhotos();
+            modal.classList.remove('hidden');
+        }
+
+        function closeComponentModal() {
+            document.getElementById('componentModal').classList.add('hidden');
+        }
+
+        function addStoreQuoteRow(data) {
+            const d = data || { name: '', price: '', stock: 'In Stock', url: '' };
+            const container = document.getElementById('storeRowsContainer');
+            const row = document.createElement('div');
+            row.className = 'store-quote-row grid grid-cols-1 sm:grid-cols-12 gap-2 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 items-center';
+            row.innerHTML =
+                '<div class="sm:col-span-3">' +
+                '<input type="text" list="storeNameSuggestions" placeholder="Type any shop name or choose a suggestion" value="' + escapeHtml(d.name) + '" class="store-name w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 outline-none focus:border-slate-500">' +
+                '</div>' +
+                '<div class="sm:col-span-3">' +
+                '<input type="number" step="0.01" min="0" placeholder="Unit Price (₹)" value="' + (d.price !== '' && d.price != null ? escapeHtml(d.price) : '') + '" class="store-price w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 outline-none focus:border-slate-500">' +
+                '</div>' +
+                '<div class="sm:col-span-3">' +
+                '<select class="store-stock w-full px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 outline-none focus:border-slate-500">' +
+                '<option value="In Stock"' + (d.stock === 'In Stock' ? ' selected' : '') + '>In Stock</option>' +
+                '<option value="Low Stock"' + (d.stock === 'Low Stock' ? ' selected' : '') + '>Low Stock</option>' +
+                '<option value="Out of Stock"' + (d.stock === 'Out of Stock' ? ' selected' : '') + '>Out of Stock</option>' +
+                '</select>' +
+                '</div>' +
+                '<div class="sm:col-span-3 flex items-center gap-1.5">' +
+                '<input type="url" placeholder="Product URL" value="' + escapeHtml(d.url || '') + '" class="store-url flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 outline-none focus:border-slate-500">' +
+                '<button type="button" onclick="removeStoreQuoteRow(this)" title="Remove Store" class="w-8 h-8 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 text-slate-500 hover:text-rose-600 flex items-center justify-center shrink-0 transition cursor-pointer">×</button>' +
+                '</div>';
+            container.appendChild(row);
+        }
+
+        function removeStoreQuoteRow(btn) {
+            const container = document.getElementById('storeRowsContainer');
+            btn.closest('.store-quote-row').remove();
+        }
+
+        function compressImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const maxWidth = 900;
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', 0.78));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function processFilesList(fileList) {
+            const files = Array.from(fileList || []).filter(f => f.type && f.type.startsWith('image/'));
+            if (files.length === 0) return;
+            document.getElementById('photoDropText').textContent = 'Compressing ' + files.length + ' image(s)...';
+            for (const file of files) {
+                try {
+                    const compressedDataUrl = await compressImageFile(file);
+                    modalDraftPhotos.push(compressedDataUrl);
+                } catch (err) {
+                    console.error('Image compression failed:', err);
+                }
+            }
+            document.getElementById('photoDropText').textContent = 'Drag & drop multiple component photos here, or click to browse';
+            renderModalDraftPhotos();
+        }
+
+        async function handleModalPhotoFiles(event) {
+            await processFilesList(event.target.files);
+            event.target.value = '';
+        }
+
+        function addPhotoFromUrl() {
+            const input = document.getElementById('photoUrlInput');
+            const url = input.value.trim();
+            if (!url) return;
+            modalDraftPhotos.push(url);
+            input.value = '';
+            renderModalDraftPhotos();
+        }
+
+        function removeModalDraftPhoto(idx) {
+            modalDraftPhotos.splice(idx, 1);
+            renderModalDraftPhotos();
+        }
+
+        function renderModalDraftPhotos() {
+            const container = document.getElementById('modalPhotoPreviewList');
+            if (modalDraftPhotos.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+            let html = '';
+            modalDraftPhotos.forEach((src, idx) => {
+                html += '<div class="relative group h-20 rounded-xl overflow-hidden border border-slate-200 bg-white">' +
+                    '<img src="' + escapeHtml(src) + '" alt="Preview" class="w-full h-full object-cover">' +
+                    '<button type="button" onclick="removeModalDraftPhoto(' + idx + ')" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-slate-900/80 text-white text-xs font-bold flex items-center justify-center opacity-90 hover:bg-rose-600 transition cursor-pointer">×</button>' +
+                    '</div>';
+            });
+            container.innerHTML = html;
+        }
+
+        function setupDropzoneListeners() {
+            const dz = document.getElementById('photoDropzone');
+            if (!dz) return;
+            dz.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dz.classList.add('border-slate-900', 'bg-slate-100');
+            });
+            dz.addEventListener('dragleave', () => {
+                dz.classList.remove('border-slate-900', 'bg-slate-100');
+            });
+            dz.addEventListener('drop', async (e) => {
+                e.preventDefault();
+                dz.classList.remove('border-slate-900', 'bg-slate-100');
+                if (e.dataTransfer && e.dataTransfer.files) {
+                    await processFilesList(e.dataTransfer.files);
+                }
+            });
+        }
+
+        async function handleComponentSubmit(event) {
+            event.preventDefault();
+            const editId = document.getElementById('editComponentId').value;
+            const name = document.getElementById('compNameInput').value.trim();
+            const qty = Math.max(1, parseInt(document.getElementById('compQtyInput').value, 10) || 1);
+            const selectedProjId = document.getElementById('compProjectSelect').value;
+            const proj = getProjectById(selectedProjId) || projects[0];
+            const notes = document.getElementById('compNotesInput').value.trim();
+
+            const rowEls = Array.from(document.querySelectorAll('#storeRowsContainer .store-quote-row'));
+            const stores = [];
+            rowEls.forEach((row, idx) => {
+                const sName = row.querySelector('.store-name').value.trim();
+                const sPrice = parseFloat(row.querySelector('.store-price').value);
+                const sStock = row.querySelector('.store-stock').value;
+                const sUrl = row.querySelector('.store-url').value.trim();
+                // An entirely blank quote row is ignored. If the user starts
+                // filling a quote, require both a shop name and a valid price.
+                const priceEntered = row.querySelector('.store-price').value.trim() !== '';
+                if (!sName && !priceEntered && !sUrl) return;
+                if (!sName || !priceEntered || isNaN(sPrice)) {
+                    showToast('Complete both the shop name and unit price, or remove the empty quote row.', true);
+                    row.querySelector(!sName ? '.store-name' : '.store-price').focus();
+                    return;
+                }
+                stores.push({
+                    id: 's-' + Date.now() + '-' + idx,
+                    name: sName,
+                    price: Math.max(0, sPrice),
+                    stock: sStock,
+                    url: sUrl
+                });
+            });
+
+            // Components can be saved without vendor quotes or photos.
+
+            const record = {
+                id: editId || ('comp-' + Date.now()),
+                name: name,
+                projectId: proj ? proj.id : 'proj-general',
+                projectName: proj ? proj.name : 'General Build',
+                qty: qty,
+                notes: notes,
+                photos: modalDraftPhotos.slice(),
+                stores: stores,
+                updatedAt: Date.now()
+            };
+
+            if (editId) {
+                const index = components.findIndex(c => c.id === editId);
+                if (index !== -1) components[index] = record;
+            } else {
+                components.unshift(record);
+            }
+
+            await idbPutIn(STORE_COMPONENTS, record);
+            closeComponentModal();
+            renderDashboard();
+            showToast(editId ? 'Component updated' : 'Component added to ' + record.projectName);
+            pushSingleToGoogleSheet(record);
+        }
+
+        async function deleteComponent(compId) {
+            components = components.filter(c => c.id !== compId);
+            await idbDeleteFrom(STORE_COMPONENTS, compId);
+            renderDashboard();
+            showToast('Component deleted');
+            deleteFromGoogleSheet(compId);
+        }
+
+        /* ==========================================================================
+           LIGHTBOX VIEWER
+           ========================================================================== */
+        function openLightbox(compId, startIndex) {
+            const comp = components.find(c => c.id === compId);
+            if (!comp || !comp.photos || comp.photos.length === 0) return;
+            lightboxState = { componentId: compId, photoIndex: startIndex || 0 };
+            renderLightbox();
+            document.getElementById('lightboxModal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+        }
+
+        function stepLightbox(delta) {
+            const comp = components.find(c => c.id === lightboxState.componentId);
+            if (!comp || !comp.photos || comp.photos.length === 0) return;
+            const total = comp.photos.length;
+            lightboxState.photoIndex = (lightboxState.photoIndex + delta + total) % total;
+            renderLightbox();
+        }
+
+        function renderLightbox() {
+            const comp = components.find(c => c.id === lightboxState.componentId);
+            if (!comp) return;
+            const photos = comp.photos || [];
+            const idx = lightboxState.photoIndex;
+
+            document.getElementById('lightboxTitle').textContent = comp.name;
+            document.getElementById('lightboxCounter').textContent = 'Photo ' + (idx + 1) + ' of ' + photos.length;
+            document.getElementById('lightboxImg').src = photos[idx] || '';
+
+            const thumbsEl = document.getElementById('lightboxThumbs');
+            let html = '';
+            photos.forEach((src, i) => {
+                const activeClass = i === idx ? 'ring-2 ring-white opacity-100' : 'opacity-50 hover:opacity-90';
+                html += '<button type="button" onclick="lightboxState.photoIndex=' + i + ';renderLightbox()" class="w-14 h-10 rounded-lg overflow-hidden border border-white/20 shrink-0 transition cursor-pointer ' + activeClass + '">' +
+                    '<img src="' + escapeHtml(src) + '" alt="" class="w-full h-full object-cover">' +
+                    '</button>';
+            });
+            thumbsEl.innerHTML = html;
+        }
+
+        /* ==========================================================================
+           JSON BACKUP EXPORT / IMPORT (PROJECTS + COMPONENTS)
+           ========================================================================== */
+        function exportBackupJson() {
+            document.getElementById('backupMenu').classList.add('hidden');
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                projects: projects,
+                components: components
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'robobom-projects-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Exported RoboBOM Projects & BOM JSON');
+        }
+
+        function importBackupJson(event) {
+            document.getElementById('backupMenu').classList.add('hidden');
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (Array.isArray(parsed)) {
+                        components = parsed.map(normalizeComponent);
+                        ensureProjectsForExistingComponents();
+                    } else if (parsed && Array.isArray(parsed.components)) {
+                        projects = Array.isArray(parsed.projects) ? parsed.projects.map(normalizeProject) : [];
+                        components = parsed.components.map(normalizeComponent);
+                        ensureProjectsForExistingComponents();
+                    } else {
+                        throw new Error('Invalid JSON format');
+                    }
+                    await idbReplaceAllIn(STORE_PROJECTS, projects);
+                    await idbReplaceAllIn(STORE_COMPONENTS, components);
+                    selectedProjectId = 'ALL';
+                    renderDashboard();
+                    showToast('Imported ' + projects.length + ' projects & ' + components.length + ' components');
+                } catch (err) {
+                    showToast('Invalid RoboBOM JSON file', true);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        async function clearLocalData() {
+            document.getElementById('backupMenu').classList.add('hidden');
+            if (!confirm('Delete all projects and components stored in this browser? This does not delete Google Sheets data. Export a backup first if needed.')) return;
+            projects = [];
+            components = [];
+            selectedProjectId = 'ALL';
+            await idbReplaceAllIn(STORE_PROJECTS, projects);
+            await idbReplaceAllIn(STORE_COMPONENTS, components);
+            renderDashboard();
+            showToast('Local workspace cleared');
+        }
+
+        /* ==========================================================================
+           GOOGLE SHEETS & GOOGLE DRIVE SYNC ENGINE (PROJECTS + COMPONENTS)
+           ========================================================================== */
+        function updateSyncBadge(status, labelOverride) {
+            const dot = document.getElementById('syncDot');
+            const label = document.getElementById('syncLabel');
+            const btn = document.getElementById('syncStatusBtn');
+            const modalText = document.getElementById('modalSyncStatusText');
+
+            if (status === 'connected') {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+                label.textContent = labelOverride || 'Google Sheets Synced';
+                btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition cursor-pointer';
+                if (modalText) modalText.textContent = 'Connected to Google Sheets';
+            } else if (status === 'syncing') {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse';
+                label.textContent = labelOverride || 'Syncing...';
+                btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 transition cursor-pointer';
+                if (modalText) modalText.textContent = 'Syncing with Google Sheets...';
+            } else if (status === 'error') {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+                label.textContent = labelOverride || 'Sync Error';
+                btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 transition cursor-pointer';
+                if (modalText) modalText.textContent = 'Sync failed — verify Web App URL';
+            } else {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
+                label.textContent = labelOverride || 'Offline Cache';
+                btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-600 border border-slate-200/90 transition cursor-pointer';
+                if (modalText) modalText.textContent = 'Offline Cache (IndexedDB)';
+            }
+        }
+
+        function openSyncModal() {
+            document.getElementById('gasUrlInput').value = gasWebAppUrl || '';
+            if (lastSyncTimestamp) {
+                document.getElementById('syncTimestampText').textContent = 'Last synced at ' + new Date(lastSyncTimestamp).toLocaleTimeString();
+            }
+            document.getElementById('syncModal').classList.remove('hidden');
+        }
+
+        function closeSyncModal() {
+            document.getElementById('syncModal').classList.add('hidden');
+        }
+
+        function copyAppsScriptBackend() {
+            const ta = document.createElement('textarea');
+            ta.value = APPS_SCRIPT_CODE;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copied Google Apps Script (Code.gs) to clipboard!');
+            } catch (err) {
+                showToast('Select and copy the script preview below.', true);
+            }
+            document.body.removeChild(ta);
+        }
+
+        async function saveAndPullFromSheet() {
+            const url = document.getElementById('gasUrlInput').value.trim();
+            if (!url) {
+                showToast('Paste your Google Apps Script Web App URL first.', true);
+                return;
+            }
+            if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(url)) {
+                showToast('Enter a valid Google Apps Script Web App URL ending in /exec.', true);
+                return;
+            }
+            gasWebAppUrl = url;
+            persistPreferences();
+            await pullFromGoogleSheet(false);
+        }
+
+        function disconnectGoogleSheet() {
+            gasWebAppUrl = '';
+            lastSyncTimestamp = null;
+            persistPreferences();
+            document.getElementById('gasUrlInput').value = '';
+            updateSyncBadge('offline');
+            showToast('Disconnected Google Sheets (local IndexedDB kept)');
+        }
+
+        async function pullFromGoogleSheet(silent) {
+            if (!gasWebAppUrl) {
+                if (!silent) showToast('Configure a Google Apps Script Web App URL first.', true);
+                return;
+            }
+            updateSyncBadge('syncing');
+            try {
+                const res = await fetch(gasWebAppUrl, { method: 'GET', redirect: 'follow' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (!data || !data.ok) throw new Error((data && data.error) || 'Invalid response');
+
+                const remoteProjects = Array.isArray(data.projects) ? data.projects.map(normalizeProject).filter(p => !['proj-rover', 'proj-drone'].includes(p.id)) : [];
+                const remoteComponents = Array.isArray(data.components) ? data.components.map(normalizeComponent).filter(c => !['comp-bts7960', 'comp-esp32s3', 'comp-speedybee'].includes(c.id)) : [];
+
+                if (remoteProjects.length === 0 && remoteComponents.length === 0 && (projects.length > 0 || components.length > 0)) {
+                    await pushAllToGoogleSheet(silent);
+                    return;
+                }
+
+                projects = remoteProjects;
+                components = remoteComponents.map(normalizeComponent);
+                ensureProjectsForExistingComponents();
+
+                await idbReplaceAllIn(STORE_PROJECTS, projects);
+                await idbReplaceAllIn(STORE_COMPONENTS, components);
+                localStorage.setItem('robobom_seeded_v3', 'true');
+                lastSyncTimestamp = Date.now();
+                document.getElementById('syncTimestampText').textContent = 'Last synced at ' + new Date(lastSyncTimestamp).toLocaleTimeString();
+                updateSyncBadge('connected');
+                renderDashboard();
+                if (!silent) showToast('Synced ' + projects.length + ' projects & ' + components.length + ' components');
+            } catch (err) {
+                console.error('Pull failed:', err);
+                updateSyncBadge('error');
+                if (!silent) showToast('Google Sheets pull failed. Check the Web App URL, deployment access, and Apps Script permissions.', true);
+            }
+        }
+
+        async function pushAllToGoogleSheet(silent) {
+            if (!gasWebAppUrl) {
+                if (!silent) showToast('Paste your Google Apps Script Web App URL first.', true);
+                return;
+            }
+            updateSyncBadge('syncing', 'Pushing...');
+            try {
+                const res = await fetch(gasWebAppUrl, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'bulk_upsert', projects: projects, components: components })
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (!data || !data.ok) throw new Error((data && data.error) || 'Bulk upsert failed');
+                if (Array.isArray(data.components)) {
+                    components = data.components.map(normalizeComponent);
+                    await idbReplaceAllIn(STORE_COMPONENTS, components);
+                    renderDashboard();
+                }
+                lastSyncTimestamp = Date.now();
+                document.getElementById('syncTimestampText').textContent = 'Last synced at ' + new Date(lastSyncTimestamp).toLocaleTimeString();
+                updateSyncBadge('connected');
+                if (!silent) showToast('Pushed ' + projects.length + ' projects & ' + components.length + ' components');
+            } catch (err) {
+                console.error('Push all failed:', err);
+                updateSyncBadge('error');
+                if (!silent) showToast('Failed to push data to Google Sheets.', true);
+            }
+        }
+
+        async function pushProjectToGoogleSheet(proj) {
+            if (!gasWebAppUrl) return;
+            updateSyncBadge('syncing', 'Syncing...');
+            try {
+                const res = await fetch(gasWebAppUrl, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'upsert_project', project: proj })
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (!data || !data.ok) throw new Error('Project upsert failed');
+                lastSyncTimestamp = Date.now();
+                updateSyncBadge('connected');
+            } catch (err) {
+                updateSyncBadge('error');
+            }
+        }
+
+        async function deleteProjectFromGoogleSheet(projectId) {
+            if (!gasWebAppUrl) return;
+            updateSyncBadge('syncing');
+            try {
+                const res = await fetch(gasWebAppUrl, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'delete_project', id: projectId })
+                });
+                const data = await res.json();
+                if (!data || !data.ok) throw new Error('Project delete failed');
+                lastSyncTimestamp = Date.now();
+                updateSyncBadge('connected');
+            } catch (err) {
+                updateSyncBadge('error');
+            }
+        }
+
+        async function pushSingleToGoogleSheet(comp) {
+            if (!gasWebAppUrl) return;
+            updateSyncBadge('syncing', 'Syncing...');
+            try {
+                const res = await fetch(gasWebAppUrl, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'upsert_component', component: comp })
+                });
+                const data = await res.json();
+                if (!data || !data.ok) throw new Error('Upsert failed');
+                if (data.component && Array.isArray(data.component.photos)) {
+                    const idx = components.findIndex(c => c.id === comp.id);
+                    if (idx !== -1) {
+                        components[idx].photos = data.component.photos;
+                        await idbPutIn(STORE_COMPONENTS, components[idx]);
+                        renderDashboard();
+                    }
+                }
+                lastSyncTimestamp = Date.now();
+                updateSyncBadge('connected');
+            } catch (err) {
+                console.error('Single upsert failed:', err);
+                updateSyncBadge('error');
+            }
+        }
+
+        async function deleteFromGoogleSheet(compId) {
+            if (!gasWebAppUrl) return;
+            updateSyncBadge('syncing');
+            try {
+                const res = await fetch(gasWebAppUrl, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'delete_component', id: compId })
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (!data || !data.ok) throw new Error('Delete failed');
+                lastSyncTimestamp = Date.now();
+                updateSyncBadge('connected');
+            } catch (err) {
+                updateSyncBadge('error');
+            }
+        }
+
+        window.addEventListener('online', () => {
+            if (gasWebAppUrl) pushAllToGoogleSheet(true);
+        });
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
