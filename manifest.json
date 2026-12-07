@@ -2,7 +2,7 @@
   "name": "RoboBOM — Public Safety Hardware Division & Store Price Comparator",
   "short_name": "RoboBOM",
   "description": "Track robot parts, compare vendor prices, and manage projects and bills of materials.",
-  "start_url": "./ruru.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#09090b",
