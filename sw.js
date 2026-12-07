@@ -1,6 +1,6 @@
 const CACHE_NAME = 'robobom-pwa-v1';
 const APP_SHELL = [
-    new URL('./ruru.html', self.registration.scope).href,
+    new URL('./index.html', self.registration.scope).href,
     new URL('./manifest.json', self.registration.scope).href,
     new URL('./icon-192.png', self.registration.scope).href,
     new URL('./icon-512.png', self.registration.scope).href,
