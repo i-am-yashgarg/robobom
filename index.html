@@ -3,11 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RoboBOM — Competition Hardware Gallery &amp; Store Price Comparator</title>
+    <title>RoboBOM — Public Safety Hardware Division & Store Price Comparator</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <meta name="theme-color" content="#09090b">
     <!-- Product typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -25,25 +29,8 @@
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: #f3f4f6;
-            background-image:
-                radial-gradient(at 0% 0%, rgba(226, 232, 240, 0.7) 0px, transparent 50%),
-                radial-gradient(at 100% 0%, rgba(241, 245, 249, 0.9) 0px, transparent 50%);
             color: #0f172a;
             -webkit-font-smoothing: antialiased;
-        }
-        /* Matte iOS-inspired frosted surface */
-        .frosted-panel {
-            background: rgba(255, 255, 255, 0.84);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(226, 232, 240, 0.9);
-            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
-        }
-        .frosted-header {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.9);
         }
         /* Guardrail: prevent SVGs from ever blowing up before Tailwind parses */
         svg {
@@ -54,488 +41,883 @@
             display: none;
         }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        :root { color-scheme: light; }
-        body { background-color: #f5f7fb; background-image: radial-gradient(ellipse at 12% -10%, rgba(99,102,241,.10), transparent 38%), radial-gradient(ellipse at 100% 0%, rgba(14,165,233,.07), transparent 30%); }
         button, input, select { -webkit-tap-highlight-color: transparent; }
-        button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgba(99,102,241,.28); outline-offset: 2px; }
-        .frosted-panel { box-shadow: 0 12px 34px -22px rgba(15,23,42,.22), 0 2px 8px rgba(15,23,42,.035); }
-        .frosted-header { box-shadow: 0 6px 24px -20px rgba(15,23,42,.35); }
-    
+
     /* ============================================================
-       ROBOBOM // INDUSTRIAL ROBOTICS COMMAND-DECK VISUAL SYSTEM
+       ROBOBOM // CHAINSAW MAN & POCHITA VISUAL OVERHAUL
        Presentation-only layer. Existing application logic untouched.
        ============================================================ */
-    :root { color-scheme: dark; --rb-bg:#080f18; --rb-panel:#101d2a; --rb-panel2:#132333; --rb-line:rgba(117,178,204,.18); --rb-text:#e8f4f8; --rb-muted:#8ca7b5; --rb-cyan:#39d7e8; --rb-lime:#b6f36b; --rb-orange:#ffad5c; }
-    html { background:var(--rb-bg); }
-    body { font-family:'Space Grotesk',Inter,sans-serif !important; color:var(--rb-text) !important; background-color:var(--rb-bg) !important; background-image:radial-gradient(ellipse at 12% 0%,rgba(25,135,164,.19),transparent 34%),radial-gradient(ellipse at 92% 12%,rgba(88,131,73,.10),transparent 27%),linear-gradient(rgba(72,122,145,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(72,122,145,.045) 1px,transparent 1px) !important; background-size:auto,auto,32px 32px,32px 32px !important; }
-    body:before { content:""; position:fixed; inset:0; pointer-events:none; z-index:0; background:linear-gradient(120deg,transparent 0 48%,rgba(57,215,232,.025) 48.1% 48.3%,transparent 48.4%); }
-    header.frosted-header { background:rgba(7,15,24,.92) !important; border-bottom:1px solid rgba(57,215,232,.28) !important; box-shadow:0 10px 36px rgba(0,0,0,.28),0 1px 0 rgba(57,215,232,.08) !important; backdrop-filter:blur(18px) !important; }
-    header .max-w-7xl { max-width:1440px !important; }
-    header h1 { font-family:'Rajdhani',sans-serif !important; font-size:29px !important; letter-spacing:.08em !important; color:#f3fbff !important; }
-    header p { color:#7895a5 !important; letter-spacing:.035em; }
-    header .w-10.h-10 { border-radius:12px !important; background:linear-gradient(145deg,#153748,#0b1a27) !important; color:var(--rb-cyan) !important; border:1px solid rgba(57,215,232,.42); box-shadow:inset 0 0 18px rgba(57,215,232,.12),0 0 22px rgba(57,215,232,.08) !important; }
-    main { max-width:1440px !important; position:relative; z-index:1; padding-top:25px !important; }
-    .rb-command-hero { min-height:198px; position:relative; overflow:hidden; isolation:isolate; display:flex; align-items:center; justify-content:space-between; padding:28px 34px 42px; border:1px solid rgba(57,215,232,.3); border-radius:20px; background:linear-gradient(112deg,rgba(16,39,54,.98),rgba(9,23,35,.96) 56%,rgba(14,43,48,.94)); box-shadow:0 18px 50px rgba(0,0,0,.24),inset 0 1px 0 rgba(220,250,255,.05); }
-    .rb-command-hero:before,.rb-command-hero:after { content:""; position:absolute; pointer-events:none; z-index:-1; }
-    .rb-command-hero:before { width:340px;height:340px;right:12%;top:-210px;border:1px solid rgba(57,215,232,.15);border-radius:50%;box-shadow:0 0 0 24px rgba(57,215,232,.025),0 0 0 52px rgba(57,215,232,.02),0 0 70px rgba(57,215,232,.08); }
-    .rb-command-hero:after { right:0;bottom:0;width:45%;height:100%;background:linear-gradient(135deg,transparent 49.7%,rgba(57,215,232,.09) 50%,transparent 50.4%);opacity:.8; }
-    .rb-hero-grid { position:absolute;inset:0;z-index:-1;opacity:.28;background-image:linear-gradient(rgba(108,177,198,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(108,177,198,.13) 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(90deg,black,transparent 85%); }
-    .rb-hero-copy { position:relative;z-index:2; }
-    .rb-eyebrow { display:flex;align-items:center;gap:9px;color:#8fb6c4;font:700 10px 'Rajdhani',sans-serif;letter-spacing:.2em; }
-    .rb-pulse { width:7px;height:7px;border-radius:50%;background:var(--rb-lime);box-shadow:0 0 12px var(--rb-lime); }
-    .rb-eyebrow-divider { color:#426574; }
-    .rb-command-hero h2 { margin:12px 0 4px;color:#f2fbff;font:700 clamp(30px,4vw,47px)/.98 'Rajdhani',sans-serif;letter-spacing:.055em; }
-    .rb-command-hero h2 span { color:var(--rb-cyan); }
-    .rb-command-hero p { margin:10px 0 0;color:#9ab3bf;font-size:13px;letter-spacing:.02em; }
-    .rb-hero-mark { width:150px;height:125px;position:relative;margin-right:6%;display:grid;place-items:center;color:var(--rb-cyan); }
-    .rb-chip { width:65px;height:65px;display:grid;place-items:center;border:1px solid rgba(57,215,232,.65);background:rgba(9,30,42,.85);box-shadow:0 0 35px rgba(57,215,232,.18),inset 0 0 22px rgba(57,215,232,.12);transform:rotate(45deg); }
-    .rb-chip svg { width:42px;height:42px;transform:rotate(-45deg); }
-    .rb-orbit { position:absolute;border:1px solid rgba(57,215,232,.25);border-radius:50%;transform:rotate(-25deg); }
-    .rb-orbit-a { width:132px;height:72px; }.rb-orbit-b { width:105px;height:112px;transform:rotate(52deg);border-color:rgba(182,243,107,.23); }
-    .rb-hero-coord { position:absolute;right:-8px;bottom:-2px;color:#638b99;font:700 9px 'Rajdhani',sans-serif;letter-spacing:.18em; }
-    .rb-hero-foot { position:absolute;left:34px;right:34px;bottom:13px;display:flex;justify-content:space-between;color:#638493;font:600 9px 'Rajdhani',sans-serif;letter-spacing:.17em; }
-    .rb-hero-foot b { color:var(--rb-lime);font-weight:700;margin-left:6px; }
-    .frosted-panel { background:linear-gradient(145deg,rgba(17,33,47,.96),rgba(12,25,37,.97)) !important; border:1px solid var(--rb-line) !important; box-shadow:0 12px 30px rgba(0,0,0,.17),inset 0 1px 0 rgba(224,248,255,.035) !important; color:var(--rb-text) !important; }
-    #summarySection .frosted-panel { position:relative;overflow:hidden;min-height:112px;padding:17px 18px !important;border-radius:15px !important; }
-    #summarySection .frosted-panel:before { content:"";position:absolute;top:0;left:17px;width:34px;height:2px;background:var(--rb-cyan);box-shadow:0 0 12px var(--rb-cyan); }
-    #summarySection .frosted-panel:nth-child(2):before { background:var(--rb-lime);box-shadow:0 0 12px var(--rb-lime); }
-    #summarySection .frosted-panel:nth-child(4):before { background:var(--rb-orange);box-shadow:0 0 12px var(--rb-orange); }
-    .text-slate-900,.text-slate-800,.text-slate-700 { color:#e4f1f6 !important; }
-    .text-slate-600,.text-slate-500,.text-slate-400 { color:#8da7b4 !important; }
-    .text-emerald-700,.text-emerald-600 { color:var(--rb-lime) !important; }
-    .bg-white,.bg-white\/80,.bg-white\/95,.bg-slate-50,.bg-slate-50\/70,.bg-slate-50\/90,.bg-slate-100,.bg-slate-100\/90 { background-color:#142637 !important; }
-    .border-slate-100,.border-slate-200,.border-slate-200\/70,.border-slate-200\/80,.border-slate-200\/90,.border-slate-300\/90 { border-color:rgba(117,178,204,.2) !important; }
-    button,select,input,textarea { font-family:'Space Grotesk',Inter,sans-serif; }
-    button { transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease; }
-    header button, main button { border-color:rgba(117,178,204,.25) !important; }
-    header button:hover, main button:hover { transform:translateY(-1px); }
-    header button.bg-indigo-600, main button.bg-indigo-600 { background:linear-gradient(135deg,#0ea5b7,#087d95) !important;color:#f2fdff !important;border:1px solid rgba(74,226,239,.55) !important;box-shadow:0 7px 20px rgba(0,190,210,.16) !important; }
-    header button.bg-indigo-50\/90, header button.bg-emerald-50\/90, header button.bg-amber-50 { background:#122b3b !important;color:#bfeef4 !important;border-color:rgba(57,215,232,.25) !important; }
-    header button.bg-white { background:#132536 !important;color:#c4d8e1 !important; }
-    #syncStatusBtn { background:#102a35 !important;color:#a7d9df !important;border-color:rgba(57,215,232,.28) !important; }
-    #currencySelect, input,select,textarea { background:#0c1b29 !important;color:#e4f3f7 !important;border-color:rgba(117,178,204,.25) !important; }
-    input::placeholder,textarea::placeholder { color:#607f8e !important; }
-    #projectPillsContainer button { background:#122638 !important;color:#a9c2ce !important;border:1px solid rgba(117,178,204,.2) !important; }
-    #projectPillsContainer button[aria-pressed="true"],#projectPillsContainer button.active { background:rgba(22,129,149,.22) !important;color:#7ce8f0 !important;border-color:rgba(57,215,232,.55) !important; }
-    #cardsContainer article { border-radius:17px !important;border-color:rgba(117,178,204,.22) !important;background:linear-gradient(155deg,#142637,#0e1b29) !important;box-shadow:0 16px 34px rgba(0,0,0,.22),inset 0 1px 0 rgba(220,248,255,.04) !important; }
-    #cardsContainer article:hover { border-color:rgba(57,215,232,.48) !important;box-shadow:0 18px 42px rgba(0,0,0,.28),0 0 0 1px rgba(57,215,232,.08) !important;transform:translateY(-3px); }
-    #cardsContainer article .h-48 { background:#0b1723 !important;border-color:rgba(117,178,204,.2) !important; }
-    #cardsContainer article .h-48 img { filter:saturate(.9) contrast(1.04); }
-    #cardsContainer article .p-4 { color:#dcecf2; }
-    #cardsContainer article .rounded-xl.border { background:#102334 !important;border-color:rgba(117,178,204,.19) !important; }
-    #cardsContainer article .bg-emerald-50\/60 { background:rgba(91,150,75,.13) !important;border-color:rgba(182,243,107,.28) !important; }
-    #cardsContainer article footer,#cardsContainer article > div:last-child { background:#0d1c29 !important;border-color:rgba(117,178,204,.18) !important; }
-    #tableContainer { background:#101e2b !important;border-color:var(--rb-line) !important; }
-    #tableContainer thead { background:#162b3b !important;color:#a9c9d4 !important; }
-    #tableContainer th { color:#9fc0cc !important;font:700 11px 'Rajdhani',sans-serif;letter-spacing:.1em;text-transform:uppercase; }
-    #tableBody tr { border-color:rgba(117,178,204,.14) !important; }
-    #tableBody tr:hover { background:rgba(57,215,232,.045) !important; }
-    .rounded-2xl.bg-white,.rounded-3xl.bg-white,.bg-white.border { background:#102131 !important;border-color:var(--rb-line) !important; }
-    #projectModal > div,#componentModal > div,#syncModal > div,#trashModal > div,#confirmModal > div { background:#101f2d !important;border:1px solid rgba(57,215,232,.24) !important;color:#e4f1f6 !important;box-shadow:0 28px 90px rgba(0,0,0,.58) !important; }
-    #projectModal h2,#componentModal h2,#syncModal h2,#trashModal h2,#confirmModal h3 { color:#f0faff !important;font-family:'Rajdhani',sans-serif !important;letter-spacing:.04em; }
-    #projectModal label,#componentModal label { color:#a9c3ce !important; }
-    #projectModal .border-b,#componentModal .border-b,#syncModal .border-b,#trashModal .border-b { border-color:var(--rb-line) !important; }
-    #photoDropzone { background:#0b1b28 !important; }
-    #emptyState { background:linear-gradient(145deg,#122638,#0d1b28) !important; }
-    #emptyState h3 { color:#eaf8fc !important; }
-    #trashCountBadge { background:rgba(255,173,92,.18) !important;color:#ffc58c !important; }
-    #backupMenu { background:#102131 !important;border-color:var(--rb-line) !important; }
-    #backupMenu button,#backupMenu label { color:#c4d8e1 !important; }
-    #toastBanner { background:#112c3a !important;border:1px solid rgba(57,215,232,.3) !important;color:#e5faff !important;box-shadow:0 12px 36px rgba(0,0,0,.4) !important; }
-    .shadow-lg,.shadow-xl { box-shadow:0 16px 42px rgba(0,0,0,.35) !important; }
-    ::-webkit-scrollbar { width:9px;height:9px; } ::-webkit-scrollbar-track { background:#0a1520; } ::-webkit-scrollbar-thumb { background:#244456;border:2px solid #0a1520;border-radius:20px; }
-    @media(max-width:700px) {
-      main { padding-top:14px !important; }
-      .rb-command-hero { min-height:165px;padding:22px 18px 40px;border-radius:15px; }
-      .rb-command-hero h2 { max-width:260px;font-size:31px;line-height:1.02; }
-      .rb-command-hero p { max-width:250px;font-size:11px;line-height:1.5; }
-      .rb-eyebrow { font-size:8px;letter-spacing:.13em;gap:6px; }
-      .rb-hero-mark { position:absolute;right:0;top:18px;width:104px;height:100px;margin:0;opacity:.72;transform:scale(.72);transform-origin:center; }
-      .rb-hero-foot { left:18px;right:18px;font-size:8px;letter-spacing:.1em; }
-      header .max-w-7xl { padding-top:10px !important;padding-bottom:10px !important; }
-      header .max-w-7xl > div:last-child { gap:6px !important; }
-      header .max-w-7xl > div:last-child button { padding:8px 9px !important;font-size:10px !important; }
-      header .max-w-7xl > div:last-child button span { white-space:nowrap; }
-      #summarySection .frosted-panel { min-height:98px;padding:13px !important; }
-      #summarySection .frosted-panel .text-2xl { font-size:20px !important; }
-      #cardsContainer { gap:13px !important; }
+    :root {
+        color-scheme: dark;
+        --csm-void: #09090b;
+        --csm-charcoal: #131317;
+        --csm-panel: #19191f;
+        --csm-panel-elevated: #212129;
+        --csm-orange: #ff5b19;
+        --csm-orange-bright: #ff773d;
+        --csm-crimson: #dc2626;
+        --csm-blood: #991b1b;
+        --csm-acid: #a3e635;
+        --csm-amber: #fbbf24;
+        --csm-ink: #f8fafc;
+        --csm-muted: #a1a1aa;
+        --csm-border: rgba(255, 91, 25, 0.28);
     }
 
+    html, body {
+        background-color: var(--csm-void) !important;
+        color: var(--csm-ink) !important;
+    }
+
+    body {
+        font-family: 'Space Grotesk', Inter, sans-serif !important;
+        background-color: #09090b !important;
+        background-image:
+            radial-gradient(circle at 12% 8%, rgba(255, 91, 25, 0.16), transparent 34%),
+            radial-gradient(circle at 88% 12%, rgba(220, 38, 38, 0.14), transparent 32%),
+            radial-gradient(circle at 80% 85%, rgba(163, 230, 53, 0.06), transparent 35%),
+            radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+            linear-gradient(135deg, rgba(255, 91, 25, 0.03) 0%, transparent 50%, rgba(220, 38, 38, 0.03) 100%) !important;
+        background-size: auto, auto, auto, 18px 18px, auto !important;
+        background-attachment: fixed !important;
+    }
+
+    /* Manga speedline subtle overlay */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background: repeating-linear-gradient(
+            -32deg,
+            transparent 0px,
+            transparent 28px,
+            rgba(255, 91, 25, 0.018) 29px,
+            transparent 30px
+        );
+    }
+
+    /* Hazard Caution Tape Divider */
+    .csm-hazard-bar {
+        height: 6px;
+        width: 100%;
+        background: repeating-linear-gradient(
+            -45deg,
+            #ff5b19,
+            #ff5b19 12px,
+            #111115 12px,
+            #111115 24px
+        );
+        border-bottom: 1px solid #000;
+    }
+
+    /* Header Bar */
+    header.frosted-header {
+        background: rgba(14, 14, 18, 0.94) !important;
+        border-bottom: 2px solid var(--csm-orange) !important;
+        box-shadow: 0 10px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 91, 25, 0.14) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+    }
+
+    header .max-w-7xl { max-width: 1440px !important; }
+    header h1 {
+        font-family: 'Anton', 'Rajdhani', sans-serif !important;
+        font-size: 26px !important;
+        letter-spacing: 0.06em !important;
+        color: #ffffff !important;
+        text-transform: uppercase;
+        text-shadow: 2px 2px 0px #dc2626;
+    }
+    header p {
+        color: #d4d4d8 !important;
+        letter-spacing: 0.03em;
+    }
+
+    /* Pochita Header Mascot Badge */
+    header .w-10.h-10 {
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 12px !important;
+        background: linear-gradient(145deg, #ff6b2b, #d93800) !important;
+        color: #ffffff !important;
+        border: 2px solid #18181b !important;
+        box-shadow: 3px 3px 0px #dc2626, 0 0 16px rgba(255, 91, 25, 0.4) !important;
+        padding: 3px;
+    }
+
+    main {
+        max-width: 1440px !important;
+        position: relative;
+        z-index: 1;
+        padding-top: 22px !important;
+    }
+
+    /* ============================================================
+       CHAINSAW MAN + POCHITA HERO BANNER
+       ============================================================ */
+    .csm-hero {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        display: grid;
+        grid-template-columns: 1.25fr 0.95fr;
+        align-items: center;
+        min-height: 245px;
+        padding: 28px 32px 46px;
+        border-radius: 20px;
+        border: 2px solid #27272a;
+        border-left: 6px solid var(--csm-orange);
+        background:
+            radial-gradient(circle at 82% 45%, rgba(255, 91, 25, 0.28), transparent 45%),
+            radial-gradient(circle at 65% 20%, rgba(163, 230, 53, 0.14), transparent 40%),
+            linear-gradient(115deg, #121216 0%, #1c1415 55%, #231210 100%);
+        box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Halftone Manga Dots inside Hero */
+    .csm-hero-halftone {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0.25;
+        background-image: radial-gradient(#ff5b19 1.3px, transparent 1.3px);
+        background-size: 14px 14px;
+        mask-image: linear-gradient(90deg, transparent 25%, black 85%);
+        -webkit-mask-image: linear-gradient(90deg, transparent 25%, black 85%);
+    }
+
+    /* Diagonal Slash Accent */
+    .csm-hero-slash {
+        position: absolute;
+        right: -40px;
+        top: -20px;
+        width: 340px;
+        height: 320px;
+        background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(255, 91, 25, 0.08));
+        transform: rotate(18deg);
+        border-left: 2px dashed rgba(255, 91, 25, 0.45);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .csm-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: rgba(220, 38, 38, 0.2);
+        border: 1px solid rgba(255, 91, 25, 0.45);
+        color: #ff9966;
+        font: 700 11px 'Rajdhani', sans-serif;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+    }
+
+    .csm-rev-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--csm-acid);
+        box-shadow: 0 0 10px var(--csm-acid);
+        animation: csmPulse 1.2s infinite alternate;
+    }
+
+    @keyframes csmPulse {
+        from { transform: scale(0.85); opacity: 0.7; }
+        to { transform: scale(1.2); opacity: 1; }
+    }
+
+    @keyframes sawJitter {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        25% { transform: translate(-1px, 1px) rotate(-0.5deg); }
+        50% { transform: translate(1px, -1px) rotate(0.5deg); }
+        75% { transform: translate(-1px, -1px) rotate(0deg); }
+    }
+
+    @keyframes pochitaBounce {
+        0%, 100% { transform: translateY(0px) rotate(-2deg); }
+        50% { transform: translateY(-5px) rotate(2deg); }
+    }
+
+    .csm-hero h2 {
+        margin: 12px 0 6px;
+        font-family: 'Anton', 'Rajdhani', sans-serif !important;
+        font-size: clamp(32px, 4.3vw, 52px);
+        line-height: 0.96;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: #ffffff;
+        text-shadow: 3px 3px 0px #b91c1c;
+    }
+
+    .csm-hero h2 span {
+        color: var(--csm-orange);
+        text-shadow: 3px 3px 0px #09090b;
+    }
+
+    .csm-hero p {
+        margin: 8px 0 0;
+        color: #e4e4e7;
+        font-size: 13.5px;
+        max-width: 520px;
+        line-height: 1.5;
+    }
+
+    .csm-hero-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .csm-tag {
+        padding: 3px 9px;
+        border-radius: 6px;
+        font: 700 11px 'Rajdhani', sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: #27272a;
+        border: 1px solid #3f3f46;
+        color: #fbbf24;
+    }
+
+    /* Character Showcase Stage (Chainsaw Man + Pochita Vector Art) */
+    .csm-character-stage {
+        position: relative;
+        height: 210px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        pointer-events: none;
+    }
+
+    .csm-denji-art {
+        width: 240px;
+        height: 215px;
+        filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.85));
+        animation: sawJitter 0.25s infinite linear;
+        transform-origin: bottom center;
+    }
+
+    .csm-pochita-art {
+        position: absolute;
+        right: 185px;
+        bottom: -6px;
+        width: 128px;
+        height: 118px;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.8));
+        animation: pochitaBounce 2.4s ease-in-out infinite;
+        z-index: 3;
+    }
+
+    .csm-sfx-badge {
+        position: absolute;
+        top: 6px;
+        right: 195px;
+        background: #fbbf24;
+        color: #09090b;
+        font-family: 'Anton', sans-serif;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        padding: 2px 8px;
+        border: 2px solid #09090b;
+        border-radius: 6px;
+        transform: rotate(-11deg);
+        box-shadow: 3px 3px 0px #dc2626;
+    }
+
+    .csm-hero-foot {
+        position: absolute;
+        left: 32px;
+        right: 32px;
+        bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #a1a1aa;
+        font: 700 10px 'Rajdhani', sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 8px;
+    }
+
+    .csm-hero-foot b {
+        color: var(--csm-acid);
+        margin-left: 6px;
+    }
+
+    /* ============================================================
+       PANELS, KPI CARDS & SURFACE STYLING
+       ============================================================ */
+    .frosted-panel,
+    #tableContainer,
+    .rounded-2xl.bg-white,
+    .rounded-3xl.bg-white,
+    .bg-white.border {
+        background: linear-gradient(155deg, rgba(28, 28, 35, 0.96), rgba(19, 19, 24, 0.98)) !important;
+        border: 1.5px solid rgba(255, 91, 25, 0.25) !important;
+        color: var(--csm-ink) !important;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+        backdrop-filter: blur(18px) !important;
+        -webkit-backdrop-filter: blur(18px) !important;
+    }
+
+    /* KPI Top Sawtooth Accent Strip */
+    #summarySection .frosted-panel {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px !important;
+    }
+
+    #summarySection .frosted-panel::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--csm-orange), var(--csm-crimson));
+    }
+
+    #summarySection .frosted-panel:nth-child(2)::before {
+        background: linear-gradient(90deg, var(--csm-acid), #22c55e);
+    }
+
+    #summarySection .frosted-panel:nth-child(4)::before {
+        background: linear-gradient(90deg, var(--csm-amber), var(--csm-orange));
+    }
+
+    /* Text Contrast Overrides */
+    .text-slate-900, .text-slate-800, .text-slate-700, .text-gray-900, .text-gray-800, .text-gray-700 {
+        color: #f8fafc !important;
+    }
+    .text-slate-600, .text-slate-500, .text-slate-400, .text-gray-600, .text-gray-500, .text-gray-400 {
+        color: #a1a1aa !important;
+    }
+    .text-emerald-700, .text-emerald-600, .text-emerald-400, .text-emerald-300 {
+        color: var(--csm-acid) !important;
+    }
+    .text-cyan-100, .text-cyan-200, .text-cyan-300, .text-cyan-400, .text-sky-300 {
+        color: #fdba74 !important;
+    }
+
+    /* Generic Surface Overrides */
+    .bg-white, .bg-white\/80, .bg-white\/95, .bg-slate-50, .bg-slate-50\/70, .bg-slate-50\/90, .bg-slate-100, .bg-slate-100\/90 {
+        background-color: #202028 !important;
+    }
+    .border-slate-100, .border-slate-200, .border-slate-200\/70, .border-slate-200\/80, .border-slate-200\/90, .border-slate-300\/90 {
+        border-color: rgba(255, 91, 25, 0.22) !important;
+    }
+
+    /* ============================================================
+       BUTTONS & RIP-CORD PRIMARY ACTIONS
+       ============================================================ */
+    button, input, select, textarea {
+        font-family: 'Space Grotesk', Inter, sans-serif;
+    }
+
+    button {
+        color: #f4f4f5 !important;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    header button, main button {
+        border-color: rgba(255, 91, 25, 0.32) !important;
+    }
+
+    header button:hover, main button:hover {
+        transform: translateY(-1px);
+    }
+
+    /* Primary Chainsaw Orange CTA Buttons */
+    header button.bg-indigo-600,
+    main button.bg-indigo-600,
+    button.bg-indigo-600,
+    button.bg-slate-900,
+    button.bg-slate-800,
+    main button.bg-slate-900,
+    main button.bg-slate-800 {
+        background: linear-gradient(135deg, #ff6826, #dc2626) !important;
+        color: #ffffff !important;
+        border: 1.5px solid #ff9466 !important;
+        box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35) !important;
+        font-weight: 700 !important;
+    }
+
+    header button.bg-indigo-600:hover,
+    main button.bg-indigo-600:hover,
+    button.bg-slate-900:hover {
+        background: linear-gradient(135deg, #ff7a3d, #ef4444) !important;
+        box-shadow: 0 8px 22px rgba(255, 91, 25, 0.45) !important;
+    }
+
+    header button.bg-indigo-50\/90,
+    header button.bg-emerald-50\/90,
+    header button.bg-amber-50,
+    header button.bg-white,
+    main button.bg-white,
+    button.bg-white {
+        background: #23232c !important;
+        color: #f4f4f5 !important;
+        border-color: rgba(255, 91, 25, 0.3) !important;
+    }
+
+    header button.bg-indigo-50\/90:hover,
+    header button.bg-emerald-50\/90:hover,
+    header button.bg-amber-50:hover,
+    header button.bg-white:hover {
+        background: #2e2e3a !important;
+        border-color: var(--csm-orange) !important;
+    }
+
+    button.bg-rose-600 {
+        background: #dc2626 !important;
+        color: #ffffff !important;
+        border-color: #f87171 !important;
+    }
+    button.text-rose-600, button.hover\:text-rose-600 {
+        color: #f87171 !important;
+    }
+
+    /* Sync Pill Status */
+    #syncStatusBtn.bg-emerald-50 {
+        background: rgba(163, 230, 53, 0.14) !important;
+        color: #bef264 !important;
+        border-color: rgba(163, 230, 53, 0.4) !important;
+    }
+    #syncStatusBtn.bg-amber-50 {
+        background: rgba(251, 191, 36, 0.16) !important;
+        color: #fde047 !important;
+        border-color: rgba(251, 191, 36, 0.42) !important;
+    }
+    #syncStatusBtn.bg-rose-50 {
+        background: rgba(220, 38, 38, 0.2) !important;
+        color: #fca5a5 !important;
+        border-color: rgba(248, 113, 113, 0.45) !important;
+    }
+    #syncStatusBtn.bg-slate-100 {
+        background: #22222a !important;
+        color: #d4d4d8 !important;
+        border-color: rgba(255, 91, 25, 0.3) !important;
+    }
+
+    /* Inputs & Selects */
+    #currencySelect, input, select, textarea, #searchInput {
+        background: #121216 !important;
+        color: #f8fafc !important;
+        border: 1.5px solid #3f3f46 !important;
+        caret-color: var(--csm-orange) !important;
+    }
+    input:focus, select:focus, textarea:focus, #searchInput:focus {
+        border-color: var(--csm-orange) !important;
+        outline: 2px solid rgba(255, 91, 25, 0.28) !important;
+        outline-offset: 1px !important;
+    }
+    input::placeholder, textarea::placeholder {
+        color: #71717a !important;
+    }
+
+    /* Project Pills */
+    #projectPillsContainer button {
+        background: #1e1e26 !important;
+        color: #d4d4d8 !important;
+        border: 1px solid #3f3f46 !important;
+    }
+    #projectPillsContainer button.bg-slate-900 {
+        background: linear-gradient(135deg, #ff5b19, #dc2626) !important;
+        color: #ffffff !important;
+        border-color: #ff9466 !important;
+        box-shadow: 0 4px 14px rgba(255, 91, 25, 0.35) !important;
+    }
+
+    /* Active Project Banner */
+    #activeProjectBanner {
+        background: rgba(255, 91, 25, 0.1) !important;
+        border-color: rgba(255, 91, 25, 0.35) !important;
+    }
+
+    /* View Mode Toggle Bar */
+    #viewCardsBtn.bg-white, #viewTableBtn.bg-white, #viewPurchaseBtn.bg-white {
+        background: linear-gradient(135deg, #ff5b19, #dc2626) !important;
+        color: #ffffff !important;
+        border-color: #ff9466 !important;
+    }
+
+    /* ============================================================
+       HARDWARE GALLERY CARDS
+       ============================================================ */
+    #cardsContainer article {
+        background: linear-gradient(160deg, #1d1d24, #141419) !important;
+        border: 1.5px solid #2e2e38 !important;
+        border-top: 3px solid var(--csm-orange) !important;
+        color: #f8fafc !important;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5) !important;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #cardsContainer article:hover {
+        transform: translateY(-4px);
+        border-color: var(--csm-orange) !important;
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 91, 25, 0.35) !important;
+    }
+
+    #cardsContainer article .h-48 {
+        background: #0d0d11 !important;
+        border-color: #27272a !important;
+    }
+
+    #cardsContainer article .rounded-xl.border {
+        background: #202028 !important;
+        border-color: #32323e !important;
+    }
+
+    #cardsContainer article .bg-emerald-50\/60 {
+        background: rgba(163, 230, 53, 0.11) !important;
+        border-color: rgba(163, 230, 53, 0.42) !important;
+    }
+
+    #cardsContainer article span.bg-emerald-600 {
+        background: var(--csm-acid) !important;
+        color: #09090b !important;
+        font-weight: 800 !important;
+    }
+
+    #cardsContainer article > div:last-child {
+        background: #121217 !important;
+        border-color: #27272a !important;
+    }
+
+    /* ============================================================
+       TABLES (BOM TABLE & PURCHASE LIST)
+       ============================================================ */
+    #tableContainer {
+        background: #16161c !important;
+        border: 1.5px solid rgba(255, 91, 25, 0.28) !important;
+    }
+    #tableContainer thead {
+        background: #221718 !important;
+        color: #ff9966 !important;
+    }
+    #tableContainer th {
+        color: #ff8c5a !important;
+        font-family: 'Rajdhani', sans-serif !important;
+        font-size: 12.5px !important;
+        letter-spacing: 0.1em !important;
+    }
+    #tableContainer td {
+        color: #f4f4f5 !important;
+    }
+    #tableBody tr {
+        border-color: #27272a !important;
+    }
+    #tableBody tr:nth-child(even) {
+        background: rgba(255, 255, 255, 0.02) !important;
+    }
+    #tableBody tr:hover {
+        background: rgba(255, 91, 25, 0.09) !important;
+    }
+
+    /* ============================================================
+       MODALS, LIGHTBOX, TOAST & FLOATING POCHITA WIDGET
+       ============================================================ */
+    #projectModal > div,
+    #componentModal > div,
+    #syncModal > div,
+    #trashModal > div,
+    #confirmModal > div {
+        background: #18181f !important;
+        border: 1.5px solid rgba(255, 91, 25, 0.38) !important;
+        color: #f8fafc !important;
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8) !important;
+    }
+
+    #projectModal h2, #componentModal h2, #syncModal h2, #trashModal h2, #confirmModal h3 {
+        font-family: 'Anton', 'Rajdhani', sans-serif !important;
+        letter-spacing: 0.04em !important;
+        text-transform: uppercase;
+        color: #ffffff !important;
+    }
+
+    #photoDropzone, #emptyState {
+        background: #14141a !important;
+        border-color: rgba(255, 91, 25, 0.35) !important;
+    }
+
+    #trashCountBadge {
+        background: rgba(255, 91, 25, 0.22) !important;
+        color: #ff9966 !important;
+    }
+
+    #backupMenu {
+        background: #1c1c24 !important;
+        border-color: rgba(255, 91, 25, 0.35) !important;
+    }
+
+    #toastBanner {
+        background: #18181f !important;
+        border: 1.5px solid var(--csm-orange) !important;
+        color: #ffffff !important;
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65) !important;
+    }
+
+    #lightboxModal {
+        background: rgba(9, 9, 11, 0.95) !important;
+    }
+
+    /* Floating Pochita Companion Corner Pill (Desktop & Mobile friendly) */
+    #pochitaCompanion {
+        position: fixed;
+        bottom: 18px;
+        left: 18px;
+        z-index: 35;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 14px 6px 8px;
+        border-radius: 999px;
+        background: rgba(22, 22, 28, 0.92);
+        border: 1.5px solid var(--csm-orange);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 16px rgba(255, 91, 25, 0.25);
+        backdrop-filter: blur(12px);
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+    #pochitaCompanion:hover {
+        transform: translateY(-2px) scale(1.02);
+    }
+    #pochitaCompanion svg {
+        width: 34px;
+        height: 34px;
+        animation: pochitaBounce 2s ease-in-out infinite;
+    }
+    #pochitaCompanion .pochita-text {
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #ff9966;
+        line-height: 1.15;
+    }
+    #pochitaCompanion .pochita-sub {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 10px;
+        color: #d4d4d8;
+        text-transform: none;
+        letter-spacing: 0;
+    }
+
+    /* ============================================================
+       MOBILE NATIVE DOCK OVERRIDES (CHAINSAW MAN THEME)
+       ============================================================ */
+    #mobileAppDock, #mobileToolsSheet { display: none; }
+    @media (max-width: 768px) {
+        .csm-hero {
+            grid-template-columns: 1fr;
+            min-height: 210px;
+            padding: 20px 18px 44px;
+        }
+        .csm-character-stage {
+            position: absolute;
+            right: -6px;
+            bottom: 28px;
+            height: 145px;
+            opacity: 0.92;
+        }
+        .csm-denji-art {
+            width: 145px;
+            height: 135px;
+        }
+        .csm-pochita-art {
+            right: 112px;
+            width: 82px;
+            height: 76px;
+        }
+        .csm-sfx-badge {
+            right: 118px;
+            top: -4px;
+            font-size: 10px;
+        }
+        .csm-hero h2 {
+            max-width: 230px;
+            font-size: 28px;
+        }
+        .csm-hero p {
+            max-width: 215px;
+            font-size: 11.5px;
+        }
+        .csm-hero-foot {
+            left: 18px;
+            right: 18px;
+            font-size: 8.5px;
+        }
+        #pochitaCompanion {
+            display: none;
+        }
+        body {
+            padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+        }
+        header .max-w-7xl > div:last-child > button,
+        header .max-w-7xl > div:last-child > .relative {
+            display: none !important;
+        }
+        #mobileAppDock {
+            position: fixed !important;
+            display: grid !important;
+            grid-template-columns: 1fr 1fr 1.22fr 1fr 1fr;
+            align-items: end;
+            gap: 3px;
+            left: 12px;
+            right: 12px;
+            bottom: calc(10px + env(safe-area-inset-bottom));
+            height: 74px;
+            padding: 8px 8px 7px;
+            border: 1.5px solid rgba(255, 91, 25, 0.45);
+            border-radius: 26px;
+            background: rgba(18, 18, 24, 0.92);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
+            z-index: 80;
+        }
+        .dock-item {
+            height: 52px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            border: 0 !important;
+            background: transparent !important;
+            color: #a1a1aa !important;
+            font: 700 10px 'Rajdhani', sans-serif !important;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            border-radius: 14px !important;
+        }
+        .dock-item svg { width: 20px; height: 20px; stroke: currentColor; }
+        .dock-item.active {
+            color: #ff773d !important;
+            background: rgba(255, 91, 25, 0.16) !important;
+        }
+        .dock-add-wrap {
+            height: 66px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        #dockAddButton {
+            width: 60px;
+            height: 60px;
+            margin-top: -20px;
+            border-radius: 50% !important;
+            border: 2px solid #fbbf24 !important;
+            background: linear-gradient(145deg, #ff6826, #dc2626) !important;
+            color: #ffffff !important;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.55) !important;
+        }
+        #dockAddButton svg { width: 26px; height: 26px; stroke: #ffffff; stroke-width: 2.6; }
+        #mobileToolsSheet {
+            display: block;
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            pointer-events: none;
+            visibility: hidden;
+            transition: visibility 0.25s;
+        }
+        #mobileToolsSheet.open { visibility: visible; pointer-events: auto; }
+        #mobileToolsBackdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.68);
+            opacity: 0;
+            transition: opacity 0.25s;
+            backdrop-filter: blur(5px);
+        }
+        #mobileToolsSheet.open #mobileToolsBackdrop { opacity: 1; }
+        #mobileToolsPanel {
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: calc(94px + env(safe-area-inset-bottom));
+            padding: 18px;
+            border-radius: 24px;
+            border: 1.5px solid rgba(255, 91, 25, 0.45);
+            background: #18181f;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            transform: translateY(18px);
+            opacity: 0;
+            transition: transform 0.25s, opacity 0.25s;
+        }
+        #mobileToolsSheet.open #mobileToolsPanel { transform: translateY(0); opacity: 1; }
+        .mobile-tool-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 9px;
+            margin-top: 13px;
+        }
+        .mobile-tool {
+            min-height: 74px;
+            border: 1px solid rgba(255, 91, 25, 0.28) !important;
+            border-radius: 16px !important;
+            background: #22222b !important;
+            color: #f4f4f5 !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-size: 11px !important;
+            font-weight: 700 !important;
+        }
+        .mobile-tool svg { width: 20px; height: 20px; color: #ff773d; }
+    }
+    @media (min-width: 769px) {
+        #mobileAppDock, #mobileToolsSheet { display: none !important; }
+    }
+
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: #0c0c10; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border: 2px solid #0c0c10; border-radius: 20px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--csm-orange); }
     </style>
-
-<style id="robobom-warm-industrial-palette">
-/* Warm industrial palette: graphite, muted brass and acid-lime. No dominant blue. */
-:root { --rb-bg:#111310; --rb-panel:#1b1e18; --rb-panel2:#24271f; --rb-line:rgba(190,174,126,.20); --rb-text:#eee9dc; --rb-muted:#aaa48f; --rb-cyan:#d6a85f; --rb-lime:#c5df72; --rb-orange:#e18a4b; color-scheme:dark; }
-body { background-color:#111310 !important; background-image:radial-gradient(ellipse at 12% 0%,rgba(151,111,48,.15),transparent 34%),radial-gradient(ellipse at 92% 12%,rgba(125,150,67,.10),transparent 27%),linear-gradient(rgba(181,163,119,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(181,163,119,.035) 1px,transparent 1px) !important; }
-body:before { background:linear-gradient(120deg,transparent 0 48%,rgba(214,168,95,.025) 48.1% 48.3%,transparent 48.4%); }
-header.frosted-header { background:rgba(17,19,16,.95) !important; border-bottom-color:rgba(214,168,95,.28) !important; }
-header .w-10.h-10 { color:#d6a85f !important; border-color:rgba(214,168,95,.45) !important; background:linear-gradient(145deg,#3a3020,#1d2119) !important; }
-.rb-command-hero { border-color:rgba(214,168,95,.32) !important; background:linear-gradient(112deg,rgba(43,39,28,.99),rgba(24,27,21,.98) 58%,rgba(35,40,25,.96)) !important; }
-.rb-command-hero:before { border-color:rgba(214,168,95,.16) !important; box-shadow:0 0 0 24px rgba(214,168,95,.025),0 0 0 52px rgba(214,168,95,.02),0 0 70px rgba(214,168,95,.07) !important; }
-.rb-command-hero:after { background:linear-gradient(135deg,transparent 49.7%,rgba(214,168,95,.09) 50%,transparent 50.4%) !important; }
-.rb-hero-grid { background-image:linear-gradient(rgba(181,163,119,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(181,163,119,.12) 1px,transparent 1px) !important; }
-.rb-chip { border-color:rgba(214,168,95,.65) !important; background:rgba(39,34,23,.9) !important; box-shadow:0 0 35px rgba(214,168,95,.14),inset 0 0 22px rgba(214,168,95,.10) !important; }
-.rb-orbit { border-color:rgba(214,168,95,.26) !important; }
-.frosted-panel { background:linear-gradient(145deg,rgba(34,37,29,.97),rgba(24,27,21,.98)) !important; }
-.text-cyan-100,.text-cyan-200,.text-cyan-300,.text-cyan-400,.text-sky-300 { color:#d6b978 !important; }
-.bg-cyan-950,.bg-cyan-900 { background-color:rgba(112,83,39,.24) !important; }
-.border-cyan-300,.border-cyan-400,.border-cyan-500 { border-color:rgba(214,168,95,.42) !important; }
-header button.bg-indigo-600, main button.bg-indigo-600 { background:linear-gradient(135deg,#b98742,#8c632e) !important;color:#fff8e9 !important;border-color:rgba(226,185,111,.55) !important;box-shadow:0 7px 20px rgba(177,126,55,.15) !important; }
-header button.bg-indigo-50\/90,header button.bg-emerald-50\/90,header button.bg-amber-50 { background:#302b20 !important;color:#e5d3a5 !important;border-color:rgba(214,168,95,.25) !important; }
-#syncStatusBtn { background:#29291e !important;color:#d6c58f !important;border-color:rgba(197,223,114,.27) !important; }
-#currencySelect,input,select,textarea { background:#171a14 !important;color:#eee9dc !important;border-color:rgba(190,174,126,.25) !important; }
-input::placeholder,textarea::placeholder { color:#827d6c !important; }
-#projectPillsContainer button { background:#24271f !important;color:#c5bda7 !important;border-color:rgba(190,174,126,.2) !important; }
-#projectPillsContainer button[aria-pressed="true"],#projectPillsContainer button.active { background:rgba(139,111,52,.22) !important;color:#e6c77f !important;border-color:rgba(214,168,95,.55) !important; }
-#cardsContainer article { background:linear-gradient(155deg,#25291f,#191c16) !important;border-color:rgba(190,174,126,.22) !important; }
-#cardsContainer article:hover { border-color:rgba(214,168,95,.48) !important; }
-#cardsContainer article .h-48 { background:#171a14 !important;border-color:rgba(190,174,126,.2) !important; }
-#cardsContainer article .rounded-xl.border { background:#20241b !important;border-color:rgba(190,174,126,.19) !important; }
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline-color:rgba(214,168,95,.45) !important; }
-@media (max-width:640px) { .rb-command-hero { background:linear-gradient(135deg,#302b20,#1b1e18) !important; } }
-</style>
-<style id="robobom-contrast-overhaul">
-/* ROBOBOM HIGH-CONTRAST WARM INDUSTRIAL THEME */
-:root{color-scheme:dark;--rb-bg:#171713;--rb-panel:#24241e;--rb-panel2:#2b2b23;--rb-line:#555344;--rb-text:#f5f1e7;--rb-muted:#c1bba9;--rb-accent:#e0ad59;--rb-accent2:#c98a3d;--rb-good:#b7d879;}
-html,body{background-color:#171713!important;color:#f5f1e7!important}
-body{background-image:radial-gradient(ellipse at 14% 0%,rgba(224,173,89,.10),transparent 36%),radial-gradient(ellipse at 92% 10%,rgba(183,216,121,.055),transparent 28%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px)!important;background-size:auto,auto,36px 36px,36px 36px!important}
-header.frosted-header{background:rgba(23,23,19,.97)!important;border-bottom:1px solid #62563e!important;box-shadow:0 8px 30px rgba(0,0,0,.42)!important}
-header h1{color:#fff9ed!important} header p{color:#d0c9b8!important}
-.rb-command-hero{background:linear-gradient(112deg,#29271f,#302b20 60%,#24251e)!important;border:1px solid #76613c!important;box-shadow:0 18px 48px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.07)!important}
-.rb-command-hero h2,.rb-command-hero h2 span{color:#f3c777!important}.rb-command-hero p{color:#ded6c5!important}
-.rb-eyebrow,.rb-hero-coord,.rb-hero-foot{color:#c8b993!important}.rb-chip{color:#f0bd69!important;border-color:#a9854e!important;background:#30291e!important;box-shadow:inset 0 0 18px rgba(224,173,89,.12)!important}.rb-orbit{border-color:rgba(224,173,89,.38)!important}
-.frosted-panel,#tableContainer,.rounded-2xl.bg-white,.rounded-3xl.bg-white,.bg-white.border{background:#27271f!important;border:1px solid #565344!important;color:#f5f1e7!important;box-shadow:0 12px 28px rgba(0,0,0,.28)!important}
-.text-slate-900,.text-slate-800,.text-slate-700,.text-gray-900,.text-gray-800,.text-gray-700{color:#fff9ed!important}
-.text-slate-600,.text-slate-500,.text-slate-400,.text-gray-600,.text-gray-500,.text-gray-400,.text-zinc-500,.text-neutral-500{color:#c9c2b1!important}
-main p,main label,main span,main small{ text-shadow:none }
-input,select,textarea,#currencySelect{background:#181914!important;color:#fff9ed!important;border:1px solid #716b58!important;caret-color:#f0bd69!important}
-input::placeholder,textarea::placeholder{color:#b5ad9a!important;opacity:1!important}
-input:focus,select:focus,textarea:focus{outline:2px solid #e0ad59!important;outline-offset:1px!important;border-color:#e0ad59!important}
-#searchInput,#searchInput input,input[placeholder*="Search"],input[placeholder*="search"]{background:#181914!important;color:#fff9ed!important;border-color:#716b58!important}
-button{color:#f7f1e5!important}
-header button,main button{border-color:#625b49!important}
-header button.bg-indigo-600,main button.bg-indigo-600,button.bg-indigo-600{background:linear-gradient(135deg,#d9a34e,#b77b32)!important;color:#17140e!important;border:1px solid #f0c77f!important;box-shadow:0 5px 16px rgba(0,0,0,.25)!important;font-weight:700!important}
-header button.bg-white,main button.bg-white,button.bg-white{background:#343329!important;color:#f7f1e5!important;border-color:#6b654f!important}
-#syncStatusBtn{background:#343025!important;color:#f2d59e!important;border-color:#8a7048!important}
-#projectPillsContainer button{background:#333228!important;color:#e8e0cf!important;border:1px solid #625b49!important}
-#projectPillsContainer button[aria-pressed="true"],#projectPillsContainer button.active{background:#574326!important;color:#ffe0a3!important;border-color:#d6a85d!important}
-#cardsContainer article{background:linear-gradient(155deg,#2c2c24,#22221c)!important;border:1px solid #5c5848!important;color:#f5f1e7!important;box-shadow:0 14px 30px rgba(0,0,0,.3)!important}
-#cardsContainer article .rounded-xl.border{background:#302f26!important;border-color:#625b49!important}
-#cardsContainer article footer,#cardsContainer article>div:last-child{background:#1e1f19!important;border-color:#514d3e!important}
-#tableContainer{background:#25251f!important}#tableContainer thead{background:#39372c!important;color:#fff0cf!important}#tableContainer th{color:#f2d59e!important;font-weight:800!important}#tableBody tr{border-color:#514d40!important}#tableBody tr:nth-child(even){background:rgba(255,255,255,.025)!important}#tableBody tr:hover{background:rgba(224,173,89,.10)!important}
-#projectModal>div,#componentModal>div,#syncModal>div,#trashModal>div,#confirmModal>div{background:#292920!important;border:1px solid #756342!important;color:#fff8e9!important}
-#projectModal h2,#componentModal h2,#syncModal h2,#trashModal h2,#confirmModal h3{color:#fff6e4!important}#projectModal label,#componentModal label{color:#e0d6c2!important}
-#photoDropzone,#emptyState{background:#24241d!important;border-color:#625b49!important}#emptyState h3{color:#fff6e4!important}
-#backupMenu{background:#292920!important;border-color:#625b49!important}#backupMenu button,#backupMenu label{color:#f1eadb!important}
-#toastBanner{background:#383123!important;border:1px solid #9b7944!important;color:#fff4dd!important}
-#trashCountBadge{background:#5a4023!important;color:#ffe0a3!important}
-:focus-visible{outline:3px solid #f0bd69!important;outline-offset:2px!important}
-@media(max-width:700px){.rb-command-hero{padding:22px 18px 44px}.rb-hero-foot{left:18px;right:18px}.rb-command-hero h2{font-size:clamp(27px,8vw,38px)}main{padding-left:12px!important;padding-right:12px!important}}
-</style>
-
-
-<style id="robobom-mobile-native-app">
-/* Premium mobile app shell: frosted glass, warm titanium and floating action dock */
-:root{--app-glass:rgba(37,37,30,.76);--app-stroke:rgba(239,222,184,.18);--app-gold:#e6bd78;--app-cream:#f7f1e6;--app-muted:#bdb5a4}
-#mobileAppDock,#mobileToolsSheet{display:none}
-@media(max-width:700px){
- html,body{min-height:100%;overscroll-behavior-y:contain}
- body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important;background-attachment:fixed!important}
- header.frosted-header{position:sticky!important;top:0!important;z-index:45!important;background:rgba(25,25,21,.78)!important;backdrop-filter:blur(28px) saturate(165%)!important;-webkit-backdrop-filter:blur(28px) saturate(165%)!important;border-bottom:1px solid rgba(255,255,255,.09)!important}
- header .max-w-7xl{padding:11px 16px!important;min-height:64px}
- header .max-w-7xl>div:first-child{gap:10px!important}
- header h1{font-size:23px!important;letter-spacing:.07em!important}
- header p{font-size:9px!important;max-width:205px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- header .max-w-7xl>div:last-child{display:flex!important;justify-content:flex-end;margin-left:auto}
- header .max-w-7xl>div:last-child>button,header .max-w-7xl>div:last-child>.relative{display:none!important}
- header #currencySelect{min-height:38px;padding:7px 10px!important}
- main{padding:12px 13px 24px!important}
- .rb-command-hero{min-height:130px!important;padding:19px 17px 34px!important;border-radius:22px!important;background:linear-gradient(135deg,rgba(60,52,37,.86),rgba(31,32,25,.78))!important;backdrop-filter:blur(22px)!important;box-shadow:0 14px 40px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.1)!important}
- .rb-command-hero h2{font-size:25px!important;max-width:220px!important}
- .rb-command-hero p{font-size:10px!important;max-width:220px!important}
- .rb-hero-mark{opacity:.45!important;transform:scale(.58)!important;right:-7px!important;top:9px!important}
- .rb-hero-foot{font-size:7px!important;bottom:10px!important}
- #summarySection{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin-top:12px!important}
- #summarySection .frosted-panel{min-height:83px!important;padding:12px!important;border-radius:17px!important}
- #summarySection .frosted-panel .text-2xl{font-size:19px!important}
- #summarySection .frosted-panel p{font-size:10px!important}
- #projectControls{padding:12px!important;border-radius:19px!important;gap:10px!important}
- #projectPillsContainer{min-width:0}
- #projectPillsContainer button{font-size:11px!important;padding:7px 11px!important}
- #searchInput{font-size:13px!important;min-height:43px!important;border-radius:14px!important}
- #viewCardsBtn,#viewTableBtn,#viewPurchaseBtn{min-height:38px!important}
- #cardsContainer{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
- #tableContainer{border-radius:17px!important}
- #mobileAppDock{position:fixed!important;display:grid!important;grid-template-columns:1fr 1fr 1.22fr 1fr 1fr;align-items:end;gap:3px;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));height:76px;padding:8px 8px 7px;border:1px solid rgba(255,255,255,.18);border-radius:27px;background:linear-gradient(145deg,rgba(75,72,60,.72),rgba(28,29,24,.78));backdrop-filter:blur(32px) saturate(180%);-webkit-backdrop-filter:blur(32px) saturate(180%);box-shadow:0 14px 45px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.22);z-index:80}
- .dock-item{height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0!important;background:transparent!important;color:#c7c0b1!important;font:600 9px 'Inter',sans-serif!important;letter-spacing:.01em;padding:3px!important;border-radius:16px!important;box-shadow:none!important}
- .dock-item svg{width:20px;height:20px;stroke:currentColor}
- .dock-item.active{color:#f1cc8b!important;background:rgba(230,189,120,.12)!important}
- .dock-add-wrap{height:68px;display:flex;align-items:flex-start;justify-content:center;position:relative}
- #dockAddButton{width:62px;height:62px;margin-top:-22px;border-radius:50%!important;border:1px solid rgba(255,245,219,.7)!important;background:linear-gradient(145deg,#f0d49d,#b9874b)!important;color:#282116!important;display:grid;place-items:center;box-shadow:0 8px 25px rgba(190,140,70,.38),inset 0 2px 5px rgba(255,255,255,.65),inset 0 -4px 9px rgba(104,68,28,.22)!important;transform:none!important}
- #dockAddButton svg{width:28px;height:28px;stroke:#2b2418;stroke-width:2.5}
- #mobileToolsSheet{display:block;position:fixed;inset:0;z-index:90;pointer-events:none;visibility:hidden;transition:visibility .25s}
- #mobileToolsSheet.open{visibility:visible;pointer-events:auto}
- #mobileToolsBackdrop{position:absolute;inset:0;background:rgba(0,0,0,.48);opacity:0;transition:opacity .25s;backdrop-filter:blur(5px)}
- #mobileToolsSheet.open #mobileToolsBackdrop{opacity:1}
- #mobileToolsPanel{position:absolute;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));padding:18px;border-radius:25px;border:1px solid rgba(255,255,255,.19);background:rgba(39,39,32,.91);backdrop-filter:blur(34px) saturate(170%);-webkit-backdrop-filter:blur(34px) saturate(170%);box-shadow:0 20px 65px rgba(0,0,0,.55);transform:translateY(18px);opacity:0;transition:transform .25s,opacity .25s}
- #mobileToolsSheet.open #mobileToolsPanel{transform:translateY(0);opacity:1}
- .mobile-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}
- .mobile-tool{min-height:76px;border:1px solid rgba(255,255,255,.1)!important;border-radius:17px!important;background:rgba(255,255,255,.055)!important;color:#f4ead8!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:10px!important;font-weight:600!important}
- .mobile-tool svg{width:20px;height:20px;color:#e6bd78}
- #toastBanner{bottom:calc(100px + env(safe-area-inset-bottom))!important;left:16px!important;right:16px!important;justify-content:center}
- #projectModal,#componentModal,#syncModal,#trashModal,#confirmModal{padding:12px!important}
- #projectModal>div,#componentModal>div,#syncModal>div,#trashModal>div,#confirmModal>div{max-height:88dvh!important;overflow-y:auto!important;border-radius:24px!important}
-}
-@media(min-width:701px){#mobileAppDock,#mobileToolsSheet{display:none!important}}
-</style>
-
-<style id="robobom-light-blue-glass-theme">
-:root {
-    color-scheme: light;
-    --rb-bg: #f4f8fd;
-    --rb-panel: rgba(255,255,255,.72);
-    --rb-panel2: rgba(239,247,255,.78);
-    --rb-line: rgba(125,170,213,.28);
-    --rb-text: #26384b;
-    --rb-muted: #647a90;
-    --rb-cyan: #62a9ed;
-    --rb-lime: #70b98c;
-    --rb-orange: #e7aa62;
-    --rb-accent: #65a6e8;
-}
-html, body {
-    background-color: #f4f8fd !important;
-    color: #26384b !important;
-}
-body {
-    background-color: #eaf3fc !important;
-    background-image:
-        radial-gradient(ellipse at 12% 8%, rgba(116,183,244,.38), transparent 38%),
-        radial-gradient(ellipse at 92% 14%, rgba(171,214,250,.48), transparent 34%),
-        radial-gradient(ellipse at 55% 78%, rgba(207,229,249,.56), transparent 42%),
-        linear-gradient(rgba(111,157,198,.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(111,157,198,.055) 1px, transparent 1px) !important;
-    background-size: auto, auto, auto, 40px 40px, 40px 40px !important;
-    background-attachment: fixed !important;
-}
-body:before {
-    background: linear-gradient(120deg, transparent 0 48%, rgba(91,161,224,.045) 48.1% 48.3%, transparent 48.4%) !important;
-}
-header.frosted-header {
-    background: rgba(255,255,255,.52) !important;
-    border-bottom-color: rgba(255,255,255,.82) !important;
-    box-shadow: 0 10px 32px rgba(56,102,148,.14), inset 0 1px rgba(255,255,255,.92) !important;
-    backdrop-filter: blur(32px) saturate(185%) !important;
-    -webkit-backdrop-filter: blur(32px) saturate(185%) !important;
-}
-header h1 { color: #26384b !important; }
-header p { color: #657d94 !important; }
-header .w-10.h-10 {
-    color: #4b96dc !important;
-    border-color: rgba(111,169,221,.34) !important;
-    background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(222,239,255,.82)) !important;
-    box-shadow: 0 5px 16px rgba(82,139,193,.12) !important;
-}
-.rb-command-hero {
-    border-color: rgba(255,255,255,.88) !important;
-    background: linear-gradient(112deg, rgba(255,255,255,.62), rgba(205,231,255,.52) 58%, rgba(232,244,255,.58)) !important;
-    box-shadow: 0 20px 52px rgba(68,119,166,.18), inset 0 1px rgba(255,255,255,.96), inset 0 -1px rgba(113,169,218,.12) !important;
-    backdrop-filter: blur(30px) saturate(180%);
-    -webkit-backdrop-filter: blur(30px) saturate(180%);
-}
-.rb-command-hero:before {
-    border-color: rgba(93,158,216,.18) !important;
-    box-shadow: 0 0 0 24px rgba(93,158,216,.035), 0 0 0 52px rgba(93,158,216,.025), 0 0 70px rgba(93,158,216,.08) !important;
-}
-.rb-command-hero:after { background: linear-gradient(135deg, transparent 49.7%, rgba(93,158,216,.09) 50%, transparent 50.4%) !important; }
-.rb-hero-grid {
-    background-image: linear-gradient(rgba(101,157,203,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(101,157,203,.12) 1px, transparent 1px) !important;
-}
-.rb-eyebrow, .rb-hero-coord, .rb-hero-foot { color: #69839a !important; }
-.rb-pulse { background: #71bb91 !important; box-shadow: 0 0 12px rgba(113,187,145,.48) !important; }
-.rb-eyebrow-divider { color: #9ab5cc !important; }
-.rb-command-hero h2 { color: #304b65 !important; }
-.rb-command-hero h2 span { color: #4d9ce5 !important; }
-.rb-command-hero p { color: #647d94 !important; }
-.rb-hero-foot b { color: #5098d2 !important; }
-.rb-chip {
-    color: #579cdb !important;
-    border-color: rgba(91,157,213,.48) !important;
-    background: rgba(255,255,255,.72) !important;
-    box-shadow: 0 0 35px rgba(91,157,213,.12), inset 0 0 22px rgba(91,157,213,.08) !important;
-}
-.rb-orbit { border-color: rgba(91,157,213,.26) !important; }
-.rb-orbit-b { border-color: rgba(112,185,140,.30) !important; }
-.frosted-panel, #tableContainer, .rounded-2xl.bg-white, .rounded-3xl.bg-white, .bg-white.border {
-    background: linear-gradient(145deg, rgba(255,255,255,.66), rgba(239,247,255,.48)) !important;
-    border-color: rgba(255,255,255,.88) !important;
-    color: #26384b !important;
-    box-shadow: 0 14px 34px rgba(66,111,153,.14), inset 0 1px rgba(255,255,255,.98), inset 0 -1px rgba(107,162,210,.10) !important;
-    backdrop-filter: blur(30px) saturate(180%);
-    -webkit-backdrop-filter: blur(30px) saturate(180%);
-}
-.text-slate-900, .text-slate-800, .text-slate-700, .text-gray-900, .text-gray-800, .text-gray-700 {
-    color: #293e53 !important;
-}
-.text-slate-600, .text-slate-500, .text-slate-400, .text-gray-600, .text-gray-500, .text-gray-400, .text-zinc-500, .text-neutral-500 {
-    color: #4d6278 !important;
-}
-.text-slate-100, .text-slate-200, .text-slate-300 { color: #354d64 !important; }
-.text-cyan-100, .text-cyan-200, .text-cyan-300, .text-cyan-400, .text-sky-300 { color: #3478ad !important; }
-.text-emerald-700, .text-emerald-600, .text-emerald-400, .text-emerald-300 { color: #397451 !important; }
-.bg-white, .bg-white\/80, .bg-white\/95, .bg-slate-50, .bg-slate-50\/70, .bg-slate-50\/90, .bg-slate-100, .bg-slate-100\/90 {
-    background-color: rgba(255,255,255,.76) !important;
-}
-.border-slate-100, .border-slate-200, .border-slate-200\/70, .border-slate-200\/80, .border-slate-200\/90, .border-slate-300\/90 {
-    border-color: rgba(125,170,213,.30) !important;
-}
-button, input, select, textarea { font-family: 'Space Grotesk', Inter, sans-serif; }
-button { color: #38536d !important; }
-header button, main button { border-color: rgba(125,170,213,.34) !important; }
-header button.bg-indigo-600, main button.bg-indigo-600, button.bg-indigo-600 {
-    background: linear-gradient(135deg, #72b5f2, #5599dc) !important;
-    color: #fff !important;
-    border-color: rgba(86,151,210,.48) !important;
-    box-shadow: 0 6px 18px rgba(82,145,204,.20) !important;
-}
-header button.bg-indigo-50\/90, header button.bg-emerald-50\/90, header button.bg-amber-50 {
-    background: rgba(255,255,255,.72) !important;
-    color: #456b8c !important;
-    border-color: rgba(125,170,213,.30) !important;
-}
-header button.bg-white, main button.bg-white, button.bg-white {
-    background: rgba(255,255,255,.76) !important;
-    color: #405d78 !important;
-}
-button.bg-slate-900, button.bg-slate-800, main button.bg-slate-900, main button.bg-slate-800 {
-    background: linear-gradient(135deg, #76b7ee, #5b9cdb) !important;
-    color: #fff !important;
-}
-button.bg-rose-600, button.text-white, .text-white { color: #fff !important; }
-button.text-rose-600, button.hover\:text-rose-600 { color: #c45059 !important; }
-button.text-emerald-700, button.text-emerald-600 { color: #478b68 !important; }
-#syncStatusBtn.bg-emerald-50 { background: rgba(230,246,237,.82) !important; color: #397c58 !important; border-color: rgba(112,185,140,.42) !important; }
-#syncStatusBtn.bg-amber-50 { background: rgba(255,247,230,.86) !important; color: #946b2e !important; border-color: rgba(220,177,103,.42) !important; }
-#syncStatusBtn.bg-rose-50 { background: rgba(255,238,238,.86) !important; color: #a94850 !important; border-color: rgba(219,133,139,.42) !important; }
-#syncStatusBtn.bg-slate-100 { background: rgba(241,247,252,.86) !important; color: #607890 !important; border-color: rgba(125,170,213,.32) !important; }
-#currencySelect, input, select, textarea {
-    background: rgba(255,255,255,.76) !important;
-    color: #304960 !important;
-    border-color: rgba(125,170,213,.38) !important;
-    caret-color: #4e9bdd !important;
-}
-#searchInput {
-    background: rgba(255,255,255,.82) !important;
-    color: #304960 !important;
-    border-color: rgba(125,170,213,.38) !important;
-}
-input::placeholder, textarea::placeholder { color: #879bad !important; }
-#projectPillsContainer button {
-    background: rgba(255,255,255,.72) !important;
-    color: #55718b !important;
-    border-color: rgba(125,170,213,.30) !important;
-}
-#projectPillsContainer button[aria-pressed="true"], #projectPillsContainer button.active {
-    background: rgba(213,235,255,.78) !important;
-    color: #347db9 !important;
-    border-color: rgba(91,157,213,.52) !important;
-}
-#cardsContainer article {
-    background: linear-gradient(155deg, rgba(255,255,255,.62), rgba(225,240,255,.52)) !important;
-    border-color: rgba(255,255,255,.90) !important;
-    color: #2d4359 !important;
-    box-shadow: 0 16px 38px rgba(66,111,153,.16), inset 0 1px rgba(255,255,255,.98), inset 0 -1px rgba(107,162,210,.11) !important;
-    backdrop-filter: blur(28px) saturate(175%);
-    -webkit-backdrop-filter: blur(28px) saturate(175%);
-}
-#cardsContainer article:hover { border-color: rgba(91,157,213,.52) !important; }
-#cardsContainer article .h-48 { background: rgba(227,240,252,.72) !important; border-color: rgba(125,170,213,.25) !important; }
-#cardsContainer article .rounded-xl.border { background: rgba(248,252,255,.75) !important; border-color: rgba(125,170,213,.25) !important; }
-#cardsContainer article footer, #cardsContainer article > div:last-child { background: rgba(239,247,255,.62) !important; border-color: rgba(125,170,213,.24) !important; }
-#tableContainer {
-    background: linear-gradient(145deg, rgba(255,255,255,.60), rgba(231,243,255,.48)) !important;
-    border-color: rgba(255,255,255,.88) !important;
-    box-shadow: 0 14px 34px rgba(66,111,153,.14), inset 0 1px rgba(255,255,255,.98) !important;
-    backdrop-filter: blur(30px) saturate(180%);
-    -webkit-backdrop-filter: blur(30px) saturate(180%);
-}
-#tableContainer thead { background: rgba(225,240,254,.90) !important; color: #35566f !important; }
-#tableContainer th { color: #355c7c !important; font-size: 12px !important; line-height: 1.35 !important; }
-#tableContainer td { color: #30485e !important; font-size: 14px !important; line-height: 1.45 !important; }
-#tableContainer td .text-slate-100, #tableContainer td .text-slate-200, #tableContainer td .text-slate-300, #tableContainer td .text-slate-400, #tableContainer td .text-slate-500 {
-    color: #4d6278 !important;
-}
-#tableContainer td .text-cyan-200, #tableContainer td .text-cyan-300 { color: #3478ad !important; }
-#tableContainer td .text-emerald-300, #tableContainer td .text-emerald-400 { color: #397451 !important; }
-#tableBody tr { border-color: rgba(125,170,213,.22) !important; }
-#tableBody tr:nth-child(even) { background: rgba(234,245,255,.32) !important; }
-#tableBody tr:hover { background: rgba(204,231,255,.40) !important; }
-@media (max-width: 700px) {
-    #tableContainer th { font-size: 11px !important; }
-    #tableContainer td { font-size: 13px !important; }
-}
-#projectModal > div, #componentModal > div, #syncModal > div, #trashModal > div, #confirmModal > div {
-    background: rgba(255,255,255,.72) !important;
-    border-color: rgba(255,255,255,.88) !important;
-    color: #2d4359 !important;
-    box-shadow: 0 24px 70px rgba(52,91,128,.20) !important;
-    backdrop-filter: blur(28px) saturate(155%);
-    -webkit-backdrop-filter: blur(28px) saturate(155%);
-}
-#projectModal h2, #componentModal h2, #syncModal h2, #trashModal h2, #confirmModal h3 { color: #2d4359 !important; }
-#projectModal label, #componentModal label { color: #607990 !important; }
-#projectModal .border-b, #componentModal .border-b, #syncModal .border-b, #trashModal .border-b { border-color: rgba(125,170,213,.24) !important; }
-#photoDropzone, #emptyState { background: rgba(244,249,255,.74) !important; border-color: rgba(125,170,213,.30) !important; }
-#emptyState h3 { color: #2d4359 !important; }
-#trashCountBadge { background: rgba(225,239,253,.88) !important; color: #4d7398 !important; }
-#backupMenu { background: rgba(255,255,255,.68) !important; border-color: rgba(255,255,255,.88) !important; box-shadow: 0 16px 38px rgba(55,93,130,.16) !important; backdrop-filter: blur(28px) saturate(175%); -webkit-backdrop-filter: blur(28px) saturate(175%); }
-#backupMenu button, #backupMenu label { color: #405d78 !important; }
-#toastBanner { background: rgba(232,244,255,.78) !important; border-color: rgba(255,255,255,.86) !important; color: #365a78 !important; box-shadow: 0 12px 36px rgba(55,93,130,.18) !important; backdrop-filter: blur(26px) saturate(175%); -webkit-backdrop-filter: blur(26px) saturate(175%); }
-#lightboxModal { background: rgba(238,247,255,.94) !important; color: #2d4359 !important; }
-#lightboxModal button { background: rgba(255,255,255,.78) !important; color: #4a7ca8 !important; border-color: rgba(125,170,213,.35) !important; }
-#lightboxModal h3, #lightboxModal .text-slate-400 { color: #526e88 !important; }
-#mobileAppDock {
-    background: rgba(255,255,255,.62) !important;
-    border-color: rgba(255,255,255,.90) !important;
-    box-shadow: 0 16px 44px rgba(55,93,130,.22), inset 0 1px rgba(255,255,255,.98), inset 0 -1px rgba(107,162,210,.12) !important;
-    backdrop-filter: blur(32px) saturate(190%) !important;
-    -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
-}
-#mobileAppDock .dock-item { color: #627b92 !important; }
-#mobileAppDock .dock-item.active { color: #428ed0 !important; background: rgba(208,232,253,.62) !important; }
-#dockAddButton { background: linear-gradient(145deg, #83c2f5, #5599dc) !important; border-color: rgba(255,255,255,.85) !important; box-shadow: 0 8px 25px rgba(81,145,204,.30), inset 0 2px 5px rgba(255,255,255,.58) !important; }
-#dockAddButton svg { stroke: #fff !important; }
-#mobileToolsPanel {
-    background: rgba(255,255,255,.70) !important;
-    border-color: rgba(255,255,255,.88) !important;
-    box-shadow: 0 20px 60px rgba(52,91,128,.22) !important;
-    backdrop-filter: blur(30px) saturate(160%) !important;
-    -webkit-backdrop-filter: blur(30px) saturate(160%) !important;
-}
-#mobileToolsPanel .text-stone-50 { color: #2d4359 !important; }
-#mobileToolsPanel .text-amber-200\/70 { color: #6685a1 !important; }
-#mobileToolsPanel .mobile-tool { background: rgba(238,247,255,.78) !important; border-color: rgba(125,170,213,.28) !important; color: #435f79 !important; }
-#mobileToolsPanel .mobile-tool svg { color: #5599dc !important; }
-button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, :focus-visible {
-    outline-color: rgba(86,157,219,.52) !important;
-}
-::-webkit-scrollbar-track { background: #eff5fb !important; }
-::-webkit-scrollbar-thumb { background: #b7d2ea !important; border-color: #eff5fb !important; }
-</style>
-
 </head>
 <body class="min-h-screen flex flex-col">
 
     <!-- Top Navigation & Status Header -->
     <header class="frosted-header sticky top-0 z-30">
+        <div class="csm-hazard-bar"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
-            <!-- Brand & Sync Pill -->
+            <!-- Brand & Pochita Icon -->
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-xs">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="4" y="4" width="16" height="16" rx="3"></rect>
-                        <rect x="9" y="9" width="6" height="6" rx="1"></rect>
-                        <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                <div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-xs" title="Pochita Hardware Devil">
+                    <!-- Custom Pochita Mascot Icon -->
+                    <svg viewBox="0 0 64 64" width="34" height="34" fill="none">
+                        <!-- Chainsaw blade on forehead -->
+                        <path d="M30 22 L30 5 C30 3 34 3 34 5 L34 22 Z" fill="#94a3b8" stroke="#09090b" stroke-width="2"/>
+                        <path d="M28 8 L30 9 M28 13 L30 14 M28 18 L30 19 M36 8 L34 9 M36 13 L34 14 M36 18 L34 19" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Pochita Round Orange Body -->
+                        <ellipse cx="32" cy="40" rx="22" ry="18" fill="#ff5b19" stroke="#09090b" stroke-width="2.5"/>
+                        <!-- Cute Floppy Ears -->
+                        <path d="M13 30 C8 28 7 35 12 37" fill="#18181b"/>
+                        <path d="M51 30 C56 28 57 35 52 37" fill="#18181b"/>
+                        <!-- Big Expressive Eyes -->
+                        <circle cx="22" cy="36" r="4.5" fill="#09090b"/>
+                        <circle cx="21" cy="34.5" r="1.6" fill="#ffffff"/>
+                        <circle cx="42" cy="36" r="4.5" fill="#09090b"/>
+                        <circle cx="41" cy="34.5" r="1.6" fill="#ffffff"/>
+                        <!-- ':3' Mouth -->
+                        <path d="M27 43 Q29.5 46 32 43 Q34.5 46 37 43" stroke="#09090b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                        <!-- Tiny Paws -->
+                        <ellipse cx="22" cy="56" rx="4" ry="2.5" fill="#ea580c" stroke="#09090b" stroke-width="1.8"/>
+                        <ellipse cx="42" cy="56" rx="4" ry="2.5" fill="#ea580c" stroke="#09090b" stroke-width="1.8"/>
                     </svg>
                 </div>
                 <div>
@@ -547,7 +929,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                             <span id="syncLabel">Offline Cache</span>
                         </button>
                     </div>
-                    <p class="text-xs text-slate-500 font-medium mt-0.5">Competition Hardware Gallery &amp; Project BOM Comparator</p>
+                    <p class="text-xs text-slate-500 font-medium mt-0.5">Public Safety Hardware Division & Project BOM Comparator</p>
                 </div>
             </div>
 
@@ -564,7 +946,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 <!-- Add Project Button -->
                 <button type="button" onclick="openProjectModal()"
                     class="px-3 py-2 rounded-xl bg-indigo-50/90 hover:bg-indigo-100/80 border border-indigo-200/90 text-xs sm:text-sm font-semibold text-indigo-800 inline-flex items-center gap-1.5 transition cursor-pointer">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-600">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
                         <line x1="12" y1="11" x2="12" y2="17"></line>
                         <line x1="9" y1="14" x2="15" y2="14"></line>
@@ -575,7 +957,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 <!-- Google Sheets Sync Button -->
                 <button type="button" onclick="openSyncModal()"
                     class="px-3 py-2 rounded-xl bg-emerald-50/90 hover:bg-emerald-100/80 border border-emerald-200/90 text-xs sm:text-sm font-semibold text-emerald-800 inline-flex items-center gap-1.5 transition cursor-pointer">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-600">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
                     </svg>
                     <span>Google Sheets Sync</span>
@@ -585,7 +967,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 <div class="relative">
                     <button type="button" onclick="toggleBackupMenu()"
                         class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-xs sm:text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 transition cursor-pointer">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                             <polyline points="7 10 12 15 17 10"></polyline>
                             <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -594,10 +976,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                     </button>
                     <div id="backupMenu" class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-white border border-slate-200 shadow-lg py-1.5 z-40">
                         <button type="button" onclick="exportBackupJson()" class="w-full text-left px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2">
-                            <span>Export Projects &amp; BOM</span>
+                            <span>Export Projects & BOM</span>
                         </button>
                         <label class="w-full text-left px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
-                            <span>Import Projects &amp; BOM</span>
+                            <span>Import Projects & BOM</span>
                             <input type="file" accept=".json,application/json" class="hidden" onchange="importBackupJson(event)">
                         </label>
                         <div class="border-t border-slate-100 my-1"></div>
@@ -627,20 +1009,126 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     <!-- Main Workspace -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-        <!-- Robotic command-deck masthead -->
-        <section class="rb-command-hero" aria-label="RoboBOM command dashboard">
-            <div class="rb-hero-grid"></div>
-            <div class="rb-hero-copy">
-                <div class="rb-eyebrow"><span class="rb-pulse"></span> ENGINEERING WORKSPACE <span class="rb-eyebrow-divider">/</span> HARDWARE INTELLIGENCE</div>
-                <h2>ROBOTICS <span>COMMAND DECK</span></h2>
-                <p>Track components. Compare vendors. Engineer smarter builds.</p>
+        <!-- Chainsaw Man & Pochita Hero Masthead -->
+        <section class="csm-hero" aria-label="RoboBOM Chainsaw Man command dashboard">
+            <div class="csm-hero-halftone"></div>
+            <div class="csm-hero-slash"></div>
+
+            <div class="relative z-10">
+                <div class="csm-eyebrow">
+                    <span class="csm-rev-dot"></span>
+                    PUBLIC SAFETY DEVIL HUNTER DIVISION // SPECIAL BOM UNIT
+                </div>
+                <h2>CHAINSAW <span>HARDWARE DECK</span></h2>
+                <p>Rev the rip-cord on your builds. Track robot parts, compare vendor prices, and slash unnecessary BOM costs with Pochita.</p>
+                <div class="csm-hero-tags">
+                    <span class="csm-tag">⚡ POCHITA ENGINE: ONLINE</span>
+                    <span class="csm-tag">🪚 RIP-CORD PRICE SLASHER</span>
+                    <span class="csm-tag">🔥 MULTI-BUILD INVENTORY</span>
+                </div>
             </div>
-            <div class="rb-hero-mark" aria-hidden="true">
-                <div class="rb-orbit rb-orbit-a"></div><div class="rb-orbit rb-orbit-b"></div>
-                <div class="rb-chip"><svg viewBox="0 0 64 64" fill="none"><path d="M20 17h24v30H20z" stroke="currentColor" stroke-width="2"/><path d="M26 24h12v16H26z" stroke="currentColor" stroke-width="2"/><path d="M25 9v8m14-8v8M25 47v8m14-8v8M12 25h8m-8 14h8m24-14h8m-8 14h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg></div>
-                <span class="rb-hero-coord">RBM // SYS-01</span>
+
+            <!-- Custom Illustrated Chainsaw Man & Pochita Character Stage -->
+            <div class="csm-character-stage" aria-hidden="true">
+                <div class="csm-sfx-badge">VROOOOM!!</div>
+
+                <!-- Pochita Character Illustration -->
+                <svg class="csm-pochita-art" viewBox="0 0 180 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Top Chainsaw Blade -->
+                    <path d="M84 52 L84 14 C84 8 96 8 96 14 L96 52 Z" fill="#94a3b8" stroke="#09090b" stroke-width="3.5"/>
+                    <path d="M87 16 L93 16 L93 48 L87 48 Z" fill="#cbd5e1"/>
+                    <!-- Chainsaw Teeth -->
+                    <path d="M80 18 L84 20 M80 27 L84 29 M80 36 L84 38 M80 45 L84 47 M100 18 L96 20 M100 27 L96 29 M100 36 L96 38 M100 45 L96 47" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"/>
+                    <!-- Top Handlebar -->
+                    <path d="M52 60 C52 38 128 38 128 60" stroke="#27272a" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Pochita Chubby Orange Body -->
+                    <rect x="34" y="54" width="112" height="84" rx="42" fill="#ff5b19" stroke="#09090b" stroke-width="4"/>
+                    <!-- Belly Shading -->
+                    <path d="M46 112 C62 128 118 128 134 112" stroke="#ea580c" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+                    <!-- Black Dog Ears -->
+                    <path d="M40 70 C24 66 22 86 38 88 Z" fill="#18181b" stroke="#09090b" stroke-width="3"/>
+                    <path d="M140 70 C156 66 158 86 142 88 Z" fill="#18181b" stroke="#09090b" stroke-width="3"/>
+                    <!-- Big Cute Eyes -->
+                    <circle cx="66" cy="86" r="11" fill="#09090b"/>
+                    <circle cx="63" cy="82" r="3.8" fill="#ffffff"/>
+                    <circle cx="114" cy="86" r="11" fill="#09090b"/>
+                    <circle cx="111" cy="82" r="3.8" fill="#ffffff"/>
+                    <!-- Cute ':3' Mouth & Happy Tongue -->
+                    <path d="M84 106 Q90 116 96 106 Z" fill="#fb7185" stroke="#09090b" stroke-width="2.5"/>
+                    <path d="M77 101 Q83.5 109 90 101 Q96.5 109 103 101" stroke="#09090b" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                    <!-- Stubby Legs -->
+                    <rect x="56" y="130" width="18" height="16" rx="8" fill="#ff5b19" stroke="#09090b" stroke-width="3.5"/>
+                    <rect x="106" y="130" width="18" height="16" rx="8" fill="#ff5b19" stroke="#09090b" stroke-width="3.5"/>
+                    <!-- Pull-Cord Ring Tail -->
+                    <path d="M146 106 L158 106" stroke="#18181b" stroke-width="4"/>
+                    <polygon points="158,98 172,106 158,114" fill="none" stroke="#e4e4e7" stroke-width="3.5"/>
+                </svg>
+
+                <!-- Chainsaw Man (Denji Devil Form) Illustration -->
+                <svg class="csm-denji-art" viewBox="0 0 280 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Background Energy Aura -->
+                    <circle cx="155" cy="125" r="95" fill="url(#csmAura)" opacity="0.55"/>
+                    <defs>
+                        <radialGradient id="csmAura" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ff5b19"/>
+                            <stop offset="100%" stop-color="#ff5b19" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Left Arm Chainsaw Blade -->
+                    <g transform="rotate(-24 195 155)">
+                        <rect x="175" y="142" width="115" height="22" rx="11" fill="#94a3b8" stroke="#09090b" stroke-width="3.5"/>
+                        <line x1="185" y1="153" x2="278" y2="153" stroke="#475569" stroke-width="3"/>
+                        <!-- Saw Teeth -->
+                        <path d="M185 138 L190 142 M200 138 L205 142 M215 138 L220 142 M230 138 L235 142 M245 138 L250 142 M260 138 L265 142 M275 138 L280 142" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M185 168 L190 164 M200 168 L205 164 M215 168 L220 164 M230 168 L235 164 M245 168 L250 164 M260 168 L265 164 M275 168 L280 164" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Acid Green Devil Splatter -->
+                        <path d="M210 140 Q225 132 238 141" stroke="#a3e635" stroke-width="3.5" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Public Safety White Shirt & Black Tie Torso -->
+                    <path d="M92 248 L104 162 L188 162 L204 248 Z" fill="#f1f5f9" stroke="#09090b" stroke-width="4"/>
+                    <!-- Shirt Collar -->
+                    <polygon points="122,162 146,184 134,194 114,172" fill="#e2e8f0" stroke="#09090b" stroke-width="3"/>
+                    <polygon points="170,162 146,184 158,194 178,172" fill="#e2e8f0" stroke="#09090b" stroke-width="3"/>
+                    <!-- Flying Black Tie -->
+                    <path d="M142 182 L152 182 L166 234 L148 246 L134 232 Z" fill="#18181b" stroke="#09090b" stroke-width="3"/>
+                    <!-- Chest Rip-Cord Starter -->
+                    <circle cx="132" cy="206" r="6" fill="#ff5b19" stroke="#09090b" stroke-width="2.5"/>
+
+                    <!-- Chainsaw Head Helmet (Iconic Orange & Steel) -->
+                    <g transform="rotate(-6 145 110)">
+                        <!-- Top Roll-Cage Handlebar -->
+                        <path d="M116 74 L126 42 L182 48 L188 76" fill="none" stroke="#18181b" stroke-width="7" stroke-linejoin="round"/>
+                        <!-- Head Chainsaw Blade Protruding Forward -->
+                        <path d="M135 88 L35 66 C24 64 22 82 33 85 L132 108 Z" fill="#94a3b8" stroke="#09090b" stroke-width="4"/>
+                        <line x1="125" y1="96" x2="36" y2="76" stroke="#e2e8f0" stroke-width="3"/>
+                        <!-- Head Blade Teeth -->
+                        <path d="M42 63 L46 67 M58 66 L62 70 M74 70 L78 74 M90 73 L94 77 M106 77 L110 81 M122 81 L126 85" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M40 89 L44 86 M56 93 L60 90 M72 97 L76 94 M88 100 L92 97 M104 104 L108 101" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+
+                        <!-- Orange Helmet Casing -->
+                        <path d="M104 82 C112 62 178 58 192 84 L196 134 C178 148 122 146 102 128 Z" fill="#ff5b19" stroke="#09090b" stroke-width="4"/>
+                        <!-- Helmet Vents -->
+                        <line x1="164" y1="82" x2="184" y2="82" stroke="#09090b" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="164" y1="91" x2="184" y2="91" stroke="#09090b" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="164" y1="100" x2="184" y2="100" stroke="#09090b" stroke-width="3.5" stroke-linecap="round"/>
+
+                        <!-- Glowing Eyes -->
+                        <polygon points="118,92 144,98 122,105" fill="#fef08a" stroke="#09090b" stroke-width="2.5"/>
+
+                        <!-- Jagged Steel Jaw & Razor Teeth -->
+                        <path d="M104 114 L154 114 L162 144 L112 142 Z" fill="#27272a" stroke="#09090b" stroke-width="3.5"/>
+                        <polygon points="110,115 116,127 122,115 128,127 134,115 140,127 146,115 152,127" fill="#ffffff"/>
+                        <polygon points="113,141 119,129 125,141 131,129 137,141 143,129 149,141" fill="#ffffff"/>
+                    </g>
+                </svg>
             </div>
-            <div class="rb-hero-foot"><span>BUILD STATUS <b>MONITORING</b></span><span>INVENTORY &amp; PROCUREMENT SYSTEM</span></div>
+
+            <div class="csm-hero-foot">
+                <span>CHAINSAW ENGINE <b>REVVED & READY</b></span>
+                <span>PUBLIC SAFETY SPECIAL DIVISION 4 // BOM TRACKER</span>
+            </div>
         </section>
 
         <!-- BOM Summary KPI Cards -->
@@ -669,7 +1157,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 <p class="text-xs font-semibold text-slate-500">Max Potential Savings</p>
                 <div class="mt-1.5 flex items-baseline gap-2">
                     <span id="kpiSavingsAmount" class="text-2xl font-bold text-emerald-600">₹0</span>
-                    <span id="kpiSavingsPercent" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">0%</span>
+                    <span id="kpiSavingsPercent" class="px-2 py-0.5 rounded-full text-[11px] font-semibold text-emerald-700 border border-emerald-200/80">0%</span>
                 </div>
                 <p class="text-[11px] text-slate-400 mt-0.5">By cherry-picking best stores</p>
             </div>
@@ -754,14 +1242,20 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
         <!-- Empty State -->
         <section id="emptyState" class="hidden frosted-panel rounded-3xl p-10 text-center space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <!-- Pochita Empty State Mascot -->
+            <div class="w-16 h-16 rounded-2xl bg-orange-500/15 border border-orange-500/40 flex items-center justify-center mx-auto">
+                <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+                    <path d="M30 22 L30 5 C30 3 34 3 34 5 L34 22 Z" fill="#94a3b8" stroke="#09090b" stroke-width="2"/>
+                    <ellipse cx="32" cy="40" rx="22" ry="18" fill="#ff5b19" stroke="#09090b" stroke-width="2.5"/>
+                    <circle cx="22" cy="36" r="4" fill="#09090b"/>
+                    <circle cx="21" cy="34.5" r="1.4" fill="#ffffff"/>
+                    <circle cx="42" cy="36" r="4" fill="#09090b"/>
+                    <circle cx="41" cy="34.5" r="1.4" fill="#ffffff"/>
+                    <path d="M27 43 Q29.5 46 32 43 Q34.5 46 37 43" stroke="#09090b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
                 </svg>
             </div>
-            <h3 class="text-base font-bold text-slate-900">No components in this view yet</h3>
-            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Add a component to this project with multi-angle hardware photos, engineering specs, and store price quotes.</p>
+            <h3 class="text-base font-bold text-slate-900">Pochita found no parts in this view yet!</h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Pull the rip-cord and add a component with multi-angle hardware photos, engineering specs, and store price quotes.</p>
             <div class="pt-1 flex items-center justify-center gap-2">
                 <button type="button" onclick="openComponentModal()"
                     class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
@@ -799,10 +1293,29 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         </section>
     </main>
 
+    <!-- Floating Pochita Companion Pill -->
+    <div id="pochitaCompanion" onclick="openComponentModal()" title="Click to add a new part with Pochita!">
+        <svg viewBox="0 0 64 64" fill="none">
+            <path d="M30 22 L30 5 C30 3 34 3 34 5 L34 22 Z" fill="#94a3b8" stroke="#09090b" stroke-width="2"/>
+            <ellipse cx="32" cy="40" rx="22" ry="18" fill="#ff5b19" stroke="#09090b" stroke-width="2.5"/>
+            <path d="M13 30 C8 28 7 35 12 37" fill="#18181b"/>
+            <path d="M51 30 C56 28 57 35 52 37" fill="#18181b"/>
+            <circle cx="22" cy="36" r="4.2" fill="#09090b"/>
+            <circle cx="21" cy="34.5" r="1.5" fill="#ffffff"/>
+            <circle cx="42" cy="36" r="4.2" fill="#09090b"/>
+            <circle cx="41" cy="34.5" r="1.5" fill="#ffffff"/>
+            <path d="M27 43 Q29.5 46 32 43 Q34.5 46 37 43" stroke="#09090b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div>
+            <div class="pochita-text">Pochita Helper</div>
+            <div class="pochita-sub">+ Pull cord to add part</div>
+        </div>
+    </div>
+
     <!-- ======================================================================
          ADD / EDIT PROJECT MODAL
          ====================================================================== -->
-    <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/75 backdrop-blur-xs">
         <div class="bg-white/95 backdrop-blur-2xl border border-slate-200 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between">
                 <div>
@@ -835,14 +1348,14 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1.5">Project Tag Color</label>
                     <div id="projectColorPicker" class="flex items-center gap-2.5">
-                        <button type="button" data-color="#4f46e5" onclick="selectProjectColor('#4f46e5')" class="color-swatch w-7 h-7 rounded-full bg-indigo-600 ring-2 ring-offset-2 ring-slate-900 cursor-pointer"></button>
-                        <button type="button" data-color="#059669" onclick="selectProjectColor('#059669')" class="color-swatch w-7 h-7 rounded-full bg-emerald-600 cursor-pointer"></button>
+                        <button type="button" data-color="#ff5b19" onclick="selectProjectColor('#ff5b19')" class="color-swatch w-7 h-7 rounded-full bg-orange-600 ring-2 ring-offset-2 ring-orange-400 cursor-pointer"></button>
+                        <button type="button" data-color="#dc2626" onclick="selectProjectColor('#dc2626')" class="color-swatch w-7 h-7 rounded-full bg-red-600 cursor-pointer"></button>
+                        <button type="button" data-color="#84cc16" onclick="selectProjectColor('#84cc16')" class="color-swatch w-7 h-7 rounded-full bg-lime-500 cursor-pointer"></button>
+                        <button type="button" data-color="#f59e0b" onclick="selectProjectColor('#f59e0b')" class="color-swatch w-7 h-7 rounded-full bg-amber-500 cursor-pointer"></button>
+                        <button type="button" data-color="#4f46e5" onclick="selectProjectColor('#4f46e5')" class="color-swatch w-7 h-7 rounded-full bg-indigo-600 cursor-pointer"></button>
                         <button type="button" data-color="#0284c7" onclick="selectProjectColor('#0284c7')" class="color-swatch w-7 h-7 rounded-full bg-sky-600 cursor-pointer"></button>
-                        <button type="button" data-color="#d97706" onclick="selectProjectColor('#d97706')" class="color-swatch w-7 h-7 rounded-full bg-amber-600 cursor-pointer"></button>
-                        <button type="button" data-color="#e11d48" onclick="selectProjectColor('#e11d48')" class="color-swatch w-7 h-7 rounded-full bg-rose-600 cursor-pointer"></button>
-                        <button type="button" data-color="#334155" onclick="selectProjectColor('#334155')" class="color-swatch w-7 h-7 rounded-full bg-slate-700 cursor-pointer"></button>
                     </div>
-                    <input type="hidden" id="projectColorInput" value="#4f46e5">
+                    <input type="hidden" id="projectColorInput" value="#ff5b19">
                 </div>
 
                 <div class="pt-2 border-t border-slate-200/80 flex items-center justify-end gap-2">
@@ -862,13 +1375,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     <!-- ======================================================================
          ADD / EDIT COMPONENT MODAL (EXACT 6 REQUESTED SECTIONS)
          ====================================================================== -->
-    <div id="componentModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-4 bg-slate-900/40 backdrop-blur-xs">
+    <div id="componentModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-4 bg-slate-900/75 backdrop-blur-xs">
         <div class="bg-white/95 backdrop-blur-2xl border border-slate-200 rounded-3xl shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
             <!-- Modal Header -->
             <div class="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between">
                 <div>
                     <h2 id="componentModalTitle" class="text-base sm:text-lg font-bold text-slate-900">Add Component</h2>
-                    <p class="text-xs text-slate-500">Assign to a project, attach multi-angle photos &amp; compare store quotes</p>
+                    <p class="text-xs text-slate-500">Assign to a project, attach multi-angle photos & compare store quotes</p>
                 </div>
                 <button type="button" onclick="closeComponentModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -908,7 +1421,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                     <div class="flex items-center justify-between gap-2">
                         <label for="compProjectSelect" class="block text-xs font-bold text-slate-800">3. Project in which it's going to be used *</label>
                         <button type="button" onclick="toggleInlineNewProject()"
-                            class="text-xs font-semibold text-indigo-700 hover:text-indigo-900 inline-flex items-center gap-1 cursor-pointer">
+                            class="text-xs font-semibold text-orange-400 hover:text-orange-300 inline-flex items-center gap-1 cursor-pointer">
                             <span>+ New Project</span>
                         </button>
                     </div>
@@ -924,7 +1437,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                             class="flex-1 px-3 py-2 rounded-xl bg-white border border-indigo-200 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-indigo-500">
                         <button type="button" onclick="createInlineProjectAndSelect()"
                             class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer">
-                            Create &amp; Select
+                            Create & Select
                         </button>
                     </div>
                 </div>
@@ -959,7 +1472,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                         class="border-2 border-dashed border-slate-300/90 hover:border-slate-400 rounded-xl p-4 text-center text-xs text-slate-500 transition cursor-pointer"
                         onclick="this.querySelector('input').click()">
                         <input type="file" accept="image/*" multiple class="hidden" onchange="handleModalPhotoFiles(event)">
-                        <p id="photoDropText">Drag &amp; drop multiple component photos here, or click to browse</p>
+                        <p id="photoDropText">Drag & drop multiple component photos here, or click to browse</p>
                     </div>
 
                     <!-- Optional External Image URL Adder -->
@@ -1070,19 +1583,19 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     <!-- ======================================================================
          GOOGLE SHEETS & GOOGLE DRIVE SYNC MODAL
          ====================================================================== -->
-    <div id="syncModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div id="syncModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/75 backdrop-blur-xs">
         <div class="bg-white/95 backdrop-blur-2xl border border-slate-200 rounded-3xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
             <!-- Modal Header -->
             <div class="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <div class="w-9 h-9 rounded-2xl bg-orange-500/20 text-orange-400 flex items-center justify-center">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
                         </svg>
                     </div>
                     <div>
-                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Google Sheets &amp; Drive Sync</h2>
-                        <p class="text-xs text-slate-500">Sync BOM rows to Google Sheets &amp; upload component photos to Google Drive</p>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Google Sheets & Drive Sync</h2>
+                        <p class="text-xs text-slate-500">Sync BOM rows to Google Sheets & upload component photos to Google Drive</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeSyncModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer">
@@ -1111,14 +1624,14 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 <div class="space-y-3">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">One-time administrator setup</h3>
 
-                    <div class="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-xs text-amber-900 leading-relaxed">
+                    <div class="rounded-xl border border-orange-500/35 bg-orange-500/10 px-3.5 py-3 text-xs text-orange-200 leading-relaxed">
                         <strong>Deployment security:</strong> The simple Apps Script setup below requires an endpoint accessible to the app. Anyone who obtains that endpoint URL may be able to read or change the connected sheet. Do not use it for confidential data or expose the URL in a public repository. For a multi-user or sensitive deployment, put an authenticated backend in front of Google Sheets.
                     </div>
                     <ol class="text-xs text-slate-600 space-y-1.5 list-decimal list-inside bg-white border border-slate-200/90 rounded-2xl p-4 leading-relaxed">
                         <li>Open the Google Sheet already connected to RoboBOM and choose <strong class="text-slate-900">Extensions → Apps Script</strong>.</li>
                         <li>Use the supplied <strong class="text-slate-900">Code.gs</strong> backend file in that Apps Script project.</li>
                         <li>Click <strong class="text-slate-900">Deploy → New deployment</strong>, choose <strong class="text-slate-900">Web app</strong>, set <em>Execute as:</em> <strong class="text-slate-900">Me</strong> and <em>Who has access:</em> <strong class="text-slate-900">Anyone</strong>.</li>
-                        <li>Authorize Sheets &amp; Drive access. Set your Web App URL once in <code>ROBOBOM_API_URL</code> in the HTML source, then publish. Visitors do not configure a URL.</li>
+                        <li>Authorize Sheets & Drive access. Set your Web App URL once in <code>ROBOBOM_API_URL</code> in the HTML source, then publish. Visitors do not configure a URL.</li>
                     </ol>
                 </div>
             </div>
@@ -1126,10 +1639,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     </div>
 
     <!-- Trash / Recovery Modal -->
-    <div id="trashModal" class="hidden fixed inset-0 z-50 items-center justify-center p-3 sm:p-5 bg-slate-950/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="trashModalTitle">
+    <div id="trashModal" class="hidden fixed inset-0 z-50 items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="trashModalTitle">
       <div class="w-full max-w-2xl max-h-[88vh] overflow-hidden rounded-[28px] bg-white shadow-2xl border border-white/70 flex flex-col">
-        <div class="px-5 sm:px-7 py-5 border-b border-slate-100 flex items-start justify-between gap-4 bg-gradient-to-r from-amber-50 to-white">
-          <div><p class="text-[10px] uppercase tracking-[.22em] font-bold text-amber-700">Recovery centre</p><h2 id="trashModalTitle" class="mt-1 text-xl font-bold tracking-tight text-slate-950">Recently deleted</h2><p class="mt-1 text-xs text-slate-500">Restore records or permanently remove them.</p></div>
+        <div class="px-5 sm:px-7 py-5 border-b border-slate-100 flex items-start justify-between gap-4">
+          <div><p class="text-[10px] uppercase tracking-[.22em] font-bold text-orange-400">Recovery centre</p><h2 id="trashModalTitle" class="mt-1 text-xl font-bold tracking-tight text-slate-950">Recently deleted</h2><p class="mt-1 text-xs text-slate-500">Restore records or permanently remove them.</p></div>
           <button type="button" onclick="closeTrashModal()" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-50" aria-label="Close trash">✕</button>
         </div>
         <div id="trashItemsList" class="p-4 sm:p-6 overflow-y-auto space-y-3"><div class="text-sm text-slate-500 text-center py-10">Trash is empty.</div></div>
@@ -1138,14 +1651,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     </div>
 
     <!-- Branded confirmation dialog -->
-    <div id="confirmModal" class="hidden fixed inset-0 z-[60] items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div id="confirmModal" class="hidden fixed inset-0 z-[60] items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
       <div class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-slate-100">
-        <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl">!</div>
+        <div class="w-11 h-11 rounded-2xl bg-red-500/20 text-red-400 flex items-center justify-center text-xl font-bold">!</div>
         <h3 id="confirmTitle" class="mt-4 text-lg font-bold text-slate-950">Are you sure?</h3><p id="confirmMessage" class="mt-2 text-sm leading-6 text-slate-600">This action cannot be undone.</p>
         <div class="mt-6 flex justify-end gap-2"><button type="button" onclick="resolveConfirmation(false)" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button><button id="confirmAcceptBtn" type="button" onclick="resolveConfirmation(true)" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700">Move to Trash</button></div>
       </div>
     </div>
-
 
     <!-- Native-feel mobile navigation dock -->
     <nav id="mobileAppDock" aria-label="Main navigation">
@@ -1166,7 +1678,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     <div id="mobileToolsSheet" aria-hidden="true">
       <div id="mobileToolsBackdrop" onclick="toggleMobileTools(false)"></div>
       <section id="mobileToolsPanel" role="dialog" aria-modal="true" aria-label="More tools">
-        <div class="flex items-center justify-between"><div><div class="text-[10px] uppercase tracking-[.2em] text-amber-200/70 font-bold">RoboBOM controls</div><div class="text-lg font-semibold text-stone-50 mt-1">Workspace tools</div></div><button type="button" onclick="toggleMobileTools(false)" class="w-9 h-9 rounded-full border border-white/15 bg-white/5 text-stone-100">×</button></div>
+        <div class="flex items-center justify-between"><div><div class="text-[10px] uppercase tracking-[.2em] text-orange-400 font-bold">Public Safety Controls</div><div class="text-lg font-semibold text-stone-50 mt-1">Workspace tools</div></div><button type="button" onclick="toggleMobileTools(false)" class="w-9 h-9 rounded-full border border-white/15 bg-white/5 text-stone-100">×</button></div>
         <div class="mobile-tool-grid">
           <button class="mobile-tool" onclick="toggleMobileTools(false);openProjectModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h7l2 2h9v10H3z"/><path d="M12 11v5M9.5 13.5h5"/></svg><span>Add Project</span></button>
           <button class="mobile-tool" onclick="toggleMobileTools(false);openTrashModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg><span>Trash</span></button>
@@ -1232,30 +1744,28 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">',
                 '<defs>',
                 '<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">',
-                '<path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e2e8f0" stroke-width="1"/>',
+                '<path d="M 32 0 L 0 0 0 32" fill="none" stroke="#27272a" stroke-width="1"/>',
                 '</pattern>',
                 '</defs>',
-                '<rect width="800" height="500" fill="#f8fafc"/>',
+                '<rect width="800" height="500" fill="#121216"/>',
                 '<rect width="800" height="500" fill="url(#grid)"/>',
-                '<rect x="170" y="95" width="460" height="270" rx="22" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>',
-                '<rect x="195" y="120" width="410" height="220" rx="14" fill="#0f172a"/>',
-                '<circle cx="195" cy="120" r="9" fill="#cbd5e1"/>',
-                '<circle cx="605" cy="120" r="9" fill="#cbd5e1"/>',
-                '<circle cx="195" cy="340" r="9" fill="#cbd5e1"/>',
-                '<circle cx="605" cy="340" r="9" fill="#cbd5e1"/>',
-                '<rect x="295" y="165" width="210" height="120" rx="12" fill="' + accentColor + '" opacity="0.22" stroke="' + accentColor + '" stroke-width="2.5"/>',
+                '<rect x="170" y="95" width="460" height="270" rx="22" fill="#18181b" stroke="#ff5b19" stroke-width="4"/>',
+                '<rect x="195" y="120" width="410" height="220" rx="14" fill="#09090b"/>',
+                '<circle cx="195" cy="120" r="9" fill="#ff5b19"/>',
+                '<circle cx="605" cy="120" r="9" fill="#ff5b19"/>',
+                '<circle cx="195" cy="340" r="9" fill="#ff5b19"/>',
+                '<circle cx="605" cy="340" r="9" fill="#ff5b19"/>',
+                '<rect x="295" y="165" width="210" height="120" rx="12" fill="#ff5b19" opacity="0.18" stroke="#ff5b19" stroke-width="2.5"/>',
                 '<text x="400" y="220" fill="#f8fafc" font-family="sans-serif" font-size="22" font-weight="700" text-anchor="middle">' + title + '</text>',
-                '<text x="400" y="250" fill="#94a3b8" font-family="sans-serif" font-size="14" font-weight="600" text-anchor="middle">' + subtitle + '</text>',
-                '<rect x="215" y="378" width="165" height="36" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>',
-                '<text x="297" y="401" fill="#334155" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">' + pinLabelA + '</text>',
-                '<rect x="420" y="378" width="165" height="36" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>',
-                '<text x="502" y="401" fill="#334155" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">' + pinLabelB + '</text>',
+                '<text x="400" y="250" fill="#ff9966" font-family="sans-serif" font-size="14" font-weight="600" text-anchor="middle">' + subtitle + '</text>',
+                '<rect x="215" y="378" width="165" height="36" rx="10" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>',
+                '<text x="297" y="401" fill="#e4e4e7" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">' + pinLabelA + '</text>',
+                '<rect x="420" y="378" width="165" height="36" rx="10" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>',
+                '<text x="502" y="401" fill="#a3e635" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">' + pinLabelB + '</text>',
                 '</svg>'
             ].join('');
             return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
         }
-
-        // No demo records are bundled. New installations start with an empty workspace.
 
         /* ==========================================================================
            READY-TO-PASTE GOOGLE APPS SCRIPT BACKEND CODE (PROJECTS + COMPONENTS)
@@ -1321,8 +1831,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             "      const bytes = Utilities.base64Decode(parts[1]);",
             "      const fileName = \"robobom_\" + compId + \"_\" + Date.now() + \"_\" + index + \".\" + ext;",
             "      const file = folder.createFile(Utilities.newBlob(bytes, mimeType, fileName));",
-            "      // Public image setting selected for this deployment: anyone with the link can view.",
-            "      // This does NOT make the spreadsheet itself public.",
             "      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);",
             "      return \"https://drive.google.com/thumbnail?id=\" + file.getId() + \"&sz=w1200\";",
             "    }",
@@ -1336,7 +1844,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             "  const seen = {};",
             "  photos.forEach(function(photoUrl) {",
             "    if (typeof photoUrl !== \"string\") return;",
-            "    // Only delete files hosted on Google Drive; leave pasted external URLs alone.",
             "    let fileId = \"\";",
             "    const queryMatch = photoUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);",
             "    const pathMatch = photoUrl.match(/\\/file\\/d\\/([a-zA-Z0-9_-]+)/);",
@@ -1344,7 +1851,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             "    else if (pathMatch) fileId = pathMatch[1];",
             "    if (!fileId || seen[fileId]) return;",
             "    seen[fileId] = true;",
-            "    // If Drive refuses access, throw so the component row remains and deletion can be retried.",
             "    const file = DriveApp.getFileById(fileId);",
             "    if (!file.isTrashed()) {",
             "      file.setTrashed(true);",
@@ -1374,7 +1880,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             "              id: String(r[0]),",
             "              name: String(r[1] || \"Untitled Project\"),",
             "              notes: String(r[2] || \"\"),",
-            "              color: String(r[3] || \"#4f46e5\"),",
+            "              color: String(r[3] || \"#ff5b19\"),",
             "              createdAt: Number(r[4]) || Date.now()",
             "            };",
             "          })",
@@ -1445,7 +1951,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             "        const values = sheet.getRange(rowNumber, 1, 1, isProject ? PROJ_HEADERS.length : COMP_HEADERS.length).getValues()[0];",
             "        let record;",
             "        if (isProject) {",
-            "          record = { id: String(values[0]), name: String(values[1] || \"Untitled Project\"), notes: String(values[2] || \"\"), color: String(values[3] || \"#4f46e5\"), createdAt: Number(values[4]) || Date.now() };",
+            "          record = { id: String(values[0]), name: String(values[1] || \"Untitled Project\"), notes: String(values[2] || \"\"), color: String(values[3] || \"#ff5b19\"), createdAt: Number(values[4]) || Date.now() };",
             "        } else {",
             "          let stores = [], photos = [];",
             "          try { stores = JSON.parse(values[5] || \"[]\"); } catch (err) {}",
@@ -1486,7 +1992,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             "      return jsonOutput_({ ok: true, deletedPhotos: deletedPhotos });",
             "    }",
             "",
-            "    // Backward compatibility for older clients still sending hard-delete actions.",
             "    if (action === \"delete\" || action === \"delete_component\") {",
             "      const idx = compIds.indexOf(String(payload.id || \"\"));",
             "      if (idx !== -1) {",
@@ -1540,7 +2045,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             "    id,",
             "    String(proj.name || \"Untitled Project\"),",
             "    String(proj.notes || \"\"),",
-            "    String(proj.color || \"#4f46e5\"),",
+            "    String(proj.color || \"#ff5b19\"),",
             "    Number(proj.createdAt) || Date.now()",
             "  ];",
             "  const idx = ids.indexOf(id);",
@@ -1691,7 +2196,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 id: String(raw.id || ('proj-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6))),
                 name: String(raw.name || 'General Build'),
                 notes: String(raw.notes || ''),
-                color: String(raw.color || '#4f46e5'),
+                color: String(raw.color || '#ff5b19'),
                 createdAt: Number(raw.createdAt) || Date.now()
             };
         }
@@ -1719,7 +2224,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         }
 
         function ensureProjectsForExistingComponents() {
-            const palette = ['#4f46e5', '#059669', '#0284c7', '#d97706', '#e11d48'];
+            const palette = ['#ff5b19', '#dc2626', '#84cc16', '#f59e0b', '#4f46e5'];
             components.forEach((comp, idx) => {
                 const name = (comp.projectName || 'General Build').trim();
                 let proj = projects.find(p => p.id === comp.projectId || p.name.toLowerCase() === name.toLowerCase());
@@ -1772,7 +2277,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             const dot = document.getElementById('toastDot');
             const msg = document.getElementById('toastMessage');
             msg.textContent = message;
-            dot.className = isError ? 'w-2 h-2 rounded-full bg-rose-400' : 'w-2 h-2 rounded-full bg-emerald-400';
+            dot.className = isError ? 'w-2 h-2 rounded-full bg-rose-400' : 'w-2 h-2 rounded-full bg-lime-400';
             banner.classList.remove('hidden');
             clearTimeout(window.__toastTimer);
             window.__toastTimer = setTimeout(() => {
@@ -1809,12 +2314,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 document.getElementById('editProjectId').value = proj.id;
                 document.getElementById('projectNameInput').value = proj.name;
                 document.getElementById('projectNotesInput').value = proj.notes || '';
-                selectProjectColor(proj.color || '#4f46e5');
+                selectProjectColor(proj.color || '#ff5b19');
             } else {
                 document.getElementById('projectModalTitle').textContent = 'Create New Project';
                 document.getElementById('editProjectId').value = '';
                 document.getElementById('projectForm').reset();
-                selectProjectColor('#4f46e5');
+                selectProjectColor('#ff5b19');
             }
             modal.classList.remove('hidden');
             setTimeout(() => document.getElementById('projectNameInput').focus(), 40);
@@ -1829,9 +2334,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             const buttons = document.querySelectorAll('#projectColorPicker .color-swatch');
             buttons.forEach(btn => {
                 if (btn.getAttribute('data-color') === hexColor) {
-                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-slate-900');
+                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-orange-400');
                 } else {
-                    btn.classList.remove('ring-2', 'ring-offset-2', 'ring-slate-900');
+                    btn.classList.remove('ring-2', 'ring-offset-2', 'ring-orange-400');
                 }
             });
         }
@@ -1841,7 +2346,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             const editId = document.getElementById('editProjectId').value;
             const name = document.getElementById('projectNameInput').value.trim();
             const notes = document.getElementById('projectNotesInput').value.trim();
-            const color = document.getElementById('projectColorInput').value || '#4f46e5';
+            const color = document.getElementById('projectColorInput').value || '#ff5b19';
 
             if (!name) return;
 
@@ -1853,7 +2358,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                     proj.color = color;
                     await idbPutIn(STORE_PROJECTS, proj);
 
-                    // Update denormalized projectName on components in this project
                     for (const comp of components) {
                         if (comp.projectId === proj.id) {
                             comp.projectName = proj.name;
@@ -1954,7 +2458,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 html += '<button type="button" onclick="selectProjectFilter(\'' + escapeHtml(proj.id) + '\')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer inline-flex items-center gap-1.5 ' +
                     (active ? 'bg-slate-900 text-white shadow-2xs' : 'bg-slate-100 hover:bg-slate-200/80 text-slate-700') +
                     '">' +
-                    '<span class="w-2 h-2 rounded-full shrink-0" style="background-color:' + escapeHtml(proj.color || '#4f46e5') + '"></span>' +
+                    '<span class="w-2 h-2 rounded-full shrink-0" style="background-color:' + escapeHtml(proj.color || '#ff5b19') + '"></span>' +
                     '<span>' + escapeHtml(proj.name) + '</span>' +
                     '<span class="opacity-75">(' + count + ' · ' + formatMoney(projTotal) + ')</span>' +
                     '</button>';
@@ -1962,7 +2466,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
             container.innerHTML = html;
 
-            // Update active project banner
             const banner = document.getElementById('activeProjectBanner');
             if (selectedProjectId === 'ALL') {
                 banner.classList.add('hidden');
@@ -1970,7 +2473,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 const activeProj = getProjectById(selectedProjectId);
                 if (activeProj) {
                     banner.classList.remove('hidden');
-                    document.getElementById('activeProjectDot').style.backgroundColor = activeProj.color || '#4f46e5';
+                    document.getElementById('activeProjectDot').style.backgroundColor = activeProj.color || '#ff5b19';
                     document.getElementById('activeProjectName').textContent = activeProj.name;
                     document.getElementById('activeProjectDesc').textContent = activeProj.notes ? ('— ' + activeProj.notes) : '';
                 } else {
@@ -2004,7 +2507,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             document.getElementById('kpiOptimalTotal').textContent = formatMoney(optimalSum);
             document.getElementById('kpiHighestTotal').textContent = formatMoney(highestSum);
             document.getElementById('kpiSavingsAmount').textContent = formatMoney(savings);
-            document.getElementById('kpiSavingsPercent').textContent = savingsPct + '% saved';
+            document.getElementById('kpiSavingsPercent').textContent = savingsPct + '% slashed';
         }
 
         function renderDashboard() {
@@ -2042,12 +2545,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
             filtered.forEach(comp => {
                 const proj = getProjectById(comp.projectId);
-                const projColor = proj ? proj.color : '#4f46e5';
+                const projColor = proj ? proj.color : '#ff5b19';
                 const projLabel = proj ? proj.name : (comp.projectName || 'General Build');
 
                 const photos = comp.photos && comp.photos.length > 0
                     ? comp.photos
-                    : [createHardwareDiagramDataUri(comp.name.slice(0, 18), projLabel.toUpperCase(), '#64748b', 'NO PHOTO UPLOADED', 'CLICK EDIT TO ADD')];
+                    : [createHardwareDiagramDataUri(comp.name.slice(0, 18), projLabel.toUpperCase(), '#ff5b19', 'NO PHOTO UPLOADED', 'CLICK EDIT TO ADD')];
                 const activeIdx = Math.min(cardSlideIndex[comp.id] || 0, photos.length - 1);
                 const activePhoto = photos[activeIdx];
 
@@ -2056,12 +2559,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 const highestPrice = sortedStores.length > 0 ? sortedStores[sortedStores.length - 1].price : 0;
                 const unitSavings = Math.max(0, highestPrice - lowestPrice);
 
-                // Thumbnail switcher strip
                 let thumbsHtml = '';
                 if (photos.length > 1) {
                     thumbsHtml = '<div class="flex items-center gap-1.5 px-3 py-2 bg-slate-50/90 border-b border-slate-200/70 overflow-x-auto no-scrollbar">';
                     photos.forEach((src, idx) => {
-                        const ringClass = idx === activeIdx ? 'ring-2 ring-slate-900 opacity-100' : 'opacity-65 hover:opacity-100';
+                        const ringClass = idx === activeIdx ? 'ring-2 ring-orange-500 opacity-100' : 'opacity-65 hover:opacity-100';
                         thumbsHtml += '<button type="button" onclick="switchCardPhoto(\'' + comp.id + '\', ' + idx + ')" class="w-10 h-7 rounded-lg overflow-hidden border border-slate-200 bg-white shrink-0 transition cursor-pointer ' + ringClass + '">' +
                             '<img src="' + escapeHtml(src) + '" alt="Thumb" class="w-full h-full object-cover">' +
                             '</button>';
@@ -2069,14 +2571,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                     thumbsHtml += '</div>';
                 }
 
-                // Store rows HTML
                 let storesHtml = '';
                 sortedStores.forEach((store, idx) => {
                     const isBest = idx === 0 && sortedStores.length > 1;
                     const lineTotal = store.price * comp.qty;
                     const stockBadgeColor = store.stock === 'Out of Stock'
-                        ? 'text-rose-600 bg-rose-50 border-rose-200/80'
-                        : (store.stock === 'Low Stock' ? 'text-amber-700 bg-amber-50 border-amber-200/80' : 'text-slate-600 bg-slate-100 border-slate-200/80');
+                        ? 'text-rose-400 bg-rose-950/60 border-rose-500/40'
+                        : (store.stock === 'Low Stock' ? 'text-amber-300 bg-amber-950/60 border-amber-500/40' : 'text-zinc-300 bg-zinc-800 border-zinc-700');
 
                     storesHtml += '<div class="p-2.5 rounded-xl border transition ' +
                         (isBest ? 'bg-emerald-50/60 border-emerald-200/90' : 'bg-white/80 border-slate-200/80') + '">' +
@@ -2091,7 +2592,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                         '</div>' +
                         '<div class="flex items-center gap-2 shrink-0">' +
                         '<span class="text-sm font-bold text-slate-900">' + formatMoney(store.price) + '</span>' +
-                        (store.url ? '<a href="' + escapeHtml(store.url) + '" target="_blank" rel="noopener noreferrer" title="Open Store Page" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">' +
+                        (store.url ? '<a href="' + escapeHtml(store.url) + '" target="_blank" rel="noopener noreferrer" title="Open Store Page" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-orange-600 text-white flex items-center justify-center transition">' +
                             '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>' +
                             '</a>' : '') +
                         '</div>' +
@@ -2101,21 +2602,18 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
                 html += '<article class="frosted-panel rounded-3xl overflow-hidden flex flex-col justify-between">' +
                     '<div>' +
-                    // Image Stage
                     '<div class="relative h-48 bg-slate-100 border-b border-slate-200/80 overflow-hidden group cursor-pointer" onclick="openLightbox(\'' + comp.id + '\', ' + activeIdx + ')">' +
-                    '<img src="' + escapeHtml(activePhoto) + '" alt="' + escapeHtml(comp.name) + '" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300">' +
-                    '<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 backdrop-blur-md text-slate-800 border border-slate-200/80 shadow-2xs inline-flex items-center gap-1.5">' +
+                    '<img src="' + escapeHtml(activePhoto) + '" alt="' + escapeHtml(comp.name) + '" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300">' +
+                    '<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-zinc-950/90 backdrop-blur-md text-white border border-orange-500/40 shadow-2xs inline-flex items-center gap-1.5">' +
                     '<span class="w-2 h-2 rounded-full" style="background-color:' + escapeHtml(projColor) + '"></span>' +
                     '<span>' + escapeHtml(projLabel) + '</span>' +
                     '</span>' +
-                    '<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-900/80 text-white backdrop-blur-md">' + photos.length + (photos.length === 1 ? ' photo' : ' photos') + '</span>' +
+                    '<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-zinc-950/85 text-orange-300 border border-orange-500/30 backdrop-blur-md">' + photos.length + (photos.length === 1 ? ' photo' : ' photos') + '</span>' +
                     '</div>' +
                     thumbsHtml +
-                    // Body
                     '<div class="p-4 space-y-3">' +
                     '<div class="flex items-start justify-between gap-2">' +
                     '<h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">' + escapeHtml(comp.name) + '</h3>' +
-                    // Qty Stepper
                     '<div class="inline-flex items-center bg-slate-100 border border-slate-200/90 rounded-xl p-0.5 shrink-0">' +
                     '<button type="button" onclick="adjustComponentQty(\'' + comp.id + '\', -1)" class="w-6 h-6 rounded-lg hover:bg-white text-slate-700 font-bold text-xs flex items-center justify-center transition cursor-pointer">-</button>' +
                     '<span class="px-2 text-xs font-bold text-slate-900">×' + comp.qty + '</span>' +
@@ -2123,14 +2621,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                     '</div>' +
                     '</div>' +
                     (comp.notes ? '<p class="text-[11px] text-slate-600 bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2 leading-relaxed">' + escapeHtml(comp.notes) + '</p>' : '') +
-                    // Ranked Store Quotes
                     '<div class="space-y-2">' + storesHtml + '</div>' +
                     '</div>' +
                     '</div>' +
-                    // Footer
                     '<div class="px-4 py-3 bg-slate-50/70 border-t border-slate-200/80 flex items-center justify-between gap-2">' +
                     '<div class="text-[11px] font-medium text-slate-500">' +
-                    (unitSavings > 0 ? 'Save <strong class="text-emerald-700">' + formatMoney(unitSavings * comp.qty) + '</strong> vs highest' : 'Single store quote') +
+                    (unitSavings > 0 ? 'Slashed <strong class="text-emerald-700">' + formatMoney(unitSavings * comp.qty) + '</strong> vs highest' : 'Single store quote') +
                     '</div>' +
                     '<div class="flex items-center gap-1.5">' +
                     '<button type="button" onclick="openComponentModal(\'' + comp.id + '\')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">Edit</button>' +
@@ -2227,7 +2723,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             const tbody = document.getElementById('tableBody');
             const vendorNames = [...new Set(filtered.flatMap(c => (c.stores || []).map(st => (st.name || '').trim()).filter(Boolean)))].sort((a,b) => a.localeCompare(b));
             const headers = ['Component / Specs', 'Project', 'Required Qty', ...vendorNames.map(v => v + ' (price / stock)'), 'Best Vendor', 'Best Unit Price', 'Required Total', 'Availability', 'Actions'];
-            head.innerHTML = '<tr class="border-b border-slate-700 bg-slate-900 text-[10px] font-bold uppercase tracking-wider text-cyan-100">' +
+            head.innerHTML = '<tr class="border-b border-orange-500/30 bg-zinc-900 text-[10px] font-bold uppercase tracking-wider text-orange-300">' +
                 headers.map((h,i) => '<th class="py-3 px-3 whitespace-nowrap ' + ([2].includes(i) ? 'text-center' : '') + '">' + escapeHtml(h) + '</th>').join('') + '</tr>';
             let html = '';
             filtered.forEach(comp => {
@@ -2238,26 +2734,26 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 const best = ranked[0] || null;
                 const lineTotal = best ? Number(best.price) * (Number(comp.qty) || 1) : null;
                 const stockText = best ? (best.stock || 'Stock not specified') : 'No vendor price';
-                const stockClass = !best ? 'text-slate-400' : (stockText === 'In Stock' ? 'text-emerald-400' : stockText === 'Out of Stock' ? 'text-rose-400' : 'text-amber-300');
-                html += '<tr class="border-b border-slate-700/60 hover:bg-cyan-950/30 align-top">' +
+                const stockClass = !best ? 'text-zinc-400' : (stockText === 'In Stock' ? 'text-lime-400' : stockText === 'Out of Stock' ? 'text-rose-400' : 'text-amber-300');
+                html += '<tr class="border-b border-zinc-800 hover:bg-orange-950/20 align-top">' +
                     '<td class="py-3 px-3 min-w-[190px]"><div class="font-bold text-slate-100">' + escapeHtml(comp.name) + '</div><div class="mt-1 max-w-[260px] whitespace-normal text-[11px] leading-relaxed text-slate-400">' + (comp.notes ? escapeHtml(comp.notes) : '—') + '</div></td>' +
                     '<td class="py-3 px-3 whitespace-nowrap text-slate-300">' + escapeHtml(projectName) + '</td>' +
-                    '<td class="py-3 px-3 text-center font-bold text-cyan-200">' + (Number(comp.qty) || 1) + '</td>' +
+                    '<td class="py-3 px-3 text-center font-bold text-orange-300">' + (Number(comp.qty) || 1) + '</td>' +
                     vendorNames.map(v => {
                         const quote = (comp.stores || []).find(st => (st.name || '').trim() === v && st.price !== '' && st.price !== null && Number.isFinite(Number(st.price)));
                         return '<td class="py-3 px-3 whitespace-nowrap text-slate-300">' + (quote ? '<div class="font-semibold">' + formatMoney(Number(quote.price)) + '</div><div class="text-[10px] text-slate-500">' + escapeHtml(quote.stock || 'Stock not specified') + '</div>' : '<span class="text-slate-500">—</span>') + '</td>';
                     }).join('') +
-                    '<td class="py-3 px-3 whitespace-nowrap">' + (best ? '<span class="font-semibold text-emerald-300">' + escapeHtml(best.name) + '</span>' + (best.url ? '<div><a href="' + escapeHtml(best.url) + '" target="_blank" rel="noopener noreferrer" class="text-[10px] text-cyan-300 underline">Open vendor</a></div>' : '') : '<span class="text-slate-500">—</span>') + '</td>' +
-                    '<td class="py-3 px-3 whitespace-nowrap font-bold text-emerald-300">' + (best ? formatMoney(Number(best.price)) : '—') + '</td>' +
+                    '<td class="py-3 px-3 whitespace-nowrap">' + (best ? '<span class="font-semibold text-lime-300">' + escapeHtml(best.name) + '</span>' + (best.url ? '<div><a href="' + escapeHtml(best.url) + '" target="_blank" rel="noopener noreferrer" class="text-[10px] text-orange-300 underline">Open vendor</a></div>' : '') : '<span class="text-slate-500">—</span>') + '</td>' +
+                    '<td class="py-3 px-3 whitespace-nowrap font-bold text-lime-300">' + (best ? formatMoney(Number(best.price)) : '—') + '</td>' +
                     '<td class="py-3 px-3 whitespace-nowrap font-bold text-slate-100">' + (lineTotal !== null ? formatMoney(lineTotal) : '—') + '</td>' +
                     '<td class="py-3 px-3 whitespace-nowrap font-semibold ' + stockClass + '">' + escapeHtml(stockText) + '</td>' +
-                    '<td class="py-3 px-3 whitespace-nowrap"><button type="button" onclick="openComponentModal(\'' + comp.id + '\')" class="rounded-lg border border-slate-600 px-2.5 py-1 text-[11px] font-semibold text-cyan-200 hover:bg-cyan-950">Edit</button></td>' +
+                    '<td class="py-3 px-3 whitespace-nowrap"><button type="button" onclick="openComponentModal(\'' + comp.id + '\')" class="rounded-lg border border-orange-500/40 px-2.5 py-1 text-[11px] font-semibold text-orange-300 hover:bg-orange-950/40">Edit</button></td>' +
                     '</tr>';
             });
             tbody.innerHTML = html || '<tr><td colspan="' + headers.length + '" class="p-6 text-center text-slate-400">No components in this project.</td></tr>';
             const table = document.getElementById('tableContainer');
-            table.style.background = '#0d1b27';
-            table.style.borderColor = 'rgba(57,215,232,.22)';
+            table.style.background = '#16161c';
+            table.style.borderColor = 'rgba(255, 91, 25, 0.28)';
         }
 
         function switchCardPhoto(compId, idx) {
@@ -2322,7 +2818,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             }
             let existing = projects.find(p => p.name.toLowerCase() === name.toLowerCase());
             if (!existing) {
-                const palette = ['#4f46e5', '#059669', '#0284c7', '#d97706', '#e11d48'];
+                const palette = ['#ff5b19', '#dc2626', '#84cc16', '#f59e0b', '#4f46e5'];
                 existing = {
                     id: 'proj-' + Date.now(),
                     name: name,
@@ -2349,7 +2845,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
         function openComponentModal(compId) {
             if (projects.length === 0) {
-                const fallbackProj = { id: 'proj-general', name: 'My First Project', notes: '', color: '#4f46e5', createdAt: Date.now() };
+                const fallbackProj = { id: 'proj-general', name: 'My First Project', notes: '', color: '#ff5b19', createdAt: Date.now() };
                 projects.push(fallbackProj);
                 idbPutIn(STORE_PROJECTS, fallbackProj);
             }
@@ -2379,7 +2875,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 document.getElementById('compQtyInput').value = 1;
                 populateModalProjectDropdown(selectedProjectId !== 'ALL' ? selectedProjectId : null);
                 modalDraftPhotos = [];
-                // Vendor quotes are optional. Start with no blank quote rows.
             }
 
             renderModalDraftPhotos();
@@ -2417,7 +2912,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         }
 
         function removeStoreQuoteRow(btn) {
-            const container = document.getElementById('storeRowsContainer');
             btn.closest('.store-quote-row').remove();
         }
 
@@ -2505,14 +2999,14 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             if (!dz) return;
             dz.addEventListener('dragover', (e) => {
                 e.preventDefault();
-                dz.classList.add('border-slate-900', 'bg-slate-100');
+                dz.classList.add('border-orange-500', 'bg-zinc-900');
             });
             dz.addEventListener('dragleave', () => {
-                dz.classList.remove('border-slate-900', 'bg-slate-100');
+                dz.classList.remove('border-orange-500', 'bg-zinc-900');
             });
             dz.addEventListener('drop', async (e) => {
                 e.preventDefault();
-                dz.classList.remove('border-slate-900', 'bg-slate-100');
+                dz.classList.remove('border-orange-500', 'bg-zinc-900');
                 if (e.dataTransfer && e.dataTransfer.files) {
                     await processFilesList(e.dataTransfer.files);
                 }
@@ -2535,8 +3029,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 const sPrice = parseFloat(row.querySelector('.store-price').value);
                 const sStock = row.querySelector('.store-stock').value;
                 const sUrl = row.querySelector('.store-url').value.trim();
-                // An entirely blank quote row is ignored. If the user starts
-                // filling a quote, require both a shop name and a valid price.
                 const priceEntered = row.querySelector('.store-price').value.trim() !== '';
                 if (!sName && !priceEntered && !sUrl) return;
                 if (!sName || !priceEntered || isNaN(sPrice)) {
@@ -2552,8 +3044,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                     url: sUrl
                 });
             });
-
-            // Components can be saved without vendor quotes or photos.
 
             const record = {
                 id: editId || ('comp-' + Date.now()),
@@ -2672,7 +3162,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             renderLightbox();
         }
 
-        // Mobile-friendly gallery navigation: swipe left/right to change photos.
         (function attachLightboxSwipe() {
             const area = document.getElementById('lightboxSwipeArea');
             if (!area) return;
@@ -2687,7 +3176,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 if (!event.changedTouches || event.changedTouches.length !== 1) return;
                 const dx = event.changedTouches[0].clientX - startX;
                 const dy = event.changedTouches[0].clientY - startY;
-                // Ignore vertical page gestures and short taps.
                 if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
                 stepLightbox(dx < 0 ? 1 : -1);
             }, { passive: true });
@@ -2706,7 +3194,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             const thumbsEl = document.getElementById('lightboxThumbs');
             let html = '';
             photos.forEach((src, i) => {
-                const activeClass = i === idx ? 'ring-2 ring-white opacity-100' : 'opacity-50 hover:opacity-90';
+                const activeClass = i === idx ? 'ring-2 ring-orange-500 opacity-100' : 'opacity-50 hover:opacity-90';
                 html += '<button type="button" onclick="lightboxState.photoIndex=' + i + ';renderLightbox()" class="w-14 h-10 rounded-lg overflow-hidden border border-white/20 shrink-0 transition cursor-pointer ' + activeClass + '">' +
                     '<img src="' + escapeHtml(src) + '" alt="" class="w-full h-full object-cover">' +
                     '</button>';
@@ -2787,12 +3275,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             const modalText = document.getElementById('modalSyncStatusText');
 
             if (status === 'connected') {
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-lime-400';
                 label.textContent = labelOverride || 'Google Sheets Synced';
                 btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition cursor-pointer';
                 if (modalText) modalText.textContent = 'Connected to Google Sheets';
             } else if (status === 'syncing') {
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
                 label.textContent = labelOverride || 'Syncing...';
                 btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 transition cursor-pointer';
                 if (modalText) modalText.textContent = 'Syncing with Google Sheets...';
@@ -2802,7 +3290,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 transition cursor-pointer';
                 if (modalText) modalText.textContent = 'Sync failed — verify Web App URL';
             } else {
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-400';
                 label.textContent = labelOverride || 'Offline Cache';
                 btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-600 border border-slate-200/90 transition cursor-pointer';
                 if (modalText) modalText.textContent = 'Offline Cache (IndexedDB)';
@@ -3033,6 +3521,15 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             if (isSharedBackendConfigured()) pullFromGoogleSheet(true);
         });
         window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(registration => console.info('RoboBOM service worker registered:', registration.scope))
+                    .catch(error => console.error('RoboBOM service worker registration failed:', error));
+            });
+        }
     </script>
 </body>
 </html>
